@@ -1,0 +1,623 @@
+/* ==========================================================================
+   TRANES S.A.S. — Micrositio «Admón. Servicio»
+   Reutiliza styles.css, ti-sistemas.css y micrositios-theme.css.
+   Este archivo define exclusivamente las variables de tema oscuro exactas
+   y los estilos de módulos propios (Hero, KPIs, Tipos de Servicio, 5 pasos,
+   Acordeón FAQ, Contacto y Scrollbar de modales).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. SISTEMA DE DISEÑO OSCURO (tokens solicitados)
+   -------------------------------------------------------------------------- */
+:root,
+body.admon-page {
+  --bg: #0E131A;
+  --surface: #1A212C;
+  --surface-2: #202938;
+  --border: #2A3340;
+  --text: #FFFFFF;
+  --muted: #9AA4B2;
+  --accent: #FF6A00;
+  --accent-soft: rgba(255, 106, 0, 0.12);
+
+  --admon-blue: #1E6FD9;
+  --admon-green: #1FA45B;
+  --admon-purple: #7B3FBF;
+  --admon-red: #D94A38;
+
+  /* Mapeo hacia las variables de ti-sistemas.css */
+  --page-bg: var(--bg);
+  --white: var(--surface);
+  --ti-ink: var(--text);
+  --ti-muted: var(--muted);
+  --ti-line: var(--border);
+  --ti-soft: var(--surface-2);
+  --ti-dark: #090C0F;
+  --ti-night: #0B1017;
+  --ti-navy: #0E1A2B;
+  --orange: var(--accent);
+  --orange-hover: #E65F00;
+  --orange-light: var(--accent-soft);
+  --orange-border: rgba(255, 106, 0, 0.42);
+}
+
+body.admon-page {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Montserrat', 'Inter', system-ui, sans-serif;
+}
+
+.admon-page .ti-main {
+  max-width: 1400px;
+  gap: 22px;
+  padding-top: 20px;
+  padding-bottom: 24px;
+}
+
+.admon-page .ti-panel {
+  background: var(--surface);
+  border-color: var(--border);
+  border-radius: 16px;
+}
+
+/* Foco accesible visible en naranja */
+.admon-page :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Badges de categoría */
+.admon-page .ti-tag,
+.admon-page .admon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #fff;
+}
+
+/* Botones secundarios reutilizables */
+.admon-btn-secondary {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.admon-btn-secondary:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.admon-btn-secondary .material-symbols-outlined {
+  font-size: 1.05rem;
+}
+
+/* --------------------------------------------------------------------------
+   2. HERO BANNER CON SLOGAN
+   -------------------------------------------------------------------------- */
+.admon-hero {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: linear-gradient(135deg, #101722 0%, #1A212C 55%, #261B14 100%);
+  min-height: 290px;
+  display: flex;
+  align-items: flex-end;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.admon-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.admon-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.admon-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(14, 19, 26, 0.94) 0%,
+    rgba(14, 19, 26, 0.78) 52%,
+    rgba(14, 19, 26, 0.38) 100%
+  );
+}
+
+.admon-hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 40px 44px;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admon-hero-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--orange-border);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.admon-hero-badge .material-symbols-outlined {
+  font-size: 1rem;
+}
+
+.admon-hero-content h1 {
+  font-size: clamp(1.65rem, 2.7vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 0;
+}
+
+.admon-hero-content p {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. INDICADORES DEL SERVICIO (KPIs)
+   -------------------------------------------------------------------------- */
+.admon-demo-pill {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #f3c979;
+  background: rgba(243, 201, 121, 0.1);
+  border: 1px dashed rgba(243, 201, 121, 0.45);
+  white-space: nowrap;
+}
+
+.admon-demo-pill .material-symbols-outlined {
+  font-size: 0.95rem;
+}
+
+.admon-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.admon-kpi-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.admon-kpi-card:hover {
+  border-color: var(--orange-border);
+  transform: translateY(-2px);
+}
+
+.admon-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.admon-kpi-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--kpi-bg, var(--accent-soft));
+  color: var(--kpi-color, var(--accent));
+}
+
+.admon-kpi-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.admon-kpi-value {
+  font-size: clamp(1.8rem, 2.5vw, 2.25rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.1;
+  margin-top: 4px;
+}
+
+.admon-kpi-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.admon-kpi-note {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   4. TIPOS DE SERVICIO
+   -------------------------------------------------------------------------- */
+.admon-types-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.admon-type-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admon-type-card:hover {
+  border-color: var(--orange-border);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+.admon-type-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--type-color, var(--accent));
+  color: #ffffff;
+}
+
+.admon-type-icon .material-symbols-outlined {
+  font-size: 1.5rem;
+}
+
+.admon-type-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.admon-type-card p {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+  flex: 1 1 auto;
+}
+
+.admon-type-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--orange-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.admon-type-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.admon-type-btn .material-symbols-outlined {
+  font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. GUÍAS, TARJETAS Y SCROLLBAR DEL MODAL
+   -------------------------------------------------------------------------- */
+.admon-page .ti-guide-card {
+  background: var(--surface-2);
+  border-color: var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.admon-page .ti-guide-card:hover {
+  border-color: var(--orange-border);
+  transform: translateY(-2px);
+}
+
+.admon-dialog-steps--scroll {
+  max-height: 330px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.admon-dialog-steps--scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.admon-dialog-steps--scroll::-webkit-scrollbar-track {
+  background: var(--surface);
+  border-radius: 999px;
+}
+
+.admon-dialog-steps--scroll::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.admon-dialog-extra {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+/* --------------------------------------------------------------------------
+   6. EQUIPO (5 integrantes en desktop)
+   -------------------------------------------------------------------------- */
+.admon-team-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.admon-page .ti-member-photo {
+  aspect-ratio: 4 / 5;
+}
+
+/* --------------------------------------------------------------------------
+   7. PROCESO DE SERVICIO (5 etapas horizontales)
+   -------------------------------------------------------------------------- */
+.admon-steps {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   8. PREGUNTAS FRECUENTES (ACORDEÓN)
+   -------------------------------------------------------------------------- */
+.admon-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admon-faq-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.18s ease;
+}
+
+.admon-faq-item.is-open {
+  border-color: var(--orange-border);
+}
+
+.admon-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  background: transparent;
+  border: 0;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.admon-faq-trigger .material-symbols-outlined {
+  color: var(--accent);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.admon-faq-item.is-open .admon-faq-trigger .material-symbols-outlined {
+  transform: rotate(180deg);
+}
+
+.admon-faq-panel {
+  padding: 0 20px 16px;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--muted);
+  border-top: 1px dashed var(--border);
+  padding-top: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   9. CONTACTO Y HORARIOS
+   -------------------------------------------------------------------------- */
+.admon-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.admon-contact-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.admon-contact-card:hover {
+  border-color: var(--orange-border);
+  transform: translateY(-2px);
+}
+
+.admon-contact-card--emergency {
+  background: linear-gradient(135deg, rgba(255, 106, 0, 0.16) 0%, var(--surface-2) 100%);
+  border-color: var(--orange-border);
+}
+
+.admon-contact-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.admon-contact-card--emergency .admon-contact-icon {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.admon-contact-card h3 {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.admon-contact-value {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 4px;
+  word-break: break-word;
+}
+
+.admon-contact-note {
+  font-size: 0.76rem;
+  color: var(--muted);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   10. RESPONSIVE & ACCESIBILIDAD
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+  .admon-team-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .admon-kpi-grid,
+  .admon-types-grid,
+  .admon-contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .admon-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 18px;
+  }
+  .admon-steps .ti-step:nth-child(2n)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .admon-hero {
+    min-height: 240px;
+  }
+  .admon-hero-content {
+    padding: 28px 24px;
+  }
+  .admon-team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .admon-btn-secondary {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .admon-kpi-grid,
+  .admon-types-grid,
+  .admon-team-grid,
+  .admon-contact-grid,
+  .admon-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admon-steps .ti-step::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admon-kpi-card,
+  .admon-type-card,
+  .admon-contact-card,
+  .admon-btn-secondary,
+  .admon-faq-trigger .material-symbols-outlined {
+    transition: none !important;
+    transform: none !important;
+  }
+}

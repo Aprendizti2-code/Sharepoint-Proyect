@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -11,13 +11,13 @@
   <!-- Preconnect y Fuentes -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
 
   <!-- Estilos del sistema de diseño -->
   <link rel="stylesheet" href="../styles.css?v=26" />
-  <link rel="stylesheet" href="publicidad.css?v=8" />
-  <link rel="stylesheet" href="../micrositios-theme.css?v=2" />
+  <link rel="stylesheet" href="publicidad.css?v=12" />
+  <link rel="stylesheet" href="../micrositios-theme.css?v=4" />
 
   <!-- Preload banner de fondo -->
   <link rel="preload" as="image" href="assets/banner-publicidad.png" />
@@ -31,7 +31,7 @@
   <header class="ti-nav" role="banner">
     <a class="ti-brand" href="../index.html" aria-label="TRANES — Volver a la intranet">
       <span class="ti-logo-clip">
-        <img src="assets/logo-tranes-oficial.png" alt="TRANES" width="396" height="170" />
+        <img src="assets/logo-tranes-darknav.png?v=1" alt="TRANES" width="1024" height="331" />
       </span>
     </a>
 
@@ -161,26 +161,19 @@
               <p>Desde el brief inicial hasta la publicación final.</p>
             </div>
           </div>
-
-          <div class="pub-process-sign">
-            <p class="pub-script">¡Juntos proyectamos lo mejor de TRANES!</p>
-            <span class="ti-logo-clip ti-logo-clip--sm">
-              <img src="assets/logo-tranes-oficial.png" alt="TRANES" width="396" height="170" loading="lazy" />
-            </span>
-          </div>
         </header>
 
         <ol class="pub-steps" id="process-steps"></ol>
       </div>
     </section>
 
-    <!-- 7. CENTRO DE POLÍTICAS (4 TARJETAS CON BORDE SUAVE) -->
+    <!-- 7. CENTRO DE POLÍTICAS (3 TARJETAS CON DETALLE DESPLEGABLE) -->
     <section class="pub-panel" id="politicas" aria-labelledby="politicas-title">
       <header class="pub-sec-head">
         <span class="pub-sec-icon" aria-hidden="true"><span class="material-symbols-outlined">policy</span></span>
         <div class="pub-sec-titles">
           <h2 id="politicas-title">Centro de directrices y políticas</h2>
-          <p>Lineamientos institucionales y normativa de marca.</p>
+          <p>Lineamientos institucionales y normativa de marca. Haz clic en cada tarjeta para ver el detalle.</p>
         </div>
       </header>
       <div class="pub-policies-grid" id="policies-grid"></div>
@@ -195,7 +188,7 @@
     <div class="ti-footer-inner">
       <div class="ti-footer-brand">
         <span class="ti-logo-clip">
-          <img src="assets/logo-tranes-oficial.png" alt="TRANES" width="396" height="170" loading="lazy" />
+          <img src="assets/logo-tranes-darknav.png?v=1" alt="TRANES" width="1024" height="331" loading="lazy" />
         </span>
         <div>
           <p class="ti-footer-copy">Intranet Corporativa &amp; Ecosistema Digital | TRANES S.A.S.</p>
@@ -245,6 +238,142 @@
     </div>
   </div>
 
-  <script src="publicidad.js?v=13"></script>
+  <!-- MODAL DE MANUAL DE MARCA Y DESCARGAS -->
+  <div class="pub-modal-overlay" id="brand-modal" role="dialog" aria-modal="true" aria-labelledby="brand-modal-title">
+    <div class="pub-dialog pub-dialog--social">
+      <div class="pub-dialog-header-simple">
+        <div class="pub-dialog-title-group">
+          <span class="pub-tag" style="--tag-color: #1f6fd0; background: #1f6fd0;">IDENTIDAD CORPORATIVA</span>
+          <h2 id="brand-modal-title">Manual de Marca y Recursos</h2>
+          <p class="pub-dialog-desc">Descarga los recursos oficiales de identidad visual de TRANES S.A.S.: manual, logotipos y archivos editables autorizados.</p>
+        </div>
+        <button type="button" class="pub-dialog-close-btn" onclick="pubCloseBrandModal()" aria-label="Cerrar modal">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="pub-dialog-body pub-social-body">
+        <div class="pub-social-links-grid">
+
+          <!-- Manual de Identidad PDF -->
+          <a class="pub-social-item" href="assets/ManualIdentidad_Tranes.pdf" target="_blank" rel="noopener" download>
+            <span class="pub-social-item-icon" style="background: linear-gradient(135deg, #e53935, #c62828); color: #fff;">
+              <span class="material-symbols-outlined" style="font-size:1.4rem;">picture_as_pdf</span>
+            </span>
+            <div class="pub-social-item-info">
+              <strong>Manual de Identidad Corporativa</strong>
+              <span>ManualIdentidad_Tranes.pdf — Guía completa de marca</span>
+            </div>
+            <span class="pub-social-item-arrow"><span class="material-symbols-outlined">download</span></span>
+          </a>
+
+          <!-- Logo corporativo PNG -->
+          <a class="pub-social-item" href="assets/logo-tranes-corporativo.png" target="_blank" rel="noopener" download>
+            <span class="pub-social-item-icon" style="background: linear-gradient(135deg, #ff6600, #e65100); color: #fff;">
+              <span class="material-symbols-outlined" style="font-size:1.4rem;">image</span>
+            </span>
+            <div class="pub-social-item-info">
+              <strong>Logotipo TRANES — PNG</strong>
+              <span>logo-tranes-corporativo.png — Alta resolución, fondo transparente</span>
+            </div>
+            <span class="pub-social-item-arrow"><span class="material-symbols-outlined">download</span></span>
+          </a>
+
+          <!-- Logo Tranes Medellín DOCX (archivos editables) -->
+          <a class="pub-social-item" href="assets/Tranes_Medellin_Logo.docx" target="_blank" rel="noopener" download>
+            <span class="pub-social-item-icon" style="background: linear-gradient(135deg, #1565c0, #0d47a1); color: #fff;">
+              <span class="material-symbols-outlined" style="font-size:1.4rem;">description</span>
+            </span>
+            <div class="pub-social-item-info">
+              <strong>Tranes Medellín — Archivo editable</strong>
+              <span>Tranes_Medellin_Logo.docx — Logos en Word para uso interno</span>
+            </div>
+            <span class="pub-social-item-arrow"><span class="material-symbols-outlined">download</span></span>
+          </a>
+
+        </div>
+
+        <div style="margin: 18px 0 6px; padding: 12px 14px; background: rgba(255,102,0,0.08); border-left: 3px solid #ff6600; border-radius: 8px; font-size: 0.83rem; color: var(--ti-muted, #6b7280);">
+          <span class="material-symbols-outlined" style="font-size: 1rem; vertical-align: middle; color: #ff6600;">info</span>
+          Usa siempre los archivos oficiales. Si necesitas el logo en otro formato o aplicación especial, contáctanos antes de publicar cualquier pieza.
+        </div>
+
+        <div class="pub-dialog-actions" style="margin-top: 16px; justify-content: flex-end;">
+          <button type="button" class="pub-btn-secondary" onclick="pubCloseBrandModal()">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span> Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE REDES SOCIALES -->
+  <div class="pub-modal-overlay" id="social-modal" role="dialog" aria-modal="true" aria-labelledby="social-modal-title">
+    <div class="pub-dialog pub-dialog--social">
+      <div class="pub-dialog-header-simple">
+        <div class="pub-dialog-title-group">
+          <span class="pub-tag" style="--tag-color: #187a52; background: #187a52;">CANALES OFICIALES</span>
+          <h2 id="social-modal-title">Redes Sociales TRANES</h2>
+          <p class="pub-dialog-desc">Siga e interactúe con los canales digitales institucionales verificados de TRANES S.A.S.</p>
+        </div>
+        <button type="button" class="pub-dialog-close-btn" onclick="pubCloseSocialModal()" aria-label="Cerrar modal">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="pub-dialog-body pub-social-body">
+        <div class="pub-social-links-grid">
+          <a class="pub-social-item pub-social-item--instagram" href="https://www.instagram.com/transportestranes/" target="_blank" rel="noopener">
+            <span class="pub-social-item-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.8 3.8 0 0 0 3.8 7.8v8.4A3.8 3.8 0 0 0 7.6 20h8.8a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8a1.25 1.25 0 0 1-1.25-1.25c0-.69.56-1.25 1.25-1.25M12 7a5 5 0 0 1 5 5a5 5 0 0 1-5 5a5 5 0 0 1-5-5a5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3Z"/></svg>
+            </span>
+            <div class="pub-social-item-info">
+              <strong>Instagram</strong>
+              <span>@transportestranes</span>
+            </div>
+            <span class="pub-social-item-arrow"><span class="material-symbols-outlined">open_in_new</span></span>
+          </a>
+
+          <a class="pub-social-item pub-social-item--facebook" href="https://www.facebook.com/transportestranes" target="_blank" rel="noopener">
+            <span class="pub-social-item-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg>
+            </span>
+            <div class="pub-social-item-info">
+              <strong>Facebook</strong>
+              <span>Transportes TRANES</span>
+            </div>
+            <span class="pub-social-item-arrow"><span class="material-symbols-outlined">open_in_new</span></span>
+          </a>
+
+          <a class="pub-social-item pub-social-item--linkedin" href="https://www.linkedin.com/company/transportes-tranes/?originalSubdomain=co" target="_blank" rel="noopener">
+            <span class="pub-social-item-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.72a1.47 1.47 0 1 0 0 2.94 1.47 1.47 0 0 0 0-2.94Z"/></svg>
+            </span>
+            <div class="pub-social-item-info">
+              <strong>LinkedIn</strong>
+              <span>TRANES S.A.S.</span>
+            </div>
+            <span class="pub-social-item-arrow"><span class="material-symbols-outlined">open_in_new</span></span>
+          </a>
+
+          <a class="pub-social-item pub-social-item--youtube" href="https://www.youtube.com/@TransportesTranes" target="_blank" rel="noopener">
+            <span class="pub-social-item-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73Z"/></svg>
+            </span>
+            <div class="pub-social-item-info">
+              <strong>YouTube</strong>
+              <span>@TransportesTranes</span>
+            </div>
+            <span class="pub-social-item-arrow"><span class="material-symbols-outlined">open_in_new</span></span>
+          </a>
+        </div>
+        <div class="pub-dialog-actions" style="margin-top: 20px; justify-content: flex-end;">
+          <button type="button" class="pub-btn-secondary" onclick="pubCloseSocialModal()">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span> Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="publicidad.js?v=17"></script>
 </body>
 </html>

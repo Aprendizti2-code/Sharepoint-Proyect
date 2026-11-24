@@ -23,8 +23,7 @@
   /* URL real que la intranet ya publica como «Mesa de Ayuda TI (tickets)».
      Se reutiliza el enlace existente (no es una URL nueva inventada). */
   var HELPDESK_URL =
-    'https://m365.cloud.microsoft/m365apps/75f31797-37c9-498e-8dc9-53c16a36afca' +
-    '?auth=2&home=1&origindomain=microsoft365&client-request-id=19eeea6b-6a4e-407d-900d-0381fd544701';
+    'https://planner.cloud.microsoft/ui/web/plan/tkiTsdT8Lkqn9SIajNS7SmUAHRKU/view/board?tid=50635641-caed-4bd9-9636-ef06f52b9199';
 
   root.TI_CONFIG = {
 
@@ -136,8 +135,8 @@
         color: '#1f6fd0',
         title: 'Buenas prácticas TI',
         desc: 'Tips y guías para tu día a día.',
-        action: 'anchor',
-        href: '#guias'
+        action: 'guide',
+        guideId: 'buenas-practicas'
       },
       {
         id: 'seguridad',
@@ -165,6 +164,29 @@
        contenido (steps) y enlace externo opcional.
        --------------------------------------------------------------------- */
     guides: [
+      {
+        id: 'buenas-practicas',
+        category: 'BUENAS PRÁCTICAS TI',
+        categoryColor: '#1f6fd0',
+        title: 'Tips y Guías Tecnológicas',
+        desc: 'Recomendaciones prácticas para que trabajes de forma más segura, eficiente y organizada.',
+        image: null,
+        cta: 'Ver todos los tips',
+        hiddenFromGrid: true,
+        steps: [
+          'Apaga y reinicia tu computador al menos una vez por semana para que las actualizaciones se instalen correctamente.',
+          'Usa contraseñas de al menos 12 caracteres combinando mayúsculas, números y símbolos. Nunca la compartas ni la anotes en papeles visibles.',
+          'Bloquea tu equipo con Win + L cada vez que te levantes del puesto, aunque sea por unos minutos.',
+          'No abras correos con adjuntos o enlaces sospechosos. Si dudas, reenvíalo al área de TI antes de hacer clic.',
+          'Guarda tus documentos de trabajo en OneDrive o SharePoint, no en el escritorio ni en la carpeta Documentos local. Así nunca los perderás.',
+          'No conectes memorias USB personales o de desconocidos al computador corporativo.',
+          'Cuando tengas una videollamada en Teams, usa audífonos para mejorar la calidad del audio y reducir el ruido de fondo.',
+          'Si tu equipo está lento, cierra las pestañas y aplicaciones que no estés usando. Chrome con muchas pestañas consume mucha memoria.',
+          'Mantén tu bandeja de Outlook organizada: archiva correos viejos y usa carpetas o reglas para clasificar lo importante.',
+          'Ante cualquier fallo técnico, crea un ticket en la Mesa de Ayuda TI con una descripción clara del problema y captura de pantalla.'
+        ],
+        link: { status: 'ok', href: '#guias', label: 'Ver guías de soporte' }
+      },
       {
         id: 'planner',
         category: 'PLANNER',
@@ -238,8 +260,8 @@
         categoryColor: '#1f6fd0',
         title: 'Cómo configurar tu firma de correo',
         desc: 'Personaliza tu firma con los datos y el formato institucional.',
-        image: 'guide-firma.jpg',
-        imageAlt: 'Firma de documento institucional con pluma estilográfica',
+        image: 'guide-firma.jpg?v=2',
+        imageAlt: 'Configuración de correo institucional en computador portátil',
         cta: 'Ver guía',
         steps: [
           'Abre el video instructivo desde esta guía y síguelo paso a paso.',
@@ -327,7 +349,7 @@
         photoAlt: 'Retrato de Santiago Urrutia Urrutia',
         name: 'Santiago Urrutia Urrutia',
         role: '',
-        tag: 'Soporte y Automatizaciones',
+        tag: 'Practicante TI',
         tagColor: '#7b1fa2',
         summary:
           'Gestiona la integración de sistemas y el desarrollo de automatizaciones en TRANES, convirtiendo procesos operativos en flujos ágiles, seguros y eficientes, y brinda soporte a los usuarios en el uso diario de las herramientas.',
@@ -342,7 +364,7 @@
         photoAlt: 'Retrato de Eliobys Ogaza Cogollo',
         name: 'Eliobys Ogaza Cogollo',
         role: '',
-        tag: 'Gestión de servidores e infraestructura',
+        tag: 'Auxiliar TI',
         tagColor: '#2e7d32',
         summary:
           'Lidera la operatividad y estabilidad de la infraestructura tecnológica. Asegura una conectividad segura y eficiente mediante la gestión de redes, accesos y servidores, respaldando la continuidad del negocio y el trabajo colaborativo de todos los equipos.',
@@ -357,7 +379,7 @@
         photoAlt: 'Retrato de Emmanuel Muñoz Lopez',
         name: 'Emmanuel Muñoz Lopez',
         role: '',
-        tag: 'Soluciones Web',
+        tag: 'Practicante TI',
         tagColor: '#1f6fd0',
         summary:
           'Participa en el diseño, programación y despliegue de soluciones web corporativas. Gestiona el mantenimiento preventivo y evolutivo de los sitios institucionales, complementando su gestión con la atención y resolución de incidentes del área de sistemas.',
@@ -404,57 +426,92 @@
        --------------------------------------------------------------------- */
     policies: [
       {
-        icon: 'person',
-        title: 'Tratamiento de datos personales',
-        desc: 'Cómo recolectamos, usamos y protegemos los datos personales en TRANES.',
+        code: 'DG-45',
+        version: 'Versión 00',
+        date: '10/11/2026',
+        icon: 'smart_toy',
+        badge: 'Innovación & Seguridad',
+        title: 'Política de Uso Responsable, Ético y Seguro de Inteligencia Artificial (IA)',
+        desc: 'Lineamientos para el uso productivo y seguro de herramientas de IA en TRANES, garantizando confidencialidad y semáforo de uso.',
+        highlights: [
+          'Semáforo de IA: Verde (Permitido), Amarillo (Con precaución), Rojo (Restringido).',
+          'Prohibido introducir credenciales, nómina o datos de estudiantes en IA pública.',
+          'Reuniones grabadas/resumidas con IA requieren autorización previa de participantes.'
+        ],
         doc: {
           status: 'ok',
-          href: 'politicas/politicas-completas-seguridad.pdf',
-          label: 'Ver documento',
-          external: false
+          href: 'politicas/DG-45-Politica-Uso-Inteligencia-Artificial.pdf',
+          label: 'Ver documento oficial',
+          external: true
         }
       },
       {
-        icon: 'security',
-        title: 'Seguridad de la información',
-        desc: 'Reglas para proteger la información y prevenir incidentes de seguridad.',
+        code: 'DG-46',
+        version: 'Versión 00',
+        date: '09/11/2026',
+        icon: 'admin_panel_settings',
+        badge: 'Gobernanza Institucional',
+        title: 'Política Integral de Gobernanza de Datos y Gestión de Activos de Información',
+        desc: 'Estructura institucional de Data Owners, Data Stewards, Comité de Seguridad y 4 niveles de clasificación documental.',
+        highlights: [
+          'Comité de Seguridad y Gobierno de Datos articulado con TI, SGI y Comunicaciones.',
+          'Clasificación en 4 niveles: Pública, Uso Interno, Confidencial y Restringida/Crítica.',
+          'Salvaguardas reforzadas con MFA para información sensible de estudiantes y operaciones.'
+        ],
         doc: {
           status: 'ok',
-          href: 'politicas/politicas-completas-seguridad.pdf',
-          label: 'Ver documento',
-          external: false
+          href: 'politicas/DG-46-Politica-Integral-Gobernanza-de-Datos.pdf',
+          label: 'Ver documento oficial',
+          external: true
         }
       },
       {
-        icon: 'laptop',
-        title: 'Uso aceptable de herramientas',
-        desc: 'Uso correcto del correo, los equipos y las plataformas corporativas.',
+        code: 'DG-23',
+        version: 'Versión 02',
+        date: '09/11/2026',
+        icon: 'verified_user',
+        badge: 'Habeas Data & Privacidad',
+        title: 'Política de Tratamiento y Protección de Datos Personales',
+        desc: 'Lineamientos para recolección, autorización, atención a titulares y medidas técnicas de seguridad sobre datos personales.',
+        highlights: [
+          'Protección integral a datos de estudiantes, acudientes, colaboradores y conductores.',
+          'Términos legales de atención: 10 días hábiles consultas y 15 días hábiles reclamos.',
+          'Regulación de videovigilancia institucional, monitoreo GPS y estricta confidencialidad.'
+        ],
         doc: {
           status: 'ok',
-          href: 'politicas/politica-restriccion-acceso-paginas-web.pdf',
-          label: 'Ver documento',
-          external: false
+          href: 'politicas/DG-23-Politica-Tratamiento-Datos-Personales.pdf',
+          label: 'Ver documento oficial',
+          external: true
         }
       },
       {
-        icon: 'key',
-        title: 'Confidencialidad y credenciales',
-        desc: 'Manejo de contraseñas, accesos e información confidencial.',
+        code: 'P-01',
+        version: 'Versión 07',
+        date: '09/11/2026',
+        icon: 'folder_managed',
+        badge: 'Procedimiento SGI / PESV',
+        title: 'Control de Documentos y Registros',
+        desc: 'Criterios para elaborar, identificar, aprobar, archivar, proteger y disponer la información documentada del SGI y PESV.',
+        highlights: [
+          'Codificación oficial (P, C, F, M, DG, I, PR) y aprobación por pirámide documental.',
+          'Tiempos de retención: 20 años para registros de SST y expedientes laborales.',
+          'Copias de seguridad, almacenamiento digital protegido y custodia contra pérdidas.'
+        ],
         doc: {
           status: 'ok',
-          href: 'politicas/politica-accesos-carpetas-nube.pdf',
-          label: 'Ver documento',
-          external: false
+          href: 'politicas/P-01-Control-de-Documentos-y-Registros.pdf',
+          label: 'Ver documento oficial',
+          external: true
         }
       }
     ],
-
     resources: [
       { label: 'Intranet corporativa',   href: 'index.html', status: 'ok' },
       { label: 'Centro de Formatos',     href: 'index.html#formatos', status: 'ok' },
       { label: 'Nuestras Áreas',         href: 'index.html#areas', status: 'ok' },
       { label: 'Sistema de Gestión (SGI)', href: 'index.html#sgi', status: 'ok' },
-      { label: 'Aplicaciones corporativas', href: 'index.html#ecosistema', status: 'ok' },
+      { label: 'Aplicaciones corporativas', href: 'index.html#aplicaciones', status: 'ok' },
       { label: 'Documentos del área TI (SharePoint)',
         href: 'https://tranes1.sharepoint.com/sites/Intranet/Documentos%20compartidos/Forms/AllItems.aspx?d=wcb74b119df114ecf91ba1bcb0e72edf7&csf=1&web=1&e=XUKYFr&ovuser=50635641%2Dcaed%2D4bd9%2D9636%2Def06f52b9199%2CAprendizti2%40tranes%2Ecom%2Eco&TeamsCID=498f9764%2D4614%2D4d19%2D858e%2D86454789db9f&OR=Teams%2DHL&CT=1791399932276&clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiI0OS8yNjA5MDMxNTgyMCIsIkhhc0ZlZGVyYXRlZFVzZXIiOmZhbHNlfQ%3D%3D&CID=e89e42a2%2Df09e%2Df000%2D7d4c%2Db787d52e565d&cidOR=SPO&FolderCTID=0x0120009D626C6DF11AB5438265727F0FFD326C&id=%2Fsites%2FIntranet%2FDocumentos%20compartidos%2FTI',
         status: 'ok' },
@@ -645,7 +702,7 @@
       return;
     }
 
-    box.innerHTML = CFG.guides.map(function (g) {
+    box.innerHTML = CFG.guides.filter(function (g) { return !g.hiddenFromGrid; }).map(function (g) {
       return '<article class="ti-guide-card">' +
         '<button type="button" class="ti-guide-open" data-guide="' + esc(g.id) + '" aria-label="Abrir la guía: ' + esc(g.title) + '">' +
           '<span class="ti-guide-media">' +
@@ -678,21 +735,53 @@
     var g = CFG.guides.filter(function (item) { return item.id === id; })[0];
     if (!g) return;
 
-    var img = document.getElementById('dlg-img');
-    if (img) {
-      img.src = g.image || '';
-      img.alt = g.imageAlt || g.title || '';
-      img.style.objectPosition = g.imagePosition || 'center center';
-    }
+    var mediaEl = document.getElementById('dlg-media');
+    var headerSimpleEl = document.getElementById('dlg-header-simple');
+    var bodyTitle = document.getElementById('dlg-title');
+    var bodyTag = document.getElementById('dlg-tag');
+    var bodyDesc = document.getElementById('dlg-desc');
 
-    var tag = document.getElementById('dlg-tag');
-    if (tag) {
-      tag.textContent = g.category || '';
-      tag.style.setProperty('--tag-color', g.categoryColor || 'var(--orange)');
+    if (!g.image) {
+      /* Modo simple sin imagen (igual que redes sociales en publicidad) */
+      if (mediaEl) mediaEl.style.display = 'none';
+      if (headerSimpleEl) {
+        headerSimpleEl.style.display = 'flex';
+        var tagSimple = document.getElementById('dlg-tag-simple');
+        if (tagSimple) {
+          tagSimple.textContent = g.category || '';
+          tagSimple.style.setProperty('--tag-color', g.categoryColor || 'var(--orange)');
+          tagSimple.style.background = g.categoryColor || 'var(--orange)';
+        }
+        setText('dlg-title-simple', g.title);
+        setText('dlg-desc-simple', g.desc);
+      }
+      if (bodyTitle) bodyTitle.style.display = 'none';
+      if (bodyTag) bodyTag.style.display = 'none';
+      if (bodyDesc) bodyDesc.style.display = 'none';
+    } else {
+      /* Modo estándar con imagen superior */
+      if (headerSimpleEl) headerSimpleEl.style.display = 'none';
+      if (mediaEl) mediaEl.style.display = '';
+      var img = document.getElementById('dlg-img');
+      if (img) {
+        img.src = g.image || '';
+        img.alt = g.imageAlt || g.title || '';
+        img.style.objectPosition = g.imagePosition || 'center center';
+      }
+      if (bodyTag) {
+        bodyTag.style.display = '';
+        bodyTag.textContent = g.category || '';
+        bodyTag.style.setProperty('--tag-color', g.categoryColor || 'var(--orange)');
+      }
+      if (bodyTitle) {
+        bodyTitle.style.display = '';
+        bodyTitle.textContent = g.title || '';
+      }
+      if (bodyDesc) {
+        bodyDesc.style.display = '';
+        bodyDesc.textContent = g.desc || '';
+      }
     }
-
-    setText('dlg-title', g.title);
-    setText('dlg-desc', g.desc);
 
     var steps = document.getElementById('dlg-steps');
     if (steps) {
@@ -913,19 +1002,44 @@
           (p.doc.external ? ' target="_blank" rel="noopener"' : '') + '>' +
           icon('open_in_new') + esc(p.doc.label || 'Ver documento') + '</a>';
       } else {
-        var note = (p.doc && p.doc.note) || 'Documento pendiente de publicar.';
+        var note = (p.doc && p.doc.note) || 'Documento oficial en proceso de publicación.';
         action = '<span class="ti-pending-chip" title="' + esc(note) + '">' +
-          icon('pending') + 'Pendiente de publicar</span>';
+          icon('pending') + 'En proceso</span>';
       }
-      return '<article class="ti-policy-item">' +
-        icon(p.icon) +
-        '<h3>' + esc(p.title) + '</h3>' +
-        '<p>' + esc(p.desc) + '</p>' +
-        action +
+
+      var meta = '';
+      if (p.code || p.version || p.date) {
+        meta = '<div class="ti-policy-meta">' +
+          (p.code ? '<span class="ti-policy-code">' + esc(p.code) + '</span>' : '') +
+          (p.version ? '<span class="ti-policy-ver">' + esc(p.version) + '</span>' : '') +
+          (p.date ? '<span class="ti-policy-date">' + icon('event') + esc(p.date) + '</span>' : '') +
+        '</div>';
+      }
+
+      var highlightsHtml = '';
+      if (p.highlights && p.highlights.length) {
+        highlightsHtml = '<ul class="ti-policy-points">' +
+          p.highlights.map(function (pt) {
+            return '<li>' + icon('check_circle') + '<span>' + esc(pt) + '</span></li>';
+          }).join('') +
+        '</ul>';
+      }
+
+      var badgeHtml = p.badge ? '<span class="ti-policy-badge">' + esc(p.badge) + '</span>' : '';
+
+      return '<article class="ti-policy-item ti-policy-card">' +
+        '<div class="ti-policy-header">' +
+          '<div class="ti-policy-icon-wrap">' + icon(p.icon || 'policy') + '</div>' +
+          badgeHtml +
+        '</div>' +
+        meta +
+        '<h3 class="ti-policy-title">' + esc(p.title) + '</h3>' +
+        '<p class="ti-policy-desc">' + esc(p.desc) + '</p>' +
+        highlightsHtml +
+        '<div class="ti-policy-footer">' + action + '</div>' +
       '</article>';
     }).join('');
   }
-
   function renderResources() {
     var box = document.getElementById('resource-list');
     if (!box) return;

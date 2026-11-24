@@ -63,15 +63,15 @@
         color: '#1f6fd0',
         title: 'Manual de Marca',
         desc: 'Consulte los lineamientos oficiales de logotipos, colores, tipografía y aplicaciones.',
-        href: '#guias'
+        action: 'open-brand-modal'
       },
       {
         id: 'redes',
         icon: 'language',
         color: '#187a52',
         title: 'Redes Sociales',
-        desc: 'Consulte los canales digitales oficiales y el plan de difusión institucional.',
-        href: '#servicios'
+        desc: 'Canales oficiales de TRANES: Instagram, Facebook, LinkedIn y YouTube.',
+        action: 'open-social-modal'
       },
       {
         id: 'equipo',
@@ -91,7 +91,7 @@
         categoryColor: '#ff6600',
         title: 'Cómo solicitar una pieza gráfica',
         desc: 'Pasos y requisitos para que su solicitud gráfica pueda desarrollarse a tiempo.',
-        image: 'assets/guia-solicitud.png',
+        image: 'assets/guia-solicitud.jpg?v=2',
         steps: [
           'Diligencie el formulario oficial e indique el objetivo, el público y el formato requerido.',
           'Adjunte los textos finales aprobados, referencias visuales y dimensiones específicas.',
@@ -100,7 +100,7 @@
         ],
         link: {
           href: solicitudPiezaUrl,
-          label: 'Ir al formulario de solicitud'
+          label: 'Solicitar pieza publicitaria'
         }
       },
       {
@@ -109,7 +109,7 @@
         categoryColor: '#1f6fd0',
         title: 'Uso correcto del logo corporativo',
         desc: 'Lineamientos para aplicar correctamente el logotipo, los colores y la identidad visual de TRANES.',
-        image: 'assets/guia-marca.png',
+        image: 'assets/guia-marca.jpg?v=2',
         steps: [
           'No estire ni deforme las proporciones originales del logotipo.',
           'Respete el área de seguridad y manténgala libre de textos u otros gráficos.',
@@ -124,7 +124,7 @@
         categoryColor: '#187a52',
         title: 'Guía de difusión en redes sociales',
         desc: 'Lineamientos de tono de voz, buenas prácticas y protocolo para publicaciones institucionales.',
-        image: 'assets/guia-redes.png',
+        image: 'assets/guia-redes.jpg?v=2',
         steps: [
           'Canalice o solicite aprobación de Publicidad y Mercadeo para toda comunicación pública externa.',
           'Mantenga un tono cercano, respetuoso y profesional, centrado en la seguridad y las personas.',
@@ -139,7 +139,7 @@
         categoryColor: '#7b1fa2',
         title: 'Producción fotográfica y de video',
         desc: 'Conozca cómo coordinar sesiones de fotos y videos en patios, sedes operativas y eventos.',
-        image: 'assets/guia-audiovisual.png',
+        image: 'assets/guia-audiovisual.jpg?v=2',
         steps: [
           'Solicite la jornada con mínimo 5 días de anticipación para planear el guion y los permisos.',
           'Coordine con SST el acceso seguro a patios o vehículos si se requiere filmación en campo.',
@@ -204,11 +204,11 @@
         tagColor: '#ff6600',
         summary: 'Gestión y coordinación de estrategias publicitarias, identidad corporativa y desarrollo de campañas visuales para TRANES.',
         specialty: 'Estrategia de marca, campañas y contenidos',
-        email: 'publicidad@tranes.com.co'
+        email: 'analistapublicidad2@tranes.com.co'
       },
       {
         name: 'María Camila Zapata Betancur',
-        role: 'Comunicadora social y audiovisual',
+        role: 'Analista de Publicidad',
         image: 'assets/team-camila.jpg',
         photoPos: 'center 46%',
         photoScale: 1.34,
@@ -218,7 +218,7 @@
         tagColor: '#1f6fd0',
         summary: 'Crea contenidos y piezas audiovisuales que comunican la identidad de TRANES, y apoya la producción y difusión de mensajes para los canales internos y externos.',
         specialty: 'Comunicación corporativa, producción audiovisual y contenidos',
-        email: 'publicidad@tranes.com.co'
+        email: 'analistapublicidad@tranes.com.co'
       }
     ],
 
@@ -246,28 +246,39 @@
       }
     ],
 
-    /* ── Políticas de marca (4 tarjetas estándar) ────────────────────── */
+    /* ── Políticas de marca (3 tarjetas con detalle desplegable) ─────── */
     policies: [
       {
         icon: 'timer',
         title: 'Tiempo de devolución',
         desc: 'El tiempo de entrega será de 1 a 3 días hábiles. Publicidad que se requiera urgente deberá ser notificada vía WhatsApp.',
-        href: '#condiciones',
-        label: 'Ver condición'
+        details: [
+          'Entrega estándar: de 1 a 3 días hábiles.',
+          'Las solicitudes urgentes se notifican por WhatsApp al equipo.',
+          'El conteo inicia cuando la solicitud está completa y aprobada.'
+        ]
       },
       {
         icon: 'checklist',
         title: 'Requerimientos específicos',
         desc: 'Incluye en tu solicitud el diseño, el mensaje y los detalles de la publicidad que necesitas para atenderte de manera oportuna y efectiva.',
-        href: '#condiciones',
-        label: 'Ver condición'
+        details: [
+          'Objetivo de la pieza y público al que va dirigida.',
+          'Mensaje o texto exacto que debe aparecer.',
+          'Formatos y canales donde se va a publicar.',
+          'Materiales disponibles: fotos, logos y documentos.'
+        ],
+        link: { href: solicitudPiezaUrl, label: 'Solicitar pieza publicitaria', external: true }
       },
       {
         icon: 'verified',
         title: 'Difusión de publicidad',
         desc: 'Toda pieza publicitaria deberá contar con la aprobación previa del área de Publicidad antes de ser difundida.',
-        href: '#condiciones',
-        label: 'Ver condición'
+        details: [
+          'Ninguna pieza se difunde sin aprobación del área.',
+          'Una vez aprobada, se comparte la versión final.',
+          'Si cambia el contenido, se solicita una nueva validación.'
+        ]
       }
     ]
   };
@@ -307,6 +318,20 @@
     var box = el('quick-grid');
     if (!box) return;
     box.innerHTML = (CFG.quickLinks || []).map(function (q) {
+      if (q.action === 'open-social-modal') {
+        return '<button type="button" class="pub-quick-card pub-quick-card--btn" onclick="pubOpenSocialModal()" aria-label="Abrir redes sociales oficiales de TRANES">' +
+          '<span class="pub-quick-icon" style="--qi:' + esc(q.color) + '">' + icon(q.icon) + '</span>' +
+          '<span class="pub-quick-text"><h3>' + esc(q.title) + '</h3><p>' + esc(q.desc) + '</p></span>' +
+          '<span class="pub-arrow">' + icon('arrow_forward') + '</span>' +
+          '</button>';
+      }
+      if (q.action === 'open-brand-modal') {
+        return '<button type="button" class="pub-quick-card pub-quick-card--btn" onclick="pubOpenBrandModal()" aria-label="Abrir manual de marca y descargas">' +
+          '<span class="pub-quick-icon" style="--qi:' + esc(q.color) + '">' + icon(q.icon) + '</span>' +
+          '<span class="pub-quick-text"><h3>' + esc(q.title) + '</h3><p>' + esc(q.desc) + '</p></span>' +
+          '<span class="pub-arrow">' + icon('arrow_forward') + '</span>' +
+          '</button>';
+      }
       var ext = q.external ? ' target="_blank" rel="noopener"' : '';
       return '<a class="pub-quick-card" href="' + esc(q.href || '#') + '"' + ext + '>' +
         '<span class="pub-quick-icon" style="--qi:' + esc(q.color) + '">' + icon(q.icon) + '</span>' +
@@ -403,16 +428,59 @@
   function renderPolicies() {
     var box = el('policies-grid');
     if (!box) return;
-    box.innerHTML = (CFG.policies || []).map(function (p) {
+
+    box.innerHTML = (CFG.policies || []).map(function (p, i) {
+      var panelId = 'pub-policy-panel-' + i;
+      var detailList = (p.details || []).map(function (d) {
+        return '<li>' + esc(d) + '</li>';
+      }).join('');
+
+      var cta = '';
+      if (p.link && p.link.href) {
+        cta = '<a class="pub-policy-cta" href="' + esc(p.link.href) + '"' +
+          (p.link.external ? ' target="_blank" rel="noopener"' : '') + '>' +
+          esc(p.link.label) + icon('arrow_forward') + '</a>';
+      }
+
+      var panel = '';
+      if (detailList || cta) {
+        panel = '<div class="pub-policy-detail" id="' + panelId + '" hidden>' +
+          (detailList ? '<ul>' + detailList + '</ul>' : '') + cta +
+          '</div>';
+      }
+
       return '<article class="pub-policy-item">' +
         icon(p.icon) +
         '<h3>' + esc(p.title) + '</h3>' +
         '<p>' + esc(p.desc) + '</p>' +
-        '<a class="pub-policy-link" href="' + esc(p.href) + '">' +
-          icon('arrow_forward') + ' ' + esc(p.label) +
-        '</a>' +
+        (panel
+          ? '<button type="button" class="pub-policy-link" aria-expanded="false" aria-controls="' + panelId + '">' +
+              '<span class="pub-policy-link-label">Ver condición</span>' +
+              icon('expand_more') +
+            '</button>'
+          : '') +
+        panel +
         '</article>';
     }).join('');
+
+    box.querySelectorAll('.pub-policy-link').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var item = btn.closest('.pub-policy-item');
+        var panel = document.getElementById(btn.getAttribute('aria-controls'));
+        var open = btn.getAttribute('aria-expanded') === 'true';
+
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        btn.querySelector('.pub-policy-link-label').textContent = open ? 'Ver condición' : 'Ocultar condición';
+        if (item) item.classList.toggle('is-open', !open);
+        if (panel) {
+          if (open) {
+            panel.hidden = true;
+          } else {
+            panel.hidden = false;
+          }
+        }
+      });
+    });
   }
 
   /* ── Modal de Guías ──────────────────────────────────────────────── */
@@ -436,15 +504,21 @@
       return '<li>' + esc(s) + '</li>';
     }).join('');
 
-    var isExt = g.link.href.startsWith('http');
-    var target = isExt ? ' target="_blank" rel="noopener"' : '';
-    el('modal-actions').innerHTML =
-      '<a class="pub-btn-primary" href="' + esc(g.link.href) + '"' + target + '>' +
-        icon('open_in_new') + ' ' + esc(g.link.label) +
-      '</a>' +
-      '<button type="button" class="pub-btn-secondary" onclick="pubCloseGuide()">' +
+    var actionsHtml = '';
+    if (g.id === 'como-solicitar' && g.link && g.link.href) {
+      var isExt = g.link.href.startsWith('http');
+      var target = isExt ? ' target=\"_blank\" rel=\"noopener\"' : '';
+      actionsHtml +=
+        '<a class=\"pub-btn-primary\" href=\"' + esc(g.link.href) + '\"' + target + '>' +
+          icon('open_in_new') + ' ' + esc(g.link.label || 'Solicitar una pieza gráfica') +
+        '</a>';
+    }
+    actionsHtml +=
+      '<button type=\"button\" class=\"pub-btn-secondary\" onclick=\"pubCloseGuide()\">' +
         icon('close') + ' Cerrar' +
       '</button>';
+
+    el('modal-actions').innerHTML = actionsHtml;
 
     el('guide-modal').classList.add('is-active');
     document.body.style.overflow = 'hidden';
@@ -455,15 +529,62 @@
     document.body.style.overflow = '';
   };
 
+  window.pubOpenBrandModal = function () {
+    var modal = el('brand-modal');
+    if (!modal) return;
+    modal.classList.add('is-active');
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.pubCloseBrandModal = function () {
+    var modal = el('brand-modal');
+    if (!modal) return;
+    modal.classList.remove('is-active');
+    document.body.style.overflow = '';
+  };
+
+  /* ── Modal de Redes Sociales ─────────────────────────────────────── */
+  window.pubOpenSocialModal = function () {
+    var modal = el('social-modal');
+    if (!modal) return;
+    modal.classList.add('is-active');
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.pubCloseSocialModal = function () {
+    var modal = el('social-modal');
+    if (!modal) return;
+    modal.classList.remove('is-active');
+    document.body.style.overflow = '';
+  };
+
   /* ── Listeners ───────────────────────────────────────────────────── */
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') window.pubCloseGuide();
+    if (e.key === 'Escape') {
+      window.pubCloseGuide();
+      window.pubCloseSocialModal();
+      window.pubCloseBrandModal();
+    }
   });
 
   var overlay = el('guide-modal');
   if (overlay) {
     overlay.addEventListener('click', function (e) {
       if (e.target === overlay) window.pubCloseGuide();
+    });
+  }
+
+  var socialOverlay = el('social-modal');
+  if (socialOverlay) {
+    socialOverlay.addEventListener('click', function (e) {
+      if (e.target === socialOverlay) window.pubCloseSocialModal();
+    });
+  }
+
+  var brandOverlay = el('brand-modal');
+  if (brandOverlay) {
+    brandOverlay.addEventListener('click', function (e) {
+      if (e.target === brandOverlay) window.pubCloseBrandModal();
     });
   }
 

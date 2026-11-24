@@ -10,8 +10,12 @@ Esta es una primera réplica funcional del diseño entregado. Está hecha con HT
 
 No necesita servidor ni instalación de Node para esta primera maqueta.
 
-## Qué ya está preparado
+> 📘 **Documentación del proyecto:**
+> - [Documentación Completa](docs/DOCUMENTACION_COMPLETA.md) — Arquitectura general, componentes, estado y ficha técnica.
+> - [Guía Microsoft Entra ID](docs/GUIA_MICROSOFT_ENTRA_ID.md) — Identidad, SSO y permisos corporativos en SharePoint.
+> - [Micrositio TI](docs/MICROSITIO-TI.md) — Estructura técnica y pautas del micrositio de TI / Sistemas.
 
+## Qué ya está preparado
 - Header estilo Microsoft 365 / SharePoint.
 - Navegación principal.
 - Hero.

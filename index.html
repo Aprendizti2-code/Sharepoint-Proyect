@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
   <!-- PRELOAD: recurso crítico de fuentes (font-display=swap evita bloqueo) -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
 
   <!-- CSS CRÍTICO: carga síncrona -->
   <link rel="stylesheet" href="styles.css?v=19" />
@@ -23,7 +23,7 @@
 
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" />
     <link rel="stylesheet" href="styles.css?v=19" />
   </noscript>
 
@@ -121,7 +121,7 @@
           <a href="#area-operaciones" role="menuitem"><span class="material-symbols-outlined">conveyor_belt</span> Operaciones</a>
           <a href="#area-comercial" role="menuitem"><span class="material-symbols-outlined">handshake</span> Comercial</a>
           <a href="gestion-humana.html" role="menuitem"><span class="material-symbols-outlined">groups</span> Gestión Humana</a>
-          <a href="#area-admon" role="menuitem"><span class="material-symbols-outlined">assignment_ind</span> Admon. Servicio</a>
+          <a href="admon-servicio.html" role="menuitem"><span class="material-symbols-outlined">assignment_ind</span> Admon. Servicio</a>
           <a href="#area-flota" role="menuitem"><span class="material-symbols-outlined">local_shipping</span> Flota Propia</a>
           <a href="#area-infraestructura" role="menuitem"><span class="material-symbols-outlined">precision_manufacturing</span> Infraestructura</a>
           <a href="#area-contabilidad" role="menuitem"><span class="material-symbols-outlined">account_balance</span> Contabilidad</a>
@@ -150,7 +150,7 @@
     </div>
 
     <div class="navright">
-      <a href="https://m365.cloud.microsoft/m365apps/75f31797-37c9-498e-8dc9-53c16a36afca?auth=2&amp;home=1&amp;origindomain=microsoft365&amp;client-request-id=19eeea6b-6a4e-407d-900d-0381fd544701" target="_blank" class="nav-btn nav-btn-highlight" title="Mesa de Ayuda TI — Crear y consultar tickets" rel="noopener">
+      <a href="https://planner.cloud.microsoft/ui/web/plan/tkiTsdT8Lkqn9SIajNS7SmUAHRKU/view/board?tid=50635641-caed-4bd9-9636-ef06f52b9199" target="_blank" class="nav-btn nav-btn-highlight" title="Mesa de Ayuda TI — Crear y consultar tickets" rel="noopener">
         <span class="material-symbols-outlined">headset_mic</span> Mesa de Ayuda TI
       </a>
     </div>
@@ -167,7 +167,7 @@
 
     <!-- BANNERS DE ACCESO RÁPIDO (3 BANNERS SUPERIORES) -->
     <section class="feature-grid" aria-label="Accesos destacados">
-      <a href="https://m365.cloud.microsoft/m365apps/75f31797-37c9-498e-8dc9-53c16a36afca?auth=2&amp;home=1&amp;origindomain=microsoft365&amp;client-request-id=19eeea6b-6a4e-407d-900d-0381fd544701" target="_blank" rel="noopener" class="feature-card feature-card-with-text" title="Soporte TI" aria-label="Banner de Soporte TI">
+      <a href="https://planner.cloud.microsoft/ui/web/plan/tkiTsdT8Lkqn9SIajNS7SmUAHRKU/view/board?tid=50635641-caed-4bd9-9636-ef06f52b9199" target="_blank" rel="noopener" class="feature-card feature-card-with-text" title="Soporte TI" aria-label="Banner de Soporte TI">
         <img src="assets/1 (1).jpg" class="card-bg-img-absolute" alt="Consulta tu Flota y Monitoreo GPS" width="1200" height="630" />
         <div class="card-overlay-mimic">
           <div class="card-icon-mimic"><span class="material-symbols-outlined" aria-hidden="true">support_agent</span></div>
@@ -213,77 +213,52 @@
         </div>
         
         <div class="news-list">
-          <article class="news-item">
-            <div class="news-thumb" style="background-image: url('assets/news-platform.jpg');" role="img" aria-label="Colaboradores consultando una plataforma en su computador" loading="lazy"></div>
+          <article class="news-item" onclick="openNewsModal(0)" role="button" tabindex="0" aria-label="Noticia: Conoce el despliegue de la intranet">
+            <div class="news-thumb" style="background-image: url('assets/news-platform.webp');" role="img" aria-label="Colaboradores consultando una plataforma en su computador" loading="lazy"></div>
             <div class="news-info">
-              <span class="tag tag-blue">TI / Sistemas</span>
-              <h3><a href="ti-sistemas.html">Novedades de la plataforma</a></h3>
-              <p>Explora el micrositio de TI: allí encuentras guías, buenas prácticas, equipo y acceso a la Mesa de Ayuda.</p>
+              <span class="tag tag-blue">Lanzamiento</span>
+              <h3><span class="news-title-link">Conoce el despliegue de la intranet</span></h3>
+              <p>La nueva intranet llega para conectar equipos y facilitar el acceso a la información y los servicios de la organización.</p>
               <small><span class="material-symbols-outlined icon-small" aria-hidden="true">schedule</span> <time datetime="2026-11-04">04 nov 2026</time></small>
-              <details class="news-expanded">
-                <summary><span class="news-more">Ver noticia completa</span><span class="news-less">Ver menos</span></summary>
-                <div class="news-expanded-content">
-                  <p>En el micrositio de TI / Sistemas puedes consultar las guías y buenas prácticas, conocer al equipo y encontrar los accesos a los servicios de soporte.</p>
-                  <a href="ti-sistemas.html">Visitar TI / Sistemas</a>
-                </div>
-              </details>
+              <span class="news-btn-expand">
+                Ver noticia completa <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+              </span>
             </div>
           </article>
-          <article class="news-item">
-            <div class="news-thumb" style="background-image: url('assets/news-ticket.jpg');" role="img" aria-label="Equipo colaborando frente a sus computadores" loading="lazy"></div>
+          <article class="news-item" onclick="openNewsModal(1)" role="button" tabindex="0" aria-label="Noticia: Cómo crear un ticket de soporte">
+            <div class="news-thumb" style="background-image: url('assets/news-soporte.webp');" role="img" aria-label="Usuario trabajando en laptop redactando ticket de soporte" loading="lazy"></div>
             <div class="news-info">
               <span class="tag tag-orange">Consejo rápido</span>
-              <h3><a href="ti-sistemas.html#guias">Cómo crear un ticket de soporte</a></h3>
+              <h3><span class="news-title-link">Cómo crear un ticket de soporte</span></h3>
               <p>Describe qué ocurre, desde cuándo y a quién afecta. Adjunta una captura del error para ayudar al equipo a resolverlo.</p>
               <small><span class="material-symbols-outlined icon-small" aria-hidden="true">schedule</span> <time datetime="2026-11-03">03 nov 2026</time></small>
-              <details class="news-expanded">
-                <summary><span class="news-more">Ver paso a paso</span><span class="news-less">Ver menos</span></summary>
-                <div class="news-expanded-content">
-                  <ol>
-                    <li>Abre la Mesa de Ayuda TI.</li>
-                    <li>Crea una solicitud en el tablero de soporte.</li>
-                    <li>Indica qué equipo o servicio presenta el problema y desde cuándo.</li>
-                    <li>Adjunta una captura o el mensaje de error y guarda el ticket.</li>
-                  </ol>
-                  <a href="ti-sistemas.html#guias">Consultar guía completa</a>
-                </div>
-              </details>
+              <span class="news-btn-expand">
+                Ver paso a paso <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+              </span>
             </div>
           </article>
-          <article class="news-item">
-            <div class="news-thumb" style="background-image: url('assets/news-calendar.jpg');" role="img" aria-label="Calendario mensual de actividades" loading="lazy"></div>
+          <article class="news-item" onclick="openNewsModal(2)" role="button" tabindex="0" aria-label="Noticia: Descubre la nueva Mesa de Servicios">
+            <div class="news-thumb" style="background-image: url('assets/news-ticket.webp');" role="img" aria-label="Equipo colaborando frente a sus computadores" loading="lazy"></div>
             <div class="news-info">
-              <span class="tag tag-red">Intranet</span>
-              <h3>Consulta el calendario y las comunicaciones</h3>
-              <p>Revisa las publicaciones de la intranet y el calendario para tener presentes las actividades y fechas importantes.</p>
+              <span class="tag tag-red">Próximamente</span>
+              <h3><span class="news-title-link">Descubre la nueva Mesa de Servicios</span></h3>
+              <p>Muy pronto podrás crear y consultar tus tickets en un solo lugar, con más claridad y seguimiento para cada solicitud.</p>
               <small><span class="material-symbols-outlined icon-small" aria-hidden="true">schedule</span> <time datetime="2026-11-02">02 nov 2026</time></small>
-              <details class="news-expanded">
-                <summary><span class="news-more">Ver información</span><span class="news-less">Ver menos</span></summary>
-                <div class="news-expanded-content">
-                  <p>Consulta el calendario corporativo para revisar las fechas y actividades publicadas. Las comunicaciones de la intranet se actualizarán aquí.</p>
-                  <a href="calendario.html">Abrir calendario</a>
-                </div>
-              </details>
+              <span class="news-btn-expand">
+                Conoce más <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+              </span>
             </div>
           </article>
-          <article class="news-item">
-            <div class="news-thumb" style="background-image: url('assets/news-security.jpg');" role="img" aria-label="Circuitos y tecnología digital" loading="lazy"></div>
+          <article class="news-item" onclick="openNewsModal(3)" role="button" tabindex="0" aria-label="Noticia: Verifica antes de abrir un enlace">
+            <div class="news-thumb" style="background-image: url('assets/news-security.webp');" role="img" aria-label="Circuitos y tecnología digital" loading="lazy"></div>
             <div class="news-info">
               <span class="tag tag-yellow">Seguridad digital</span>
-              <h3>Verifica antes de abrir un enlace</h3>
+              <h3><span class="news-title-link">Verifica antes de abrir un enlace</span></h3>
               <p>Comprueba el remitente y el destino del enlace. Si algo parece sospechoso, no compartas tus claves y consulta con TI.</p>
               <small><span class="material-symbols-outlined icon-small" aria-hidden="true">schedule</span> <time datetime="2026-10-30">30 oct 2026</time></small>
-              <details class="news-expanded">
-                <summary><span class="news-more">Ver recomendaciones</span><span class="news-less">Ver menos</span></summary>
-                <div class="news-expanded-content">
-                  <ul>
-                    <li>Revisa cuidadosamente la dirección del remitente y del sitio antes de iniciar sesión.</li>
-                    <li>No compartas contraseñas ni códigos de verificación.</li>
-                    <li>Si el mensaje o el enlace te parece sospechoso, no lo abras y consulta con el equipo de TI.</li>
-                  </ul>
-                  <a href="ti-sistemas.html">Más información de seguridad digital</a>
-                </div>
-              </details>
+              <span class="news-btn-expand">
+                Ver recomendaciones <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+              </span>
             </div>
           </article>
         </div>
@@ -317,8 +292,13 @@
               </div>
             </div>
 
-            <a class="area-card" id="area-admon" href="https://tranes1.sharepoint.com/sites/Intranet/Documentos%20compartidos/Forms/AllItems.aspx?d=wf2c07b371757443e8c7f8fe1ed202d38&amp;csf=1&amp;web=1&amp;e=WYE6WF&amp;ovuser=50635641%2Dcaed%2D4bd9%2D9636%2Def06f52b9199%2CAprendizti2%40tranes%2Ecom%2Eco&amp;TeamsCID=5b3e606b%2D93b3%2D40b8%2Db46c%2D83f2b498e726&amp;OR=Teams%2DHL&amp;CT=1791557364844&amp;clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiI0OS8yNjA5MTcxMjIxMyIsIkhhc0ZlZGVyYXRlZFVzZXIiOmZhbHNlfQ%3D%3D&amp;CID=0c3543a2%2Dc04f%2Df000%2D7d4c%2Dbcb42031ac53&amp;cidOR=SPO&amp;FolderCTID=0x0120009D626C6DF11AB5438265727F0FFD326C&amp;id=%2Fsites%2FIntranet%2FDocumentos%20compartidos%2FTR%C3%81MITES" target="_blank" rel="noopener" style="--col-accent: #00897b;">
-              <div class="area-head"><span class="material-symbols-outlined" aria-hidden="true">assignment_ind</span> Admon. Servicio</div></a>
+            <div class="area-card" id="area-admon" style="--col-accent: #00897b;">
+              <div class="area-head"><span class="material-symbols-outlined" aria-hidden="true">assignment_ind</span> Admon. Servicio</div>
+              <div class="area-ti-links">
+                <a class="area-ti-go" href="admon-servicio.html" title="Abrir el micrositio de Admón. Servicio"><span class="material-symbols-outlined" aria-hidden="true">web</span> Micrositio</a>
+                <a class="area-ti-folder" href="https://tranes1.sharepoint.com/sites/Intranet/Documentos%20compartidos/Forms/AllItems.aspx?d=wf2c07b371757443e8c7f8fe1ed202d38&amp;csf=1&amp;web=1&amp;e=WYE6WF&amp;ovuser=50635641%2Dcaed%2D4bd9%2D9636%2Def06f52b9199%2CAprendizti2%40tranes%2Ecom%2Eco&amp;TeamsCID=5b3e606b%2D93b3%2D40b8%2Db46c%2D83f2b498e726&amp;OR=Teams%2DHL&amp;CT=1791557364844&amp;clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiI0OS8yNjA5MTcxMjIxMyIsIkhhc0ZlZGVyYXRlZFVzZXIiOmZhbHNlfQ%3D%3D&amp;CID=0c3543a2%2Dc04f%2Df000%2D7d4c%2Dbcb42031ac53&amp;cidOR=SPO&amp;FolderCTID=0x0120009D626C6DF11AB5438265727F0FFD326C&amp;id=%2Fsites%2FIntranet%2FDocumentos%20compartidos%2FTR%C3%81MITES" target="_blank" rel="noopener" title="Abrir carpeta de documentos de Admón. Servicio"><span class="material-symbols-outlined" aria-hidden="true">folder_open</span> Carpeta</a>
+              </div>
+            </div>
 
             <a class="area-card" id="area-flota" href="https://tranes1.sharepoint.com/:f:/r/sites/Intranet/Documentos%20compartidos/FLOTA%20PROPIA?d=w7da3fb46e50f436a878a8850b0ada885&amp;csf=1&amp;web=1&amp;e=8VM78w&amp;xsdata=MDV8MDJ8fDhkOGMwOWQxZmI1MjQyMTVlZjZjMDhkZjI2MTQwODIxfDUwNjM1NjQxY2FlZDRiZDk5NjM2ZWYwNmY1MmI5MTk5fDB8MHw2MzkyNzE1Mzk1ODc1NDI4OTJ8VW5rbm93bnxWR1ZoYlhOVFpXTjFjbWwwZVZObGNuWnBZMlY4ZXlKRFFTSTZJbFJsWVcxelgwRlVVRk5sY25acFkyVmZVMUJQVEU5R0lpd2lWaUk2SWpBdU1DNHdNREF3SWl3aVVDSTZJbGRwYmpNeUlpd2lRVTRpT2lKUGRHaGxjaUlzSWxkVUlqb3hNWDA9fDF8TDJOb1lYUnpMekU1T21OaVpqTTVaRGM1TFRKbE1EWXROR0V5TWkwNFl6azRMV0ZpWkdSaFltSmlNREV6WkY5a1lXWmpORFF3WlMwd016Z3pMVFJsWmpZdFlqTm1PQzB5TkRZNE1XVXhObVUxWXpSQWRXNXhMbWRpYkM1emNHRmpaWE12YldWemMyRm5aWE12TVRjNU1UVTFOekUxTmpnME53PT18ZDg1ZGE1ZDhhNDQwNGJiNDFkYWYwOGRmMjYxNDA4MjF8MzFjNWE1N2U2OTUxNGE0YzhjNzM2NTYxYmZmMjc5ZTQ%3D&amp;sdata=MlcvSnBIeGpMTy9MSUVBVjYrK29ZT0ttd0RuUzJnRGt3Z293U1IvczJxMD0%3D&amp;ovuser=50635641-caed-4bd9-9636-ef06f52b9199%2CAprendizti2%40tranes.com.co&amp;TeamsCID=ed97ee92-ab7b-4ff1-a905-09258cd256c3&amp;OR=Teams-HL&amp;CT=1791557610716&amp;clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiI0OS8yNjA5MTcxMjIxMyIsIkhhc0ZlZGVyYXRlZFVzZXIiOmZhbHNlfQ%3D%3D" target="_blank" rel="noopener" style="--col-accent: #e65100;">
               <div class="area-head"><span class="material-symbols-outlined" aria-hidden="true">local_shipping</span> Flota Propia</div></a>
@@ -333,7 +313,7 @@
             <div class="area-card" id="area-financiera" style="--col-accent: #0277bd;">
               <div class="area-head"><span class="material-symbols-outlined" aria-hidden="true">payments</span> Financiera</div>
               <div class="area-ti-links">
-                <a class="area-ti-go" href="financiera.html" title="Abrir el micrositio del Área Financiera"><span class="material-symbols-outlined" aria-hidden="true">web</span> Micrositio</a>
+                <span class="area-ti-go area-ti-soon" role="status" aria-label="Micrositio de Financiera próximamente"><span class="material-symbols-outlined" aria-hidden="true">schedule</span> Próximamente</span>
                 <a class="area-ti-folder" href="https://tranes1.sharepoint.com/sites/Intranet/Documentos%20compartidos/FINANCIERA" target="_blank" rel="noopener" title="Abrir carpeta de documentos de Financiera"><span class="material-symbols-outlined" aria-hidden="true">folder_open</span> Carpeta</a>
               </div>
             </div>
@@ -510,7 +490,7 @@
     </section>
 
     <!-- BANNER DE APLICACIONES CORPORATIVAS (ADAPTADO DEL CUADRO TRANSVERSAL) -->
-    <section class="governance-bar-section">
+    <section class="governance-bar-section" id="aplicaciones">
       <div class="governance-container">
         <div class="gov-left">
           <div class="gov-icon" aria-hidden="true">
@@ -581,6 +561,40 @@
     </div>
   </footer>
 
-  <script src="app.js?v=8" defer></script>
+  <!-- MODAL DE NOTICIAS Y COMUNICACIONES -->
+  <div class="news-modal-overlay" id="news-modal" role="dialog" aria-modal="true" aria-labelledby="news-modal-title">
+    <div class="news-dialog">
+      <div class="news-dialog-header">
+        <div class="news-dialog-title-group">
+          <div class="news-dialog-meta">
+            <span class="tag" id="news-modal-tag"></span>
+            <span class="news-dialog-date" id="news-modal-date"></span>
+          </div>
+          <h2 id="news-modal-title"></h2>
+          <p class="news-dialog-desc" id="news-modal-desc"></p>
+        </div>
+        <button type="button" class="news-dialog-close-btn" onclick="closeNewsModal()" aria-label="Cerrar noticia">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="news-dialog-body">
+        <div class="news-dialog-image-box" id="news-modal-img-box">
+          <img id="news-modal-img" src="" alt="" />
+        </div>
+        <div class="news-dialog-fulltext" id="news-modal-content"></div>
+      </div>
+      <div class="news-dialog-footer">
+        <a class="news-dialog-cta" id="news-modal-cta" href="#">
+          <span>Ver enlace</span>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+        </a>
+        <button type="button" class="news-dialog-btn-close" onclick="closeNewsModal()">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span> Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=9" defer></script>
 </body>
 </html>

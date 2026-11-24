@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Ilustración de bienestar: personas celebrando con globos y confeti en tonos naranja y verde de TRANES">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff8f2"/>
+      <stop offset="55%" stop-color="#ffefe2"/>
+      <stop offset="100%" stop-color="#ffe3cd"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff8f4a"/>
+      <stop offset="100%" stop-color="#f25c00"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22a874"/>
+      <stop offset="100%" stop-color="#0b6b45"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd39b"/>
+      <stop offset="100%" stop-color="#f6b06a"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="38"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <!-- fondo -->
+  <rect width="1200" height="750" fill="url(#bg)"/>
+
+  <!-- manchas suaves -->
+  <circle cx="150" cy="690" r="250" fill="#ffc9a3" opacity="0.55" filter="url(#soft)"/>
+  <circle cx="1060" cy="90" r="230" fill="#ffbf95" opacity="0.5" filter="url(#soft)"/>
+  <circle cx="640" cy="430" r="330" fill="url(#halo)"/>
+
+  <!-- piso -->
+  <path d="M0 668 Q 300 620 600 640 T 1200 660 L1200 750 L0 750 Z" fill="#ffe9d6" opacity="0.9"/>
+
+  <!-- globos -->
+  <g>
+    <path d="M398 300 C 372 372 386 430 430 468" fill="none" stroke="#c98d63" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+    <path d="M604 256 C 596 336 566 400 544 456" fill="none" stroke="#b8875f" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+    <path d="M824 306 C 852 380 840 434 796 470" fill="none" stroke="#c98d63" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+
+    <ellipse cx="398" cy="236" rx="74" ry="88" fill="url(#orange)"/>
+    <path d="M392 322 L404 322 L398 334 Z" fill="#e35600"/>
+    <ellipse cx="372" cy="200" rx="16" ry="24" fill="#ffffff" opacity="0.28" transform="rotate(-18 372 200)"/>
+
+    <ellipse cx="604" cy="176" rx="82" ry="96" fill="url(#green)"/>
+    <path d="M598 270 L610 270 L604 282 Z" fill="#0a5c3b"/>
+    <ellipse cx="576" cy="136" rx="17" ry="26" fill="#ffffff" opacity="0.3" transform="rotate(-18 576 136)"/>
+
+    <ellipse cx="824" cy="242" rx="70" ry="84" fill="url(#sand)"/>
+    <path d="M818 324 L830 324 L824 336 Z" fill="#e09a52"/>
+    <ellipse cx="800" cy="208" rx="15" ry="23" fill="#ffffff" opacity="0.32" transform="rotate(-18 800 208)"/>
+  </g>
+
+  <!-- figuras abstractas celebrando -->
+  <g stroke-linecap="round">
+    <!-- persona izquierda -->
+    <g>
+      <path d="M412 656 L 422 566 Q 424 552 438 552 L 496 552 Q 510 552 512 566 L 522 656 Z" fill="url(#orange)"/>
+      <path d="M428 580 L 386 512" stroke="url(#orange)" stroke-width="17" fill="none"/>
+      <circle cx="470" cy="502" r="42" fill="#f7c9a3"/>
+      <path d="M432 492 A 42 42 0 0 1 508 492 A 52 52 0 0 0 432 492 Z" fill="#5b3a2e" opacity="0.85"/>
+    </g>
+    <!-- persona centro -->
+    <g>
+      <path d="M534 682 L 546 534 Q 548 518 564 518 L 636 518 Q 652 518 654 534 L 666 682 Z" fill="url(#green)"/>
+      <path d="M552 552 L 512 470" stroke="url(#green)" stroke-width="18" fill="none"/>
+      <path d="M648 552 L 690 470" stroke="url(#green)" stroke-width="18" fill="none"/>
+      <circle cx="600" cy="462" r="47" fill="#e8ab7d"/>
+      <path d="M553 452 A 47 47 0 0 1 647 452 A 58 58 0 0 0 553 452 Z" fill="#3f2a22" opacity="0.85"/>
+    </g>
+    <!-- persona derecha -->
+    <g>
+      <path d="M676 656 L 686 570 Q 688 556 702 556 L 758 556 Q 772 556 774 570 L 784 656 Z" fill="url(#sand)"/>
+      <path d="M768 584 L 812 520" stroke="url(#sand)" stroke-width="17" fill="none"/>
+      <circle cx="730" cy="508" r="40" fill="#c98a5e"/>
+      <path d="M694 500 A 40 40 0 0 1 766 500 A 50 50 0 0 0 694 500 Z" fill="#2e2018" opacity="0.85"/>
+    </g>
+  </g>
+
+  <!-- mesa / base -->
+  <rect x="352" y="656" width="496" height="16" rx="8" fill="#ffffff" opacity="0.75"/>
+  <rect x="392" y="672" width="12" height="30" rx="6" fill="#ffffff" opacity="0.6"/>
+  <rect x="796" y="672" width="12" height="30" rx="6" fill="#ffffff" opacity="0.6"/>
+
+  <!-- confeti -->
+  <g opacity="0.9">
+    <circle cx="288" cy="392" r="9" fill="#ff6600"/>
+    <circle cx="330" cy="512" r="7" fill="#0b6b45"/>
+    <circle cx="960" cy="418" r="8" fill="#ff6600"/>
+    <circle cx="1012" cy="330" r="6" fill="#f6b06a"/>
+    <circle cx="922" cy="536" r="6" fill="#0b6b45"/>
+    <rect x="250" y="292" width="16" height="16" rx="4" fill="#f6b06a" transform="rotate(22 258 300)"/>
+    <rect x="1006" y="470" width="18" height="14" rx="4" fill="#ff6600" transform="rotate(-18 1015 477)"/>
+    <rect x="880" y="180" width="14" height="14" rx="4" fill="#0b6b45" transform="rotate(30 887 187)"/>
+    <rect x="200" y="200" width="13" height="13" rx="3" fill="#ff8f4a" transform="rotate(-24 206 206)"/>
+    <rect x="344" y="164" width="11" height="11" rx="3" fill="#22a874" transform="rotate(12 349 169)"/>
+  </g>
+
+  <!-- textura -->
+  <rect width="1200" height="750" filter="url(#grain)" opacity="0.5"/>
+</svg>

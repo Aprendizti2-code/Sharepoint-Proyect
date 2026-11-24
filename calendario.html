@@ -8,14 +8,23 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" media="print" onload="this.media='all'" />
   <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
   </noscript>
 
   <link rel="stylesheet" href="styles.css?v=17" />
+
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('tranes-theme');
+      if (savedTheme === 'dark' || savedTheme === 'blue') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (e) {}
+  </script>
 
   <script>
     try { history.scrollRestoration = 'manual'; } catch (e) {}
@@ -47,10 +56,11 @@
       min-width: 0;
     }
     .cal-brand img {
-      height: 30px;
-      background: #fff;
-      padding: 3px 8px;
-      border-radius: 6px;
+      display: block;
+      width: 170px;
+      height: auto;
+      max-height: 54px;
+      object-fit: contain;
     }
     .cal-brand span {
       font-weight: 700;
@@ -431,6 +441,54 @@
     }
     .cal-upcoming li.none:hover { border-color: #e6eaf1; }
 
+    html[data-theme="dark"] body {
+      color-scheme: dark;
+      --page-bg: #0f1318;
+      --text-dark: #f1f5f9;
+      --text-gray: #aab6c5;
+      --border: #303b4b;
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.28);
+      background: var(--page-bg);
+      color: var(--text-dark);
+    }
+    html[data-theme="dark"] .cal-card { background: #161c24; border-color: #303b4b; }
+    html[data-theme="dark"] .cal-day { color: #f1f5f9; background: #161c24; border-color: #303b4b; }
+    html[data-theme="dark"] .cal-day:hover { background: #252e3a; }
+    html[data-theme="dark"] .cal-day.is-other { color: #748094; background: #11161d; }
+    html[data-theme="dark"] .cal-day.is-today { background: #30241e; }
+    html[data-theme="dark"] .cal-chip { color: #e2e8f0; background: #252e3a; }
+    html[data-theme="dark"] .cal-side { background: #11161d; border-color: #303b4b; }
+    html[data-theme="dark"] #cal-form,
+    html[data-theme="dark"] .cal-list li,
+    html[data-theme="dark"] .cal-upcoming li,
+    html[data-theme="dark"] .cal-empty { color: #f1f5f9; background: #161c24; border-color: #303b4b; }
+    html[data-theme="dark"] #cal-form input[type="text"],
+    html[data-theme="dark"] #cal-form input[type="time"] { color-scheme: dark; color: #f1f5f9; background: #0f1318; border-color: #465365; }
+    html[data-theme="dark"] .cal-colors button[aria-pressed="true"] { box-shadow: 0 0 0 2px #f1f5f9; }
+
+    html[data-theme="blue"] body {
+      color-scheme: dark;
+      --page-bg: #101a29;
+      --text-dark: #f1f5f9;
+      --text-gray: #aab6c5;
+      --border: #34445a;
+      background: var(--page-bg);
+      color: var(--text-dark);
+    }
+    html[data-theme="blue"] .cal-card { background: #172338; border-color: #34445a; }
+    html[data-theme="blue"] .cal-day { color: #f1f5f9; background: #172338; border-color: #34445a; }
+    html[data-theme="blue"] .cal-day:hover { background: #22324a; }
+    html[data-theme="blue"] .cal-day.is-other { color: #8393a9; background: #121e30; }
+    html[data-theme="blue"] .cal-day.is-today { background: #2d2a27; }
+    html[data-theme="blue"] .cal-chip { color: #e2e8f0; background: #26364c; }
+    html[data-theme="blue"] .cal-side { background: #121e30; border-color: #34445a; }
+    html[data-theme="blue"] #cal-form,
+    html[data-theme="blue"] .cal-list li,
+    html[data-theme="blue"] .cal-upcoming li,
+    html[data-theme="blue"] .cal-empty { color: #f1f5f9; background: #172338; border-color: #34445a; }
+    html[data-theme="blue"] #cal-form input[type="text"],
+    html[data-theme="blue"] #cal-form input[type="time"] { color-scheme: dark; color: #f1f5f9; background: #101a29; border-color: #465a75; }
+
     @media (max-width: 1080px) {
       .cal-body { grid-template-columns: 1fr; }
       .cal-side { border-left: 0; border-top: 1px solid #eef1f5; }
@@ -453,7 +511,7 @@
 <body>
   <header class="cal-topbar">
     <a class="cal-brand" href="index.html">
-      <img src="assets/logo-tranes.png" alt="TRANES" />
+      <img src="assets/logo-tranes-darknav.png" alt="TRANES" />
       <span>Calendario Corporativo</span>
     </a>
     <a class="cal-back" href="index.html">

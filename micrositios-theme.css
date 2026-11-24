@@ -1,6 +1,8 @@
-html[data-theme="dark"] body.ti-page,
+﻿html[data-theme="dark"] body.ti-page,
 html[data-theme="dark"] body.gh-page,
 html[data-theme="dark"] body.pub-page,
+html[data-theme="dark"] body.fin-page,
+body[data-theme="dark"].fin-page,
 body[data-theme="dark"].ti-page,
 body[data-theme="dark"].gh-page,
 body[data-theme="dark"].pub-page {
@@ -113,3 +115,76 @@ body[data-theme="dark"] .ti-dialog-btn--secondary:hover,
 body[data-theme="dark"] .pub-btn-secondary:hover {
   background: #252e3a;
 }
+
+/* --------------------------------------------------------------------------
+   LOGOTIPO TRANES â€” placa blanca compartida por todos los micrositios.
+   La imagen (logo-tranes-oficial.png) ya viene recortada y con fondo
+   transparente, asÃ­ que solo se contiene dentro de la placa.
+   -------------------------------------------------------------------------- */
+.ti-logo-clip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: auto;
+  height: 48px;
+  padding: 0;
+  box-sizing: border-box;
+  background: transparent !important;
+  border-radius: 0;
+  overflow: visible;
+  flex: 0 0 auto;
+}
+
+.ti-logo-clip img {
+  position: static;
+  display: block;
+  width: auto;
+  height: 48px;
+  max-width: 220px;
+  max-height: 48px;
+  left: auto;
+  top: auto;
+  object-fit: contain;
+}
+
+.ti-logo-clip--sm {
+  width: auto;
+  height: 40px;
+  padding: 0;
+}
+
+.ti-logo-clip--sm img {
+  height: 40px;
+  max-height: 40px;
+}
+
+@media (max-width: 640px) {
+  .ti-logo-clip {
+    width: auto;
+    height: 40px;
+    padding: 0;
+  }
+  .ti-logo-clip img {
+    height: 40px;
+    max-height: 40px;
+  }
+}
+
+/* En pantallas muy angostas el botÃ³n de acciÃ³n de la barra se reduce a icono
+   para dejar visible el botÃ³n de menÃº mÃ³vil. */
+@media (max-width: 640px) {
+  .ti-nav .nav-btn-highlight {
+    padding: 8px;
+    border-radius: 50%;
+    font-size: 0;
+    gap: 0;
+    line-height: 0;
+  }
+  .ti-nav .nav-btn-highlight .material-symbols-outlined {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+}
+
+

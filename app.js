@@ -296,10 +296,146 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeTopPanels();
+    if (e.key === 'Escape') {
+      closeTopPanels();
+      if (typeof window.closeNewsModal === 'function') window.closeNewsModal();
+    }
   });
 
 });
+
+// ============================================
+// 11. MODAL DE NOTICIAS Y COMUNICACIONES
+// ============================================
+(function () {
+  var newsData = [
+    {
+      tag: 'Lanzamiento',
+      tagClass: 'tag-blue',
+      date: '04 nov 2026',
+      title: 'Conoce el despliegue de la intranet',
+      desc: 'La nueva intranet llega para conectar equipos y facilitar el acceso a la información y los servicios de la organización.',
+      image: 'assets/news-platform.webp',
+      content: '<p>El despliegue de la intranet inicia una nueva etapa de colaboración en TRANES: explora sus espacios, descubre los recursos disponibles y encuentra en un solo lugar la información que necesitas para tu trabajo.</p><p>Desde esta plataforma centralizada podrás acceder a los micrositios de cada área, consultar formatos oficiales, políticas institucionales, calendarios de eventos y registrar solicitudes de forma rápida y segura.</p>',
+      ctaText: 'Explorar la intranet',
+      ctaHref: 'ti-sistemas.html'
+    },
+    {
+      tag: 'Consejo rápido',
+      tagClass: 'tag-orange',
+      date: '03 nov 2026',
+      title: 'Cómo crear un ticket de soporte',
+      desc: 'Describe qué ocurre, desde cuándo y a quién afecta. Adjunta una captura del error para ayudar al equipo a resolverlo.',
+      image: 'assets/news-soporte.webp',
+      content: '<p>Sigue este paso a paso para radicar correctamente tus requerimientos en el tablero de soporte:</p><ol><li><strong>Abre la Mesa de Ayuda TI:</strong> Accede desde el enlace o los accesos rápidos.</li><li><strong>Crea una solicitud:</strong> Selecciona el tablero correspondiente al tipo de requerimiento.</li><li><strong>Detalla el incidente:</strong> Indica qué equipo, plataforma o servicio presenta la novedad y desde cuándo ocurre.</li><li><strong>Adjunta evidencias:</strong> Agrega capturas de pantalla o el mensaje de error exacto para acelerar el diagnóstico.</li><li><strong>Guarda el ticket:</strong> Recibirás confirmación y un responsable asignado.</li></ol>',
+      ctaText: 'Consultar guía completa',
+      ctaHref: 'ti-sistemas.html#guias'
+    },
+    {
+      tag: 'Próximamente',
+      tagClass: 'tag-red',
+      date: '02 nov 2026',
+      title: 'Descubre la nueva Mesa de Servicios',
+      desc: 'Muy pronto podrás crear y consultar tus tickets en un solo lugar, con más claridad y seguimiento para cada solicitud.',
+      image: 'assets/news-ticket.webp',
+      content: '<p>Estamos preparando una nueva Mesa de Servicios para facilitar la atención de tus requerimientos en toda la organización.</p><p>Desde allí podrás registrar tickets, describir lo que necesitas y hacer seguimiento en tiempo real al estado de cada caso. Pronto compartiremos la fecha de lanzamiento oficial y las capacitaciones para comenzar a usarla.</p>',
+      ctaText: 'Conocer servicios de TI',
+      ctaHref: 'ti-sistemas.html'
+    },
+    {
+      tag: 'Seguridad digital',
+      tagClass: 'tag-yellow',
+      date: '30 oct 2026',
+      title: 'Verifica antes de abrir un enlace',
+      desc: 'Comprueba el remitente y el destino del enlace. Si algo parece sospechoso, no compartas tus claves y consulta con TI.',
+      image: 'assets/news-security.webp',
+      content: '<p>Protege la información institucional teniendo en cuenta las siguientes recomendaciones de ciberseguridad:</p><ul><li><strong>Revisa el remitente:</strong> Verifica cuidadosamente la dirección de correo y la URL del enlace antes de hacer clic o iniciar sesión.</li><li><strong>Protege tus credenciales:</strong> Nunca compartas contraseñas, códigos de verificación ni datos confidenciales.</li><li><strong>Reporta anomalías:</strong> Si un mensaje, archivo adjunto o enlace te parece sospechoso, no lo abras y comunícate inmediatamente con el equipo de TI.</li></ul>',
+      ctaText: 'Más de seguridad digital',
+      ctaHref: 'ti-sistemas.html'
+    }
+  ];
+
+  window.openNewsModal = function (idx) {
+    var item = newsData[idx];
+    if (!item) return;
+
+    var modal = document.getElementById('news-modal');
+    var tag = document.getElementById('news-modal-tag');
+    var date = document.getElementById('news-modal-date');
+    var title = document.getElementById('news-modal-title');
+    var desc = document.getElementById('news-modal-desc');
+    var imgBox = document.getElementById('news-modal-img-box');
+    var img = document.getElementById('news-modal-img');
+    var content = document.getElementById('news-modal-content');
+    var cta = document.getElementById('news-modal-cta');
+
+    if (tag) {
+      tag.className = 'tag ' + (item.tagClass || 'tag-blue');
+      tag.textContent = item.tag;
+    }
+
+    if (date) {
+      date.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">schedule</span> ' + item.date;
+    }
+
+    if (title) title.textContent = item.title;
+    if (desc) desc.textContent = item.desc;
+
+    if (img && imgBox) {
+      if (item.image) {
+        img.src = item.image;
+        img.alt = item.title;
+        imgBox.style.display = 'block';
+      } else {
+        imgBox.style.display = 'none';
+      }
+    }
+
+    if (content) content.innerHTML = item.content;
+
+    if (cta) {
+      if (item.ctaHref) {
+        cta.href = item.ctaHref;
+        cta.querySelector('span:first-child').textContent = item.ctaText || 'Ver enlace';
+        cta.style.display = 'inline-flex';
+      } else {
+        cta.style.display = 'none';
+      }
+    }
+
+    if (modal) {
+      modal.classList.add('is-active');
+      document.body.style.overflow = 'hidden';
+    }
+  };
+
+  window.closeNewsModal = function () {
+    var modal = document.getElementById('news-modal');
+    if (modal) {
+      modal.classList.remove('is-active');
+      document.body.style.overflow = '';
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var overlay = document.getElementById('news-modal');
+    if (overlay) {
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) window.closeNewsModal();
+      });
+    }
+
+    // Accesibilidad con teclado: Enter o Espacio en las tarjetas de noticias
+    document.querySelectorAll('.news-item[role="button"]').forEach(function (card) {
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.click();
+        }
+      });
+    });
+  });
+})();
 
 // ============================================
 // 10. AVISO DE ALTURA AL PADRE (iframe en SharePoint)

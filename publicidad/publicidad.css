@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    TRANES S.A.S. — Micrositio «Publicidad y Mercadeo»
    Estilos exactos y 100% consistentes con TI / Sistemas y Gestión Humana
    ========================================================================== */
@@ -106,26 +106,23 @@ body.pub-page {
 /* --------------------------------------------------------------------------
    2. LOGO TRANES OFICIAL SOBRE PLACA BLANCA
    -------------------------------------------------------------------------- */
-.ti-logo-clip {
-  position: relative;
-  display: block;
-  width: 186px;
-  height: 40px;
-  background: #ffffff;
+transparentfff;
   border-radius: 8px;
   overflow: hidden;
   flex: 0 0 auto;
 }
 .ti-logo-clip img {
-  position: absolute;
-  width: 211px;
-  height: 91px;
-  max-width: none;
-  left: -13px;
-  top: -21px;
+  position: static;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  left: auto;
+  top: auto;
+  object-fit: contain;
 }
-.ti-logo-clip--sm { width: 152px; height: 33px; }
-.ti-logo-clip--sm img { width: 172px; height: 74px; left: -11px; top: -17px; }
+.ti-logo-clip--sm { width: 152px; height: 33px; padding: 4px 8px; }
 
 /* --------------------------------------------------------------------------
    3. NAVEGACIÓN SUPERIOR OSCURA (IDÉNTICA A TI Y GH)
@@ -895,8 +892,9 @@ body.pub-page {
    -------------------------------------------------------------------------- */
 .pub-policies-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
+  align-items: start;
 }
 
 .pub-policy-item {
@@ -907,6 +905,15 @@ body.pub-page {
   background: var(--ti-soft);
   border: 1px solid var(--ti-line);
   border-radius: var(--ti-radius-md);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.pub-policy-item.is-open {
+  border-color: var(--orange);
+  box-shadow: 0 10px 24px rgba(255, 102, 0, 0.12);
+}
+html[data-theme="dark"] .pub-policy-item.is-open,
+body[data-theme="dark"] .pub-policy-item.is-open {
+  border-color: var(--orange);
 }
 .pub-policy-item > .material-symbols-outlined { color: var(--orange); font-size: 1.5rem; }
 .pub-policy-item h3 { font-size: 0.86rem; font-weight: 700; color: var(--ti-ink); }
@@ -916,14 +923,79 @@ body.pub-page {
   align-items: center;
   gap: 6px;
   margin-top: auto;
-  padding-top: 8px;
+  padding: 8px 0 0;
+  background: none;
+  border: 0;
+  font-family: inherit;
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--orange);
   text-decoration: none;
+  cursor: pointer;
+  text-align: left;
 }
-.pub-policy-link:hover { text-decoration: underline; }
-.pub-policy-link .material-symbols-outlined { font-size: 1rem; }
+.pub-policy-link:hover .pub-policy-link-label { text-decoration: underline; }
+.pub-policy-link:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.pub-policy-link .material-symbols-outlined {
+  font-size: 1.1rem;
+  transition: transform 0.25s ease;
+}
+.pub-policy-link[aria-expanded="true"] .material-symbols-outlined { transform: rotate(180deg); }
+
+.pub-policy-detail {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--ti-line);
+  animation: pub-policy-in 0.24s ease;
+}
+.pub-policy-detail ul {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.pub-policy-detail li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: var(--ti-muted);
+}
+.pub-policy-detail li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.pub-policy-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.pub-policy-cta:hover { background: var(--orange-hover); }
+.pub-policy-cta .material-symbols-outlined { font-size: 1rem; }
+
+@keyframes pub-policy-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 /* --------------------------------------------------------------------------
    11. PIE DE PÁGINA (TI-FOOTER STYLE EXACTO)
@@ -1112,10 +1184,11 @@ body.pub-page {
 @media (max-width: 1280px) {
   .pub-quick-grid,
   .pub-guide-grid,
-  .pub-team-grid,
-  .pub-policies-grid {
+  .pub-team-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .pub-policies-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pub-policy-item:last-child { grid-column: 1 / -1; }
   .pub-services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1140,6 +1213,7 @@ body.pub-page {
   .pub-steps {
     grid-template-columns: minmax(0, 1fr);
   }
+  .pub-policy-item:last-child { grid-column: auto; }
   .pub-step::after { display: none; }
   .ti-nav .mobile-toggle { display: block; }
   .ti-nav .navlinks { display: none; }
@@ -1180,4 +1254,138 @@ body.pub-page {
   aspect-ratio: 1530 / 540;
   object-fit: cover;
   object-position: center;
+}
+
+/* ==========================================================================
+   MODAL DE REDES SOCIALES
+   ========================================================================== */
+.pub-dialog--social {
+  max-width: 580px;
+  background: var(--white);
+}
+
+.pub-dialog-header-simple {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 26px 14px;
+  border-bottom: 1px solid var(--ti-line);
+}
+
+.pub-dialog-title-group h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-top: 10px;
+  color: var(--ti-title);
+}
+
+.pub-dialog-title-group .pub-dialog-desc {
+  font-size: 0.86rem;
+  color: var(--ti-muted);
+  margin-top: 4px;
+}
+
+.pub-dialog-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ti-soft);
+  color: var(--ti-text);
+  border: 1px solid var(--ti-line);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  flex-shrink: 0;
+}
+
+.pub-dialog-close-btn:hover {
+  background: var(--orange);
+  color: #fff;
+  border-color: var(--orange);
+}
+
+.pub-social-body {
+  padding: 20px 26px 26px;
+}
+
+.pub-social-links-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pub-social-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--ti-soft);
+  border: 1px solid var(--ti-line);
+  text-decoration: none;
+  color: var(--ti-text);
+  transition: all 0.18s ease;
+}
+
+.pub-social-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ti-shadow-hover);
+  border-color: var(--orange-border);
+}
+
+.pub-social-item-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #fff;
+}
+
+.pub-social-item--instagram .pub-social-item-icon {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.pub-social-item--facebook .pub-social-item-icon {
+  background: #1877f2;
+}
+
+.pub-social-item--linkedin .pub-social-item-icon {
+  background: #0a66c2;
+}
+
+.pub-social-item--youtube .pub-social-item-icon {
+  background: #ff0000;
+}
+
+.pub-social-item-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.pub-social-item-info strong {
+  font-size: 0.95rem;
+  color: var(--ti-title);
+  font-weight: 700;
+}
+
+.pub-social-item-info span {
+  font-size: 0.8rem;
+  color: var(--ti-muted);
+}
+
+.pub-social-item-arrow {
+  color: var(--ti-muted);
+  display: grid;
+  place-items: center;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.pub-social-item:hover .pub-social-item-arrow {
+  color: var(--orange);
+  transform: translateX(3px);
 }

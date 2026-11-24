@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -17,7 +17,7 @@
   <!-- =========================================================
        FUENTES: Inter (UI) + Caveat (eslóganes manuscritos corporativos)
        ========================================================= -->
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- =========================================================
        MATERIAL SYMBOLS OUTLINED: Iconografía corporativa Google
@@ -137,33 +137,26 @@
     }
 
     /* Logo TRANES sobre placa blanca */
-    .ti-logo-clip {
-      position: relative;
-      display: block;
-      width: 186px;
-      height: 40px;
-      background: #ffffff;
+    transparentfff;
       border-radius: 8px;
       overflow: hidden;
       flex: 0 0 auto;
     }
     .ti-logo-clip img {
-      position: absolute;
-      width: 211px;
-      height: 91px;
-      max-width: none;
-      left: -13px;
-      top: -21px;
+      position: static;
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      left: auto;
+      top: auto;
+      object-fit: contain;
     }
     .ti-logo-clip--sm {
       width: 152px;
       height: 33px;
-    }
-    .ti-logo-clip--sm img {
-      width: 172px;
-      height: 74px;
-      left: -11px;
-      top: -17px;
+      padding: 4px 8px;
     }
 
     .navlinks {
@@ -601,11 +594,11 @@
     }
 
     /* ==========================================================================
-       4. ACCESOS RÁPIDOS (4 Columnas)
+       4. ACCESOS RÁPIDOS (3 Columnas)
        ========================================================================== */
     .ti-quick-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
 
@@ -689,7 +682,7 @@
        ========================================================================== */
     .ti-guide-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
 
@@ -1153,7 +1146,7 @@
     .ti-policies-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px;
     }
 
     .ti-policy-item {
@@ -1416,9 +1409,47 @@
       background: var(--orange);
     }
 
+    .ti-dialog-header-simple {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 24px 26px 14px;
+      border-bottom: 1px solid var(--ti-line);
+    }
+    .ti-dialog-title-group h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 10px;
+      color: var(--ti-ink);
+    }
+    .ti-dialog-title-group .ti-dialog-desc {
+      font-size: 0.86rem;
+      color: var(--ti-muted);
+      margin-top: 4px;
+    }
+    .ti-dialog-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--ti-soft);
+      color: var(--ti-ink);
+      border: 1px solid var(--ti-line);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+    .ti-dialog-close-btn:hover {
+      background: var(--orange);
+      color: #fff;
+      border-color: var(--orange);
+    }
+
     .ti-dialog-body {
       padding: 22px 26px 26px;
-      max-height: calc(88vh - 220px);
+      max-height: calc(85vh - 90px);
       overflow-y: auto;
     }
     .ti-dialog-body h2 {
@@ -1490,7 +1521,7 @@
       .ti-guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ti-services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ti-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .ti-policies-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ti-policies-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .ti-hero-content { padding: 40px 36px; gap: 26px; }
       .ti-hero-badge { width: 80px; height: 80px; }
       .ti-hero-badge > .material-symbols-outlined { font-size: 2.6rem; }
@@ -1569,8 +1600,7 @@
       .ti-step p { margin-top: 4px; }
       .ti-sec-head { flex-wrap: wrap; }
       .ti-view-all, .ti-panel-foot a { margin-left: 0; }
-      .ti-logo-clip { width: 145px; height: 32px; }
-      .ti-logo-clip img { width: 165px; height: 72px; left: -10px; top: -16px; }
+      .ti-logo-clip { width: 145px; height: 32px; padding: 4px 8px; }
     }
   
     /* ==========================================================================
@@ -1727,7 +1757,7 @@
     }
 
   </style>
-  <link rel="stylesheet" href="micrositios-theme.css?v=2" />
+  <link rel="stylesheet" href="micrositios-theme.css?v=4" />
 </head>
 <body class="gh-page">
   <a href="#contenido" class="skip-nav">Saltar al contenido principal</a>
@@ -1740,7 +1770,7 @@
     <a class="ti-brand" href="index.html" aria-label="TRANES — Volver a la intranet">
       <span class="ti-logo-clip">
         <!-- EDITAR: Archivo de logo institucional -->
-        <img src="logo-tranes-oficial.png" alt="TRANES" width="396" height="170" />
+        <img src="logo-tranes-darknav.png?v=1" alt="TRANES" width="1024" height="331" />
       </span>
     </a>
 
@@ -1782,9 +1812,9 @@
           Centro de Formatos <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
         </button>
         <div class="dropdown-menu" role="menu">
-          <!-- EDITAR: Enlaces a repositorios de formatos -->
+          <!-- Enlaces a repositorios de formatos -->
           <a href="index.html#formatos">Centro de Formatos y Plantillas</a>
-          <a href="index.html#formatos-vacaciones">Formatos de vacaciones</a>
+          <a href="politicas/Formato-Solicitud-de-Vacaciones-TRANES.pdf" target="_blank" rel="noopener noreferrer">Formato de Vacaciones (PDF)</a>
           <a href="index.html#solicitar-formato">Solicitar un formato nuevo</a>
         </div>
       </div>
@@ -1805,13 +1835,8 @@
       </div>
     </nav>
 
-    <!-- Botón de acción destacado a la derecha -->
-    <div class="navright">
-      <!-- Formulario de solicitudes de Gestión Humana -->
-      <a class="nav-btn-highlight" href="https://docs.google.com/forms/d/e/1FAIpQLSdNzqqSW8DTCpGlEbX40DQzsx6NaVY5faCV8Gap2fpapu6rFg/viewform?usp=header" target="_blank" rel="noopener" title="Línea de Atención GH — Radica tu solicitud">
-        <span class="material-symbols-outlined" aria-hidden="true">support_agent</span> Línea de Atención GH
-      </a>
-    </div>
+    <!-- Botón de acción a la derecha -->
+    <div class="navright"></div>
   </header>
 
   <main class="ti-main" id="contenido">
@@ -1840,51 +1865,35 @@
       </header>
 
       <div class="ti-quick-grid">
-        <!-- 1. Solicitudes a Gestión Humana -->
-        <a class="ti-quick-card" href="https://docs.google.com/forms/d/e/1FAIpQLSdNzqqSW8DTCpGlEbX40DQzsx6NaVY5faCV8Gap2fpapu6rFg/viewform?usp=header" target="_blank" rel="noopener" title="Radica tu solicitud a Gestión Humana">
+        <!-- 1. Solicitudes y Certificados Laborales -->
+        <a class="ti-quick-card" href="https://docs.google.com/forms/d/e/1FAIpQLSdNzqqSW8DTCpGlEbX40DQzsx6NaVY5faCV8Gap2fpapu6rFg/viewform?usp=header" target="_blank" rel="noopener" title="Solicitudes y Certificados Laborales">
           <div class="ti-quick-icon" style="background: var(--color-green);">
             <span class="material-symbols-outlined">how_to_reg</span>
           </div>
           <div class="ti-quick-text">
-            <h3>Solicitudes a Gestión Humana</h3>
-            <p>Radica tu solicitud aquí.</p>
+            <h3>Solicitudes y Certificados</h3>
+            <p>Radica solicitudes y solicita tus certificados laborales aquí.</p>
           </div>
           <div class="ti-arrow" aria-hidden="true">
             <span class="material-symbols-outlined">arrow_forward</span>
           </div>
         </a>
 
-        <!-- 2. Certificados laborales -->
-        <!-- EDITAR: Enlace a portal de certificados o descarga directa -->
-        <a class="ti-quick-card" href="#guias" onclick="openGuideModal(0); return false;" title="Certificados laborales">
-          <div class="ti-quick-icon" style="background: var(--color-blue);">
-            <span class="material-symbols-outlined">badge</span>
-          </div>
-          <div class="ti-quick-text">
-            <h3>Certificados laborales</h3>
-            <p>Descarga o solicita tus certificados.</p>
-          </div>
-          <div class="ti-arrow" aria-hidden="true">
-            <span class="material-symbols-outlined">arrow_forward</span>
-          </div>
-        </a>
-
-        <!-- 3. Bienestar y beneficios -->
-        <!-- EDITAR: Enlace a sección de convenios o beneficios -->
-        <a class="ti-quick-card" href="#guias" onclick="openGuideModal(2); return false;" title="Bienestar y beneficios">
+        <!-- 2. Salud mental y armonía -->
+        <a class="ti-quick-card" href="#guias" onclick="openGuideModal(2); return false;" title="Tips de salud mental y armonía laboral">
           <div class="ti-quick-icon" style="background: var(--color-violet);">
-            <span class="material-symbols-outlined">volunteer_activism</span>
+            <span class="material-symbols-outlined">psychology</span>
           </div>
           <div class="ti-quick-text">
-            <h3>Bienestar y beneficios</h3>
-            <p>Conoce todo lo que tenemos para ti.</p>
+            <h3>Salud Mental y Armonía</h3>
+            <p>Tips y pautas para tu bienestar integral.</p>
           </div>
           <div class="ti-arrow" aria-hidden="true">
             <span class="material-symbols-outlined">arrow_forward</span>
           </div>
         </a>
 
-        <!-- 4. Nuestro equipo -->
+        <!-- 3. Nuestro equipo -->
         <a class="ti-quick-card" href="#equipo" title="Ir al directorio del equipo">
           <div class="ti-quick-icon" style="background: var(--orange);">
             <span class="material-symbols-outlined">groups</span>
@@ -1901,7 +1910,7 @@
     </section>
 
     <!-- =========================================================
-         3.4 GUÍAS Y TUTORIALES (4 tarjetas con imagen)
+         3.4 GUÍAS Y TUTORIALES (2 tarjetas con imagen)
          ========================================================= -->
     <section class="ti-panel" id="guias" aria-labelledby="guias-title">
       <header class="ti-sec-head">
@@ -1920,7 +1929,7 @@
           <button type="button" class="ti-guide-link" onclick="openGuideModal(0)">
             <span class="ti-guide-media">
               <!-- Imagen temática de trámites / certificados -->
-              <img src="gh-guide-tramites.png" alt="Trámite de certificados y solicitudes laborales" onerror="this.src='banner-formatos.jpg';" />
+              <img src="gh-guide-tramites.webp?v=1" alt="Trámite de certificados y solicitudes laborales" />
             </span>
             <span class="ti-guide-body">
               <span class="ti-tag" style="background: var(--orange);">TRÁMITES</span>
@@ -1931,54 +1940,37 @@
           </button>
         </article>
 
-        <!-- Guía 2: Funciones GH -->
+        <!-- Guía 2: Centro de Formatos -->
         <article class="ti-guide-card">
           <button type="button" class="ti-guide-link" onclick="openGuideModal(1)">
             <span class="ti-guide-media">
-              <!-- Imagen temática de inducción, encuesta y equipo GH -->
-              <img src="gh-guide-conocenos.png" alt="Equipo y gestión de personas en TRANES" />
-            </span>
-            <span class="ti-guide-body">
-              <span class="ti-tag" style="background: var(--color-blue);">CONÓCENOS</span>
-              <h3>Funciones del área de Gestión Humana</h3>
-              <p>Conoce los servicios, líneas de atención y acompañamiento que brindamos a cada trabajador.</p>
-              <span class="ti-guide-cta">Ver funciones <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
-            </span>
-          </button>
-        </article>
-
-        <!-- Guía 3: Beneficios y Auxilios -->
-        <article class="ti-guide-card">
-          <button type="button" class="ti-guide-link" onclick="openGuideModal(2)">
-            <span class="ti-guide-media">
-              <!-- Imagen de celebraciones, integración y bienestar -->
-              <img src="gh-guide-bienestar.jpg" alt="Celebraciones, bienestar y auxilios familiares para colaboradores" onerror="this.src='news_amor_amistad.jpg';" />
-            </span>
-            <span class="ti-guide-body">
-              <span class="ti-tag" style="background: var(--color-green);">BIENESTAR</span>
-              <h3>Beneficios y auxilios para colaboradores</h3>
-              <p>Descubre los convenios vigentes, apoyos educativos, fechas especiales y programas de salud.</p>
-              <span class="ti-guide-cta">Ver beneficios <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
-            </span>
-          </button>
-        </article>
-
-        <!-- Guía 4: Nómina -->
-        <article class="ti-guide-card">
-          <button type="button" class="ti-guide-link" onclick="openGuideModal(3)">
-            <span class="ti-guide-media">
-              <!-- Imagen temática de documentos y comprobantes de nómina -->
-              <img src="guide-firma.jpg" alt="Consulta y descarga de desprendible de nómina" />
+              <img src="gh-guide-formatos.webp?v=1" alt="Persona utilizando computador portátil para consultar formatos" />
             </span>
             <span class="ti-guide-body">
               <span class="ti-tag" style="background: var(--color-violet);">TUTORIALES</span>
-              <h3>Cómo consultar tu desprendible de nómina</h3>
-              <p>Aprende a ingresar a la plataforma de nómina y descargar tus comprobantes quincenales.</p>
+              <h3>Cómo usar el Centro de Formatos</h3>
+              <p>Aprende a buscar, descargar y solicitar tus formatos de Talento Humano en pocos pasos.</p>
               <span class="ti-guide-cta">Ver tutorial <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
             </span>
           </button>
         </article>
-      </div></div>
+
+        <!-- Guía 3: Bienestar y Beneficios -->
+        <article class="ti-guide-card">
+          <button type="button" class="ti-guide-link" onclick="openGuideModal(3)">
+            <span class="ti-guide-media">
+              <img src="gh-guide-bienestar.webp?v=1" alt="Equipo de colaboradores compartiendo en espacio de bienestar" />
+            </span>
+            <span class="ti-guide-body">
+              <span class="ti-tag" style="background: var(--color-green);">BIENESTAR</span>
+              <h3>Bienestar y beneficios</h3>
+              <p>Conoce los programas, convenios, auxilios y actividades disponibles para ti y tu familia.</p>
+              <span class="ti-guide-cta">Conocer beneficios <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+            </span>
+          </button>
+        </article>
+
+      </div>
     </section>
 
     <!-- =========================================================
@@ -2265,13 +2257,6 @@
               <p>Desde que radicas tu solicitud hasta que la resolvemos.</p>
             </div>
           </div>
-
-          <div class="ti-process-sign">
-            <p class="ti-script">¡Juntos hacemos que transporte suceda!</p>
-            <span class="ti-logo-clip ti-logo-clip--sm">
-              <img src="logo-tranes-oficial.png" alt="TRANES" width="396" height="170" loading="lazy" />
-            </span>
-          </div>
         </header>
 
         <!-- 4 Pasos del Proceso de Atención GH -->
@@ -2331,48 +2316,44 @@
         </div>
       </header>
 
-      <!-- 4 Tarjetas de Políticas -->
+      <!-- Políticas y Formatos Vigentes -->
       <div class="ti-policies-grid">
-        <!-- Política 1 -->
+        <!-- Política 1: Políticas de Gestión Humana (Vacaciones, Permisos, Citas Médicas, Retiros) -->
         <article class="ti-policy-item">
-          <span class="material-symbols-outlined" aria-hidden="true">person</span>
-          <h3>Política de tratamiento de datos personales</h3>
-          <p>Lineamientos claros sobre cómo protegemos, almacenamos y custodiamos la información sensible de nuestros colaboradores.</p>
-          <!-- EDITAR: Enlace al documento real en SharePoint -->
-          <a class="ti-policy-link" href="#" target="_blank" rel="noopener noreferrer">
+          <span class="material-symbols-outlined" aria-hidden="true">corporate_fare</span>
+          <h3>Políticas de Gestión Humana</h3>
+          <p>Directrices corporativas sobre programación de vacaciones, solicitud de permisos, reporte de citas médicas e incapacidades y retiro de personal.</p>
+          <a class="ti-policy-link" href="politicas/Politicas-Gestion-Humana.pdf" target="_blank" rel="noopener noreferrer">
             Ver documento <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
           </a>
         </article>
 
-        <!-- Política 2 -->
+        <!-- Política 2: Bienestar y Beneficios para Colaboradores -->
+        <article class="ti-policy-item">
+          <span class="material-symbols-outlined" aria-hidden="true">volunteer_activism</span>
+          <h3>Bienestar y Beneficios</h3>
+          <p>Iniciativas y beneficios de TRANES: jornadas de salud, día libre por cumpleaños, convenio con Emermédica y fondo de empleados.</p>
+          <a class="ti-policy-link" href="politicas/Bienestar-y-Beneficios-Colaboradores.pdf" target="_blank" rel="noopener noreferrer">
+            Ver documento <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+          </a>
+        </article>
+
+        <!-- Política 3: Reglamento Interno de Trabajo -->
         <article class="ti-policy-item">
           <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
-          <h3>Reglamento interno de trabajo</h3>
-          <p>Normas, pautas de convivencia, horarios, deberes y derechos acordados para garantizar un clima laboral armónico.</p>
-          <!-- EDITAR: Enlace al documento real en SharePoint -->
-          <a class="ti-policy-link" href="#" target="_blank" rel="noopener noreferrer">
+          <h3>Reglamento Interno de Trabajo</h3>
+          <p>Disposiciones, condiciones de admisión, jornada laboral, deberes, derechos, escala de faltas y medidas de convivencia de TRANSPORTES ESPECIALES A&amp;S SAS.</p>
+          <a class="ti-policy-link" href="politicas/Reglamento-Interno-de-Trabajo-TRANES.pdf" target="_blank" rel="noopener noreferrer">
             Ver documento <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
           </a>
         </article>
 
-        <!-- Política 3 -->
+        <!-- Política 4: Requerimiento de Personal (F-123) -->
         <article class="ti-policy-item">
-          <span class="material-symbols-outlined" aria-hidden="true">health_and_safety</span>
-          <h3>Política de SST</h3>
-          <p>Compromiso corporativo con la seguridad integral, prevención de accidentes y cuidado de la salud en cada puesto de trabajo.</p>
-          <!-- EDITAR: Enlace al documento real en SharePoint -->
-          <a class="ti-policy-link" href="#" target="_blank" rel="noopener noreferrer">
-            Ver documento <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
-          </a>
-        </article>
-
-        <!-- Política 4 -->
-        <article class="ti-policy-item">
-          <span class="material-symbols-outlined" aria-hidden="true">gavel</span>
-          <h3>Código de conducta y convivencia</h3>
-          <p>Principios éticos, respeto mutuo, no discriminación y canales confidenciales del Comité de Convivencia Laboral.</p>
-          <!-- EDITAR: Enlace al documento real en SharePoint -->
-          <a class="ti-policy-link" href="#" target="_blank" rel="noopener noreferrer">
+          <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+          <h3>Requerimiento de Personal (F-123)</h3>
+          <p>Formato y lineamiento oficial para la solicitud de contratación, especificación de vacantes, reemplazos y herramientas del puesto en Gestión Humana.</p>
+          <a class="ti-policy-link" href="politicas/F-123-Requerimiento-de-Personal.pdf" target="_blank" rel="noopener noreferrer">
             Ver documento <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
           </a>
         </article>
@@ -2404,7 +2385,7 @@
       <div class="ti-footer-brand">
         <span class="ti-logo-clip">
           <!-- EDITAR: Logo institucional -->
-          <img src="logo-tranes-oficial.png" alt="TRANES" width="396" height="170" loading="lazy" />
+          <img src="logo-tranes-darknav.png?v=1" alt="TRANES" width="1024" height="331" loading="lazy" />
         </span>
         <div>
           <p class="ti-footer-copy">Intranet Corporativa &amp; Ecosistema Digital | TRANES S.A.S.</p>
@@ -2428,10 +2409,6 @@
 
       <!-- Enlaces derecha -->
       <div class="ti-footer-right">
-        <!-- EDITAR: Línea de atención GH -->
-        <a class="ti-footer-help" href="#proceso">
-          <span class="material-symbols-outlined" aria-hidden="true">support_agent</span> Línea de Atención GH
-        </a>
         <span class="ti-footer-current">
           <span class="material-symbols-outlined" aria-hidden="true">diversity_3</span> Gestión Humana
         </span>
@@ -2444,12 +2421,26 @@
        ========================================================= -->
   <div class="ti-modal-overlay" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="ti-dialog">
-      <div class="ti-dialog-media">
+      <!-- Cabecera con imagen (para guías con foto) -->
+      <div class="ti-dialog-media" id="modal-media">
         <img id="modal-img" src="" alt="" />
         <button type="button" class="ti-dialog-close" onclick="closeGuideModal()" aria-label="Cerrar modal">
           <span class="material-symbols-outlined" aria-hidden="true">close</span>
         </button>
       </div>
+
+      <!-- Cabecera simple sin imagen (estilo Publicidad) -->
+      <div class="ti-dialog-header-simple" id="modal-header-simple" style="display: none;">
+        <div class="ti-dialog-title-group">
+          <span class="ti-tag" id="modal-tag-simple"></span>
+          <h2 id="modal-title-simple"></h2>
+          <p class="ti-dialog-desc" id="modal-desc-simple"></p>
+        </div>
+        <button type="button" class="ti-dialog-close-btn" onclick="closeGuideModal()" aria-label="Cerrar modal">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+
       <div class="ti-dialog-body">
         <span class="ti-tag" id="modal-tag"></span>
         <h2 id="modal-title"></h2>
@@ -2464,14 +2455,14 @@
        SCRIPT INTERACTIVO AUTOCONTENIDO (Sin dependencias externas)
        ========================================================= -->
   <script>
-    // Datos de las 4 guías para visualización interactiva en el modal
+    // Datos de las 3 guías para visualización interactiva en el modal
     const guidesData = [
       {
         tag: 'TRÁMITES',
         tagColor: 'var(--orange)',
         title: 'Cómo solicitar un certificado laboral',
         desc: 'Sigue estos sencillos pasos para solicitar tu certificado de trabajo con salario, funciones o antigüedad:',
-        img: 'gh-guide-tramites.png',
+        img: 'gh-guide-tramites.webp?v=1',
         steps: [
           'Ingresa a la Línea de Atención GH o envía un correo a nomina@tranes.com.co con tu número de identificación.',
           'Especifica a quién va dirigido el certificado (A quien interese o entidad bancaria/arrendamiento específica).',
@@ -2484,53 +2475,58 @@
         ]
       },
       {
-        tag: 'CONÓCENOS',
-        tagColor: 'var(--color-blue)',
-        title: 'Funciones del área de Gestión Humana',
-        desc: 'Conoce los pilares estratégicos mediante los cuales acompañamos tu bienestar en TRANES:',
-        img: 'gh-guide-conocenos.png',
-        steps: [
-          'Gestión y atracción de talento humano alineado a los valores corporativos de la empresa.',
-          'Aseguramiento oportuno y transparente de la liquidación de nómina y seguridad social.',
-          'Fomento de planes de bienestar, celebraciones, auxilios e integración de los trabajadores y sus familias.',
-          'Liderazgo del Sistema de Gestión de Seguridad y Salud en el Trabajo (SST).',
-          'Desarrollo de planes de capacitación continua y fortalecimiento del clima laboral.'
-        ],
-        actions: [
-          { text: 'Ver servicios del área', href: '#servicios', primary: true }
-        ]
-      },
-      {
-        tag: 'BIENESTAR',
-        tagColor: 'var(--color-green)',
-        title: 'Beneficios y auxilios para colaboradores',
-        desc: 'En TRANES nos preocupamos por ti y tu familia. Conoce el portafolio de beneficios activos:',
-        img: 'gh-guide-bienestar.jpg',
-        steps: [
-          'Convenios con cajas de compensación familiar para turismo, subsidio monetario y recreación.',
-          'Auxilios educativos y becas de desarrollo para hijos de colaboradores.',
-          'Días libres remunerados por fechas especiales (cumpleaños, matrimonio o grado).',
-          'Campañas periódicas de salud preventiva, optometría, vacunación y salud visual.',
-          'Jornadas de integración y actividades deportivas interáreas.'
-        ],
-        actions: [
-          { text: 'Hablar con Bienestar', href: 'mailto:bienestar.sst@tranes.com.co?subject=Consulta%20Beneficios', primary: true }
-        ]
-      },
-      {
         tag: 'TUTORIALES',
         tagColor: 'var(--color-violet)',
-        title: 'Cómo consultar tu desprendible de nómina',
-        desc: 'Guía rápida para consultar y descargar tus comprobantes de pago de nómina quincenal:',
-        img: 'guide-firma.jpg',
+        title: 'Cómo usar el Centro de Formatos',
+        desc: 'Aprende a buscar, descargar y solicitar tus formatos de Talento Humano en pocos pasos:',
+        img: 'gh-guide-formatos.webp?v=1',
         steps: [
-          'Accede al portal institucional de nómina desde la sección de recursos o enlaces autorizados.',
-          'Digita tu número de documento de identidad como usuario y tu contraseña corporativa asignada.',
-          'Selecciona la pestaña «Comprobantes de Pago» y el año correspondiente.',
-          'Descarga el comprobante en formato PDF para tu archivo personal.'
+          'Entra a \"Centro de Formatos & Plantillas Oficiales\".',
+          'Busca tu formato en el buscador o por categoría.',
+          'Haz clic en el formato.',
+          'Descarga o solicita según lo que indique.',
+          'Si no lo encuentras, usa el botón \"Solicitar un formato\".'
         ],
         actions: [
-          { text: 'Ir al Portal de Nómina', href: '#', primary: true }
+          { text: 'Ir al Centro de Formatos', href: 'index.html#formatos', primary: true }
+        ]
+      },
+      {
+        tag: 'SALUD MENTAL & ARMONÍA',
+        tagColor: 'var(--color-violet)',
+        title: 'Tips de Salud Mental y Armonía Laboral',
+        desc: 'Pautas prácticas para cuidar tu bienestar emocional, equilibrio vida-trabajo y convivencia positiva en TRANES:',
+        img: null,
+        steps: [
+          'Haz pausas activas conscientes: cada 2 horas detén tus tareas 5 minutos para estirarte, respirar profundo y descansar la vista.',
+          'Respeta tus horarios de descanso y desconexión laboral al finalizar tu jornada para recargar energía con tu familia.',
+          'Practica la comunicación asertiva: habla desde el respeto, escucha con atención y resuelve diferencias de forma dialogada.',
+          'Organiza tu día priorizando tareas importantes y urgentes; evitar la acumulación de pendientes reduce notablemente el estrés.',
+          'Mantén una hidratación constante y cuida tu alimentación durante la jornada laboral.',
+          'Fomenta un ambiente de compañerismo, empatía y apoyo mutuo con tu equipo de trabajo.',
+          'Cuida tu descanso nocturno procurando dormir entre 7 y 8 horas diarias.',
+          'Si sientes sobrecarga, estrés o necesitas orientación emocional, comunícate con Gestión Humana o tu EPS; pedir ayuda a tiempo es clave para tu salud.'
+        ],
+        actions: [
+          { text: 'Escribir a Bienestar', href: 'mailto:bienestar.sst@tranes.com.co?subject=Consulta%20Salud%20Mental%20y%20Bienestar', primary: true }
+        ]
+      },
+      {
+        tag: 'BIENESTAR Y BENEFICIOS',
+        tagColor: 'var(--color-green)',
+        title: 'Bienestar y Beneficios para Colaboradores',
+        desc: 'En TRANES nos preocupamos por tu bienestar, salud y calidad de vida con iniciativas que te acompañan dentro y fuera del entorno laboral:',
+        img: 'gh-guide-bienestar.webp?v=1',
+        steps: [
+          'Bienestar y calidad de vida: Jornadas de salud y bienestar, campañas de prevención, actividades de sensibilización, autocuidado y espacios para fortalecer tu salud física y emocional.',
+          'Día libre por cumpleaños: ¡Tu día especial merece celebrarse! Te otorgamos un día libre para que lo disfrutes como prefieras (si coincide con fin de semana o festivo, se coordina el día hábil anterior o siguiente con tu jefe).',
+          'Convenio de salud Emermédica: Facilita a nuestros colaboradores el acceso a servicios de atención médica domiciliaria y asistencial bajo tarifas y coberturas preferenciales.',
+          'Fondo de empleados: Alternativa para promover el ahorro programado, el apoyo mutuo, créditos y beneficios económicos exclusivos para nuestros colaboradores afiliados.',
+          'Consulta el documento oficial completo con todas las políticas y condiciones de cada beneficio haciendo clic en el botón de abajo.'
+        ],
+        actions: [
+          { text: 'Ver documento oficial (PDF)', href: 'politicas/Bienestar-y-Beneficios-Colaboradores.pdf', primary: true, external: true },
+          { text: 'Contactar a Bienestar', href: 'mailto:bienestar.sst@tranes.com.co?subject=Consulta%20Bienestar%20y%20Beneficios', primary: false }
         ]
       }
     ];
@@ -2540,14 +2536,51 @@
       const data = guidesData[index];
       if (!data) return;
 
-      document.getElementById('modal-title').textContent = data.title;
-      document.getElementById('modal-desc').textContent = data.desc;
-      document.getElementById('modal-tag').textContent = data.tag;
-      document.getElementById('modal-tag').style.background = data.tagColor;
-      
-      const imgEl = document.getElementById('modal-img');
-      imgEl.src = data.img;
-      imgEl.alt = data.title;
+      const mediaEl = document.getElementById('modal-media');
+      const headerSimpleEl = document.getElementById('modal-header-simple');
+      const bodyTitle = document.getElementById('modal-title');
+      const bodyTag = document.getElementById('modal-tag');
+      const bodyDesc = document.getElementById('modal-desc');
+
+      if (!data.img) {
+        /* Modo simple sin imagen (estilo Publicidad / TI Buenas Prácticas) */
+        if (mediaEl) mediaEl.style.display = 'none';
+        if (headerSimpleEl) {
+          headerSimpleEl.style.display = 'flex';
+          const tagSimple = document.getElementById('modal-tag-simple');
+          if (tagSimple) {
+            tagSimple.textContent = data.tag;
+            tagSimple.style.background = data.tagColor;
+          }
+          document.getElementById('modal-title-simple').textContent = data.title;
+          document.getElementById('modal-desc-simple').textContent = data.desc;
+        }
+        if (bodyTitle) bodyTitle.style.display = 'none';
+        if (bodyTag) bodyTag.style.display = 'none';
+        if (bodyDesc) bodyDesc.style.display = 'none';
+      } else {
+        /* Modo estándar con imagen */
+        if (headerSimpleEl) headerSimpleEl.style.display = 'none';
+        if (mediaEl) mediaEl.style.display = '';
+        const imgEl = document.getElementById('modal-img');
+        if (imgEl) {
+          imgEl.src = data.img;
+          imgEl.alt = data.title;
+        }
+        if (bodyTag) {
+          bodyTag.style.display = '';
+          bodyTag.textContent = data.tag;
+          bodyTag.style.background = data.tagColor;
+        }
+        if (bodyTitle) {
+          bodyTitle.style.display = '';
+          bodyTitle.textContent = data.title;
+        }
+        if (bodyDesc) {
+          bodyDesc.style.display = '';
+          bodyDesc.textContent = data.desc;
+        }
+      }
 
       const stepsContainer = document.getElementById('modal-steps');
       stepsContainer.innerHTML = '';
@@ -2561,6 +2594,7 @@
       actionsContainer.innerHTML = '';
       data.actions.forEach(function (act) {
         const btn = document.createElement('a');
+        btn.className = act.primary ? 'ti-dialog-btn ti-dialog-btn--primary' : 'ti-dialog-btn ti-dialog-btn--secondary';
         btn.textContent = act.text;
         btn.href = act.href;
         if (act.external || act.href.startsWith('http')) {
