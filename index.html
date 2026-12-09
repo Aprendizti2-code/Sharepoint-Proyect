@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
 
   <!-- CSS CRÍTICO: carga síncrona -->
-  <link rel="stylesheet" href="styles.css?v=19" />
+  <link rel="stylesheet" href="styles.css?v=29" />
 
   <!-- Material Symbols: carga asíncrona para no bloquear renderizado -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
@@ -24,14 +24,15 @@
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" />
-    <link rel="stylesheet" href="styles.css?v=19" />
+    <link rel="stylesheet" href="styles.css?v=29" />
   </noscript>
 
   <!-- PRELOAD: imágenes LCP ( Largest Contentful Paint ) -->
   <link rel="preload" as="image" href="banner-hero.jpg" />
   <link rel="preload" as="image" href="assets/1 (1).jpg" />
+  <link rel="stylesheet" href="tr-fx.css" />
 </head>
-<body>
+<body data-tr-fx>
   <a href="#inicio" class="skip-nav">Saltar al contenido principal</a>
 
   <!-- BARRA SUPERIOR DE SHAREPOINT -->
@@ -150,13 +151,13 @@
     </div>
 
     <div class="navright">
-      <a href="https://planner.cloud.microsoft/ui/web/plan/tkiTsdT8Lkqn9SIajNS7SmUAHRKU/view/board?tid=50635641-caed-4bd9-9636-ef06f52b9199" target="_blank" class="nav-btn nav-btn-highlight" title="Mesa de Ayuda TI — Crear y consultar tickets" rel="noopener">
+      <a href="https://mesadeayuda.geniodev.cloud/" target="_blank" class="nav-btn nav-btn-highlight" title="Mesa de Ayuda TI — Crear y consultar tickets" rel="noopener">
         <span class="material-symbols-outlined">headset_mic</span> Mesa de Ayuda TI
       </a>
     </div>
   </nav>
 
-  <main id="inicio">
+  <main id="inicio" tabindex="-1">
     <!-- HERO BANNER INSTITUCIONAL TRANES (16:9, recortado a 4:1 en desktop) -->
     <section class="hero" role="region" aria-label="Banner de bienvenida de la intranet TRANES">
       <div class="hero-frame">
@@ -166,9 +167,10 @@
     </section>
 
     <!-- BANNERS DE ACCESO RÁPIDO (3 BANNERS SUPERIORES) -->
-    <section class="feature-grid" aria-label="Accesos destacados">
-      <a href="https://planner.cloud.microsoft/ui/web/plan/tkiTsdT8Lkqn9SIajNS7SmUAHRKU/view/board?tid=50635641-caed-4bd9-9636-ef06f52b9199" target="_blank" rel="noopener" class="feature-card feature-card-with-text" title="Soporte TI" aria-label="Banner de Soporte TI">
-        <img src="assets/1 (1).jpg" class="card-bg-img-absolute" alt="Consulta tu Flota y Monitoreo GPS" width="1200" height="630" />
+    <section class="feature-grid" aria-labelledby="accesos-destacados">
+      <h2 id="accesos-destacados" class="feature-heading">Accesos destacados</h2>
+      <a href="https://mesadeayuda.geniodev.cloud/" target="_blank" rel="noopener" class="feature-card feature-card-with-text" title="Soporte TI" aria-label="Banner de Soporte TI">
+        <img src="assets/1 (1).jpg" class="card-bg-img-absolute" alt="" width="1200" height="630" />
         <div class="card-overlay-mimic">
           <div class="card-icon-mimic"><span class="material-symbols-outlined" aria-hidden="true">support_agent</span></div>
           <div class="card-text-mimic">
@@ -179,7 +181,7 @@
       </a>
 
       <a href="https://tranes1.sharepoint.com/sites/TIDESARROLLOSOFTWARE/_layouts/15/listforms.aspx?cid=MTQ2ZjBjMjktMDczYy00MTQ2LWI5MmUtMjlhNjA2YmQ4NGUx&amp;nav=M2ZlZGUwN2MtMzE5Ny00MWFlLThjZGMtM2Y4ZTBjMTNkYTRk&amp;TeamsCID=5e632a9c-2fc9-4bac-93bb-3dbb7768507d&amp;OR=Teams-HL&amp;CT=1790869530429&amp;xsdata=MDV8MDJ8fDI3NDkzM2M2ZjU3YzRmYzQ5ZmViMDhkZjFmZDMyNjlifDUwNjM1NjQxY2FlZDRiZDk5NjM2ZWYwNmY1MmI5MTk5fDB8MHw2MzkyNjQ2NjM4NTYxOTM1MTV8VW5rbm93bnxWR1ZoYlhOVFpXTjFjbWwwZVZObGNuWnBZMlY4ZXlKRFFTSTZJbFJsWVcxelgwRlVVRk5sY25acFkyVmZVMUJQVEU5R0lpd2lWaUk2SWpBdU1DNHdNREF3SWl3aVVDSTZJbGRwYmpNeUlpd2lRVTRpT2lKUGRHaGxjaUlzSWxkVUlqb3hNWDA9fDF8TDJOb1lYUnpMekU1T2pjd1lUZzRZekkyTFRBME56a3RORGhtTnkxaVptTTJMVFZqWTJaa09UWXpaV0psWVY5a1lXWmpORFF3WlMwd016Z3pMVFJsWmpZdFlqTm1PQzB5TkRZNE1XVXhObVUxWXpSQWRXNXhMbWRpYkM1emNHRmpaWE12YldWemMyRm5aWE12TVRjNU1EZzJPVFU0TWprM09BPT18MDkzYTExOTFlNjU0NDE2MDlmZWIwOGRmMWZkMzI2OWJ8ZjIxZTU1Y2RhYzk5NDgyZTg4NTgxYTNmMjNlMDBlYjE%3D&amp;sdata=OWN5WUkvSzdOdGFWam0remRlbVlIS0srVWFIYUw1T3BzTEgzdkFSRUtWRT0%3D&amp;ovuser=50635641-caed-4bd9-9636-ef06f52b9199%2CAprendizti2%40tranes.com.co&amp;clickparams=eyJBcHBOYW1lIjoiVGVhbXMtV2ViIiwiQXBwVmVyc2lvbiI6IjE0MTUvMjYxMDAyMTIwMTgiLCJIYXNGZWRlcmF0ZWRVc2VyIjpmYWxzZX0%3D" target="_blank" rel="noopener" class="feature-card feature-card-with-text" title="Solicitud permisos laborales" aria-label="Banner de solicitud de permisos laborales">
-        <img src="assets/bg_tramites.png" class="card-bg-img-absolute" alt="Solicitud permisos laborales" width="1200" height="630" />
+        <img src="assets/bg_tramites.png" class="card-bg-img-absolute" alt="" width="1200" height="630" />
         <div class="card-overlay-mimic">
           <div class="card-icon-mimic"><span class="material-symbols-outlined" aria-hidden="true">assignment</span></div>
           <div class="card-text-mimic">
@@ -189,14 +191,14 @@
         </div>
       </a>
 
-      <a href="#sgi" class="feature-card feature-card-with-text" id="sgi" title="Sistema de Gestión Integrado (SGI)" aria-label="Banner del Sistema de Gestión Integrado">
-        <img src="assets/bg_sgi.png" class="card-bg-img-absolute" alt="Sistema de Gestión Integrado (SGI)" width="1200" height="630" />
+      <a href="#formatos-sgi" class="feature-card feature-card-with-text" aria-label="Ver formatos del Sistema de Gestión Integrado">
+        <img src="assets/bg_sgi.png" class="card-bg-img-absolute" alt="" width="1200" height="630" />
         <div class="card-overlay-mimic">
           <div class="card-icon-mimic"><span class="material-symbols-outlined" aria-hidden="true">verified</span></div>
           <div class="card-text-mimic">
               <h3>Sistema de Gestión (SGI)</h3>
           </div>
-          <div class="banner-btn-mimic">Ver SGI</div>
+          <div class="banner-btn-mimic">Ver formatos SGI</div>
         </div>
       </a>
     </section>
@@ -455,7 +457,7 @@
             </div>
           </div>
 
-          <div class="fmt-group">
+          <div class="fmt-group" id="formatos-sgi" tabindex="-1">
             <div class="fmt-group-label">
               <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
               <h3>Calidad, Cumplimiento &amp; Jurídico</h3>
@@ -595,6 +597,7 @@
     </div>
   </div>
 
-  <script src="app.js?v=9" defer></script>
+  <script src="app.js?v=10" defer></script>
+  <script src="tr-fx.js" defer></script>
 </body>
 </html>

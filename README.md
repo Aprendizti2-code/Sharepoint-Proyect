@@ -50,3 +50,13 @@ Cuando validemos el aspecto:
 5. Conectar formularios y documentos.
 6. Empaquetar `.sppkg`.
 7. Desplegar en el App Catalog.
+
+## Microinteracciones de la intranet
+
+La portada y TI / Sistemas cargan la misma capa visual desde `tr-fx.css` y `tr-fx.js`. Para desactivarla en la vista previa, cambia `TR_FX_ENABLED` a `false` en `tr-fx.js`.
+
+1. Marca el contenedor de tu portal con `data-tr-fx` y añade `class="tr-fx-card"` a cada tarjeta nueva. Conserva sus clases actuales. Puedes definir el acento con `--tr-fx-color` o ampliar los selectores al comienzo del script.
+2. El bloque `tr-fx-sharepoint.html` contiene el CSS y JavaScript para una página HTML propia. En un SPFx Application Customizer, incorpora esos dos archivos en la extensión y marca el contenedor que controlas con `data-tr-fx` antes de inicializar el script. El encabezado opcional debe estar dentro de ese contenedor y puede marcarse con `tr-fx-header` si ya es fijo o adherente.
+3. Para el elemento web Incrustar de SharePoint moderno, hospeda la página por HTTPS y usa su URL o un iframe autorizado. El elemento web admite la página hospedada mediante iframe. [Documentación oficial de Microsoft](https://support.microsoft.com/es-es/sharepoint/sites-pages/add-content-to-your-page-using-the-embed-web-part).
+
+Si editas el CSS o el JS, actualiza también su copia dentro del bloque autocontenido.

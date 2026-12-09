@@ -20,28 +20,28 @@
 
     nav: {
       areas: [
-        { label: 'Operaciones',           href: 'index.html#area-operaciones' },
-        { label: 'Comercial',             href: 'index.html#area-comercial' },
-        { label: 'Gestión Humana',        href: 'gestion-humana.html' },
-        { label: 'Admón. Servicio',       href: 'admon-servicio.html', current: true },
-        { label: 'Flota Propia',          href: 'index.html#area-flota' },
-        { label: 'Infraestructura',       href: 'index.html#area-infraestructura' },
-        { label: 'Contabilidad',          href: 'index.html#area-contabilidad' },
-        { label: 'Financiera',            href: 'financiera.html' },
-        { label: 'TI / Sistemas',         href: 'ti-sistemas.html' },
-        { label: 'Control Interno',       href: 'index.html#area-control' },
-        { label: 'Calidad / SGI',         href: 'index.html#area-calidad' },
-        { label: 'Gerencia',              href: 'index.html#area-gerencia' },
+        { label: 'Operaciones', href: 'index.html#area-operaciones' },
+        { label: 'Comercial', href: 'index.html#area-comercial' },
+        { label: 'Gestión Humana', href: 'gestion-humana.html' },
+        { label: 'Admón. Servicio', href: 'admon-servicio.html', current: true },
+        { label: 'Flota Propia', href: 'index.html#area-flota' },
+        { label: 'Infraestructura', href: 'index.html#area-infraestructura' },
+        { label: 'Contabilidad', href: 'index.html#area-contabilidad' },
+        { label: 'Financiera', href: 'financiera.html' },
+        { label: 'TI / Sistemas', href: 'ti-sistemas.html' },
+        { label: 'Control Interno', href: 'index.html#area-control' },
+        { label: 'Calidad / SGI', href: 'index.html#area-calidad' },
+        { label: 'Gerencia', href: 'index.html#area-gerencia' },
         { label: 'Publicidad y Mercadeo', href: 'publicidad/index.html' }
       ],
       formatos: [
         { label: 'Centro de Formatos y Plantillas', href: 'index.html#formatos' },
         { label: 'Solicitud de servicio [Por definir]', href: '#accesos' },
-        { label: 'Reporte de novedad [Por definir]',    href: '#accesos' }
+        { label: 'Reporte de novedad [Por definir]', href: '#accesos' }
       ],
       sgi: [
         { label: 'Sistema de Gestión Integrado (SGI)', href: 'index.html#sgi' },
-        { label: 'Procedimientos del Servicio',        href: '#politicas' }
+        { label: 'Procedimientos del Servicio', href: '#politicas' }
       ]
     },
 
@@ -74,44 +74,41 @@
     },
 
     hero: {
-      image: 'assets/img/hero-servicio.jpg',
-      imageAlt: 'Flota de transporte TRANES en operación',
-      badge: 'Administración del Servicio',
-      slogan: 'Cada ruta cumplida, un compromiso con quienes confían en nosotros',
-      subtitle: 'Programación, despacho, monitoreo en ruta y atención oportuna para el transporte empresarial, escolar, turístico y de carga.'
+      image: 'assets/img/hero-servicio.png',
+      imageAlt: 'Administración del Servicio — Flota que responde, rutas que cumplen'
     },
 
     quickLinks: [
       {
-        id: 'solicitar',
-        icon: 'add_task',
+        id: 'vehiculos',
+        icon: 'directions_bus',
         color: '#FF6A00',
-        title: 'Solicitar un servicio',
-        desc: 'Registra requerimientos de transporte con anticipación y datos completos.',
+        title: 'Creación y actualización de vehículos',
+        desc: 'Registro de placas, tecnomecánica y mantenimiento preventivo cada 2 meses.',
         linkKey: 'solicitarServicio'
       },
       {
         id: 'novedad',
-        icon: 'report_problem',
-        color: '#D94A38',
-        title: 'Reportar novedad o incidente',
-        desc: 'Notifica retrasos, cambios operativos o novedades en ruta al instante.',
+        icon: 'chat',
+        color: '#1FA45B',
+        title: 'Reportar incidente (WhatsApp)',
+        desc: 'Línea directa de WhatsApp para reportar novedades e incidentes en ruta.',
         linkKey: 'reportarNovedad'
       },
       {
-        id: 'programacion',
-        icon: 'calendar_month',
+        id: 'hojas-vida',
+        icon: 'badge',
         color: '#1E6FD9',
-        title: 'Consultar programación',
-        desc: 'Verifica horarios, vehículos asignados y estado de rutas programadas.',
+        title: 'Hojas de vida (conductores y vehículos)',
+        desc: 'Control de exámenes médicos, licencias de conducción y documentos al día.',
         linkKey: 'consultarProgramacion'
       },
       {
-        id: 'pqrs',
-        icon: 'support_agent',
-        color: '#1FA45B',
-        title: 'Atención al cliente / PQRS',
-        desc: 'Canal formal para peticiones, quejas, reclamos o felicitaciones.',
+        id: 'formatos',
+        icon: 'description',
+        color: '#7B3FBF',
+        title: 'Formatos y asignación',
+        desc: 'Formatos operativos y asignación de vehículo y conductor.',
         linkKey: 'pqrs'
       }
     ],
@@ -221,87 +218,87 @@
 
     guides: [
       {
-        id: 'solicitar-servicio',
-        category: 'SOLICITUDES',
-        badgeColor: '#1E6FD9',
-        title: 'Cómo solicitar un servicio',
-        desc: 'Conoce la anticipación mínima, los datos obligatorios y cómo confirmar tu programación.',
-        image: 'assets/news-platform.webp',
+        id: 'crear-actualizar-vehiculo',
+        category: 'VEHÍCULOS',
+        badgeColor: '#FF6A00',
+        title: 'Cómo crear o actualizar un vehículo',
+        desc: 'Registro y actualización de placas, revisión tecnomecánica y mantenimiento preventivo cada 2 meses.',
+        image: 'assets/img/admon-guia-vehiculo.jpg',
         steps: [
-          'Verifica la anticipación mínima requerida ([Por definir, ej. 24 a 48 horas hábiles]) antes de la fecha del servicio.',
-          'Reúne los datos clave: fecha, hora de inicio, punto de recogida, destino, cantidad de pasajeros/carga y centro de costos.',
-          'Diligencia el formulario oficial de solicitud de servicio con la información completa de contacto del responsable.',
-          'Espera la confirmación de programación y asignación enviada por el equipo de Admón. Servicio.'
+          'Identifica si el vehículo pertenece a Flota Propia (gestión interna) o a Afiliados (mayor volumen operativo).',
+          'Registra o actualiza los datos básicos del vehículo: placa, características y soportes de propiedad o afiliación.',
+          'Carga la revisión tecnomecánica vigente y programa la alerta de mantenimiento preventivo cada 2 meses.',
+          'Verifica que la hoja de vida del vehículo quede completa y aprobada antes de habilitarlo para asignación.'
         ],
-        formLink: { status: 'pending', href: '#', label: 'Abrir formulario', note: '[Por definir] URL del formulario de solicitud.' },
+        formLink: { status: 'pending', href: '#', label: 'Abrir formulario', note: '[Por definir] URL del formulario de creación/actualización de vehículos.' },
+        videoLink: { status: 'pending', href: '#', label: 'Ver video instructivo', note: '[Por definir] URL del video instructivo.' },
+        pdfLink: { status: 'pending', href: '#', label: 'Ver guía en PDF', note: '[Por definir] URL de la guía en PDF.' }
+      },
+      {
+        id: 'hoja-vida-conductor',
+        category: 'CONDUCTORES',
+        badgeColor: '#1E6FD9',
+        title: 'Cómo mantener al día la hoja de vida del conductor',
+        desc: 'Validación de exámenes médicos, licencias de conducción vigentes y documentación reglamentaria.',
+        image: 'assets/img/admon-guia-conductor.jpg',
+        steps: [
+          'Verifica que el conductor cuente con su licencia de conducción vigente y acorde a la categoría del vehículo.',
+          'Adjunta los exámenes médicos ocupacionales vigentes y demás soportes exigidos en la hoja de vida.',
+          'Actualiza oportunamente cualquier renovación de documentos antes de su fecha de vencimiento.',
+          'Confirma con Admón. Servicio que el perfil del conductor quede habilitado para asignación.'
+        ],
+        formLink: { status: 'pending', href: '#', label: 'Abrir formulario', note: '[Por definir] URL de actualización de hojas de vida.' },
         videoLink: { status: 'pending', href: '#', label: 'Ver video instructivo', note: '[Por definir] URL del video instructivo.' },
         pdfLink: { status: 'pending', href: '#', label: 'Ver guía en PDF', note: '[Por definir] URL de la guía en PDF.' }
       },
       {
         id: 'reportar-novedad',
-        category: 'OPERACIÓN EN RUTA',
-        badgeColor: '#D94A38',
-        title: 'Cómo reportar una novedad o incidente en ruta',
-        desc: 'Pasos para escalar retrasos, fallas mecánicas, cambios de ruta o incidentes de forma oportuna.',
-        image: 'assets/news-soporte.webp',
-        steps: [
-          'Comunícate de inmediato con la línea prioritaria o registra la novedad indicando placa, ruta y ubicación.',
-          'Describe claramente qué ocurrió, hora del evento y si hay pasajeros o carga esperando.',
-          'Adjunta evidencia fotográfica o soporte cuando aplique para agilizar la respuesta operativa.',
-          'Haz seguimiento hasta recibir confirmación de reasignación, solución o cierre del evento.'
-        ],
-        formLink: { status: 'pending', href: '#', label: 'Abrir formulario', note: '[Por definir] URL del formulario de novedades.' },
-        videoLink: { status: 'pending', href: '#', label: 'Ver video instructivo', note: '[Por definir] URL del video instructivo.' },
-        pdfLink: { status: 'pending', href: '#', label: 'Ver guía en PDF', note: '[Por definir] URL de la guía en PDF.' }
-      },
-      {
-        id: 'planilla-fuec',
-        category: 'DOCUMENTACIÓN',
+        category: 'WHATSAPP · RUTA',
         badgeColor: '#1FA45B',
-        title: 'Cómo diligenciar la planilla de viaje y el FUEC',
-        desc: 'Requisitos para emitir y validar el Extracto de Contrato (FUEC) y la planilla operativa.',
-        image: 'assets/news-ticket.webp',
+        title: 'Cómo reportar una novedad o incidente por WhatsApp',
+        desc: 'Canal principal de atención vía WhatsApp para escalar incidentes, retrasos o novedades en ruta.',
+        image: 'assets/img/admon-guia-whatsapp.jpg',
         steps: [
-          'Valida que el contrato, el vehículo y el conductor estén habilitados y con documentos vigentes.',
-          'Verifica objeto del contrato, origen, destino, fecha de inicio/fin y listado de pasajeros antes de generar el FUEC.',
-          'Entrega o descarga el FUEC y la planilla de viaje antes del inicio del recorrido (sin tachones ni enmendaduras).',
-          'Registra novedades reales de kilometraje, horarios y firmas al finalizar el trayecto.'
+          'Escribe de inmediato a la línea oficial de WhatsApp de Admón. Servicio indicando placa, ruta y ubicación.',
+          'Describe claramente el incidente o novedad, hora del evento y si hay pasajeros o carga esperando.',
+          'Adjunta evidencia fotográfica o soporte por el mismo chat para agilizar la respuesta operativa.',
+          'Haz seguimiento en la línea hasta recibir confirmación de solución, relevo o cierre del evento.'
         ],
-        formLink: { status: 'pending', href: '#', label: 'Abrir formulario', note: '[Por definir] URL de solicitud FUEC / planilla.' },
+        formLink: { status: 'pending', href: '#', label: 'Abrir WhatsApp', note: '[Por definir] Enlace directo a la línea de WhatsApp del área.' },
         videoLink: { status: 'pending', href: '#', label: 'Ver video instructivo', note: '[Por definir] URL del video instructivo.' },
         pdfLink: { status: 'pending', href: '#', label: 'Ver guía en PDF', note: '[Por definir] URL de la guía en PDF.' }
       },
       {
-        id: 'cierre-facturacion',
-        category: 'CIERRE',
+        id: 'asignacion-vehiculo-conductor',
+        category: 'ASIGNACIÓN',
         badgeColor: '#7B3FBF',
-        title: 'Cómo cerrar un servicio y enviar soportes para facturación',
-        desc: 'Entrega de cumplidos, planillas firmadas y novedades aprobadas para liquidación sin reprocesos.',
-        image: 'assets/news-security.webp',
+        title: 'Cómo realizar la asignación de vehículo y conductor',
+        desc: 'Validación previa de flota propia o afiliada con documentos, exámenes y mantenimiento al día.',
+        image: 'assets/img/admon-guia-asignacion.jpg',
         steps: [
-          'Confirma que el servicio finalizó y recopila la planilla o cumplido firmado por el cliente o usuario.',
-          'Verifica que los tiempos adicionales, peajes o cambios autorizados estén debidamente soportados.',
-          'Carga los documentos legibles en el canal definido dentro del plazo establecido ([Por definir]).',
-          'Valida la recepción con Admón. Servicio para dar paso a liquidación y facturación.'
+          'Confirma el requerimiento del servicio (fecha, horario, ruta y tipo de vehículo requerido).',
+          'Selecciona un vehículo habilitado de Flota Propia o Afiliados con tecnomecánica y mantenimiento al día.',
+          'Asigna un conductor cuya hoja de vida tenga licencia de conducción y exámenes médicos vigentes.',
+          'Emite el formato o planilla correspondiente y notifica la asignación al cliente y al conductor.'
         ],
-        formLink: { status: 'pending', href: '#', label: 'Abrir formulario', note: '[Por definir] URL de envío de soportes.' },
+        formLink: { status: 'pending', href: '#', label: 'Abrir formulario', note: '[Por definir] URL del módulo o formato de asignación.' },
         videoLink: { status: 'pending', href: '#', label: 'Ver video instructivo', note: '[Por definir] URL del video instructivo.' },
         pdfLink: { status: 'pending', href: '#', label: 'Ver guía en PDF', note: '[Por definir] URL de la guía en PDF.' }
       },
       {
-        id: 'hacer-pqrs',
-        category: 'ATENCIÓN AL CLIENTE',
-        badgeColor: '#FF6A00',
-        title: 'Cómo hacer una PQRS',
-        desc: 'Procedimiento para radicar peticiones, quejas, reclamos o sugerencias y consultar su respuesta.',
-        image: 'assets/news-platform.webp',
+        id: 'formatos-hojas-guia',
+        category: 'FORMATOS',
+        badgeColor: '#D94A38',
+        title: 'Cómo diligenciar formatos y hojas de guía',
+        desc: 'Uso correcto de formatos operativos, novedades y hojas de guía de conductores y vehículos.',
+        image: 'assets/img/admon-guia-formatos.jpg',
         steps: [
-          'Selecciona el tipo de solicitud (Petición, Queja, Reclamo o Sugerencia) en el canal oficial.',
-          'Incluye fecha del servicio, ruta o placa involucrada y una descripción objetiva de los hechos.',
-          'Adjunta soportes o evidencias si cuentas con ellos y registra tu correo de notificación.',
-          'Conserva el número de radicado para hacer seguimiento hasta la respuesta formal dentro de los tiempos definidos.'
+          'Descarga o abre el formato oficial vigente según el trámite (creación de vehículo, novedad o guía).',
+          'Diligencia todos los campos obligatorios sin tachones ni enmendaduras (placas, fechas, responsables).',
+          'Adjunta los soportes requeridos (tecnomecánica, mantenimiento cada 2 meses, exámenes o licencias).',
+          'Entrega o radica el formato completo ante Admón. Servicio para su registro y trazabilidad.'
         ],
-        formLink: { status: 'pending', href: '#', label: 'Abrir formulario', note: '[Por definir] URL del formulario PQRS.' },
+        formLink: { status: 'pending', href: '#', label: 'Abrir formulario', note: '[Por definir] URL de formatos del área.' },
         videoLink: { status: 'pending', href: '#', label: 'Ver video instructivo', note: '[Por definir] URL del video instructivo.' },
         pdfLink: { status: 'pending', href: '#', label: 'Ver guía en PDF', note: '[Por definir] URL de la guía en PDF.' }
       }
@@ -311,54 +308,54 @@
       badge: 'BUENAS PRÁCTICAS',
       badgeColor: '#1E6FD9',
       title: 'Tips y buenas prácticas del servicio',
-      desc: 'Recomendaciones operativas para garantizar rutas puntuales, seguras y sin reprocesos.',
+      desc: 'Recomendaciones clave para mantener la flota propia y afiliada al día y responder rápido en ruta.',
       steps: [
-        'Confirma siempre el nombre y teléfono de contacto del pasajero o coordinador en sitio.',
-        'Valida con exactitud el punto de recogida, portería o referencia de acceso antes del despacho.',
-        'Avisa cualquier retraso, desvío o cambio de horario de inmediato al equipo de monitoreo.',
-        'Adjunta evidencias claras (fotos, capturas o actas) al reportar novedades en ruta.',
-        'Verifica que el FUEC y la planilla de viaje estén vigentes antes de iniciar cada recorrido.',
-        'Entrega los cumplidos firmados y legibles dentro del plazo definido para evitar demoras en facturación.',
-        'Mantén comunicación respetuosa y oportuna con clientes, conductores y áreas de apoyo.'
+        'Verifica siempre que el vehículo tenga su revisión tecnomecánica vigente antes de asignarlo.',
+        'Cumple rigurosamente con el mantenimiento preventivo cada 2 meses y registra el soporte en la hoja de vida.',
+        'Revisa que las licencias de conducción y los exámenes médicos de cada conductor estén vigentes.',
+        'Diferencia claramente en los registros si el vehículo corresponde a Flota Propia o a Afiliados.',
+        'Reporta cualquier incidente o novedad en ruta de inmediato por la línea oficial de WhatsApp.',
+        'Adjunta evidencias claras (fotos, placas, ubicación) en el chat de WhatsApp para acelerar la atención.',
+        'Mantén actualizados los formatos y hojas de guía de conductores y vehículos sin esperar al vencimiento.'
       ]
     },
 
     services: [
       {
-        icon: 'event_note',
+        icon: 'swap_horiz',
         accent: '#1E6FD9',
-        title: 'Programación de servicios',
-        desc: 'Planeación de rutas fijas y servicios ocasionales según ventanas horarias y capacidad.'
+        title: 'Gestión de Flota Propia y Afiliados',
+        desc: 'Coordinación articulada con Flota Propia (gestión interna) y el mayor volumen operativo de vehículos afiliados.'
       },
       {
         icon: 'directions_car',
         accent: '#FF6A00',
-        title: 'Asignación de vehículo y conductor',
-        desc: 'Selección de flota y personal habilitado con documentación al día para cada operación.'
+        title: 'Creación y actualización de vehículos',
+        desc: 'Registro y actualización de vehículos con sus placas, revisión tecnomecánica y documentación vigente.'
       },
       {
-        icon: 'gps_fixed',
+        icon: 'build_circle',
         accent: '#1FA45B',
-        title: 'Seguimiento y monitoreo en ruta',
-        desc: 'Trazabilidad de inicio, tránsito y cumplimiento de tiempos durante todo el recorrido.'
+        title: 'Mantenimiento preventivo (cada 2 meses)',
+        desc: 'Seguimiento periódico del mantenimiento preventivo cada dos meses para garantizar seguridad operativa.'
       },
       {
-        icon: 'support_agent',
+        icon: 'badge',
         accent: '#7B3FBF',
-        title: 'Atención a clientes',
-        desc: 'Acompañamiento cercano, resolución de inquietudes y gestión formal de PQRS.'
+        title: 'Hojas de vida (conductores y vehículos)',
+        desc: 'Control integral de exámenes médicos, licencias de conducción, formatos y hojas de guía al día.'
       },
       {
-        icon: 'warning_amber',
-        accent: '#D94A38',
-        title: 'Gestión de novedades e incidentes',
-        desc: 'Respuesta ágil ante contingencias mecánicas, viales o cambios de última hora.'
-      },
-      {
-        icon: 'receipt_long',
+        icon: 'assignment_ind',
         accent: '#1E6FD9',
-        title: 'Cierre y liquidación del servicio',
-        desc: 'Consolidación de planillas, cumplidos y soportes para facturación oportuna.'
+        title: 'Asignación de vehículo y conductor',
+        desc: 'Designación oportuna de vehículo y conductor verificando que toda su documentación esté en regla.'
+      },
+      {
+        icon: 'chat',
+        accent: '#D94A38',
+        title: 'Gestión y atención de incidentes (WhatsApp)',
+        desc: 'Atención ágil de novedades e incidentes en ruta a través de la línea directa de WhatsApp.'
       }
     ],
 
@@ -367,12 +364,12 @@
       badgeColor: '#1E6FD9',
       image: 'Principal.jpg',
       title: 'Área de Administración del Servicio',
-      desc: 'Somos el puente operativo entre las necesidades de nuestros clientes y la ejecución segura de la flota TRANES.',
+      desc: 'Trabajamos de la mano con Flota Propia y Afiliados para garantizar vehículos y conductores en regla y una atención ágil en ruta.',
       items: [
-        'Coordinamos la programación diaria de servicios empresariales, escolares, turísticos y de carga.',
-        'Monitoreamos el cumplimiento en ruta para anticipar riesgos y dar respuesta inmediata.',
-        'Aseguramos la trazabilidad documental (FUEC, planillas y cumplidos) para un cierre transparente.',
-        'Trabajamos articulados con Flota Propia, Operaciones, Calidad (PESV) y Facturación.'
+        'Diferenciamos y articulamos la operación de Flota Propia (gestión interna) y Afiliados (mayor volumen de operación).',
+        'Gestionamos la creación y actualización de vehículos: placas, tecnomecánica y mantenimiento preventivo cada 2 meses.',
+        'Mantenemos al día las hojas de vida de conductores y vehículos (exámenes médicos, licencias de conducción y formatos).',
+        'Realizamos la asignación de vehículo y conductor y atendemos incidentes en ruta a través de nuestra línea de WhatsApp.'
       ]
     },
 
@@ -435,29 +432,29 @@
 
     process: [
       {
-        icon: 'assignment',
-        title: 'Solicitud',
-        desc: 'Recepción del requerimiento con fecha, ruta, pasajeros o carga y centro de costos.'
+        icon: 'directions_car',
+        title: 'Registro y actualización',
+        desc: 'Creación o actualización de vehículos (placas, tecnomecánica) y hojas de vida.'
       },
       {
-        icon: 'calendar_today',
-        title: 'Programación',
-        desc: 'Validación de disponibilidad, horarios y condiciones operativas del servicio.'
+        icon: 'fact_check',
+        title: 'Validación en regla',
+        desc: 'Control de mantenimiento preventivo cada 2 meses, exámenes médicos y licencias.'
       },
       {
-        icon: 'local_shipping',
+        icon: 'assignment_ind',
         title: 'Asignación',
-        desc: 'Designación de vehículo y conductor habilitados junto con FUEC y planilla.'
+        desc: 'Designación de vehículo y conductor en Flota Propia o Afiliados.'
       },
       {
         icon: 'my_location',
-        title: 'Ejecución y monitoreo',
-        desc: 'Seguimiento del recorrido en tiempo real y atención oportuna de novedades.'
+        title: 'Ejecución y seguimiento',
+        desc: 'Control del servicio con formatos y hojas de guía actualizadas.'
       },
       {
-        icon: 'task_alt',
-        title: 'Cierre y facturación',
-        desc: 'Validación de cumplidos, liquidación de soportes y entrega a facturación.'
+        icon: 'chat',
+        title: 'Atención por WhatsApp',
+        desc: 'Gestión inmediata de novedades e incidentes en ruta vía WhatsApp.'
       }
     ],
 
@@ -560,10 +557,10 @@
         emergency: false
       },
       {
-        icon: 'emergency',
-        title: 'Línea de emergencia 24/7',
-        value: '[Por definir]',
-        note: 'Exclusiva para incidentes o novedades activas en ruta.',
+        icon: 'chat',
+        title: 'Línea WhatsApp (Incidentes)',
+        value: '[Número WhatsApp — Por definir]',
+        note: 'Canal principal para reportar incidentes y novedades en ruta.',
         emergency: true
       },
       {
@@ -586,10 +583,10 @@
       tagline: 'Intranet Corporativa & Ecosistema Digital | TRANES S.A.S.',
       middleLinks: [
         { label: 'Accesos', href: '#accesos' },
+        { label: 'Servicios', href: '#tipos-servicio' },
         { label: 'Guías', href: '#guias' },
         { label: 'Proceso', href: '#proceso' },
-        { label: 'Políticas', href: '#politicas' },
-        { label: 'FAQ', href: '#faq' }
+        { label: 'Contacto', href: '#contacto' }
       ]
     }
   };
@@ -701,7 +698,7 @@
         '<span class="ti-quick-icon" style="background:' + esc(q.color) + ';" aria-hidden="true">' + icon(q.icon) + '</span>' +
         '<div class="ti-quick-text"><h3>' + esc(q.title) + '</h3><p>' + esc(q.desc) + '</p></div>' +
         '<span class="ti-quick-go" aria-hidden="true">' + icon('arrow_forward') + '</span>' +
-      '</a>';
+        '</a>';
     }).join('');
   }
 
@@ -712,13 +709,13 @@
     box.innerHTML = CFG.kpis.map(function (k) {
       return '<article class="admon-kpi-card">' +
         '<div class="admon-kpi-top">' +
-          '<span class="admon-kpi-icon" style="--kpi-bg:' + esc(k.bg) + ';--kpi-color:' + esc(k.color) + ';" aria-hidden="true">' + icon(k.icon) + '</span>' +
-          '<span class="admon-kpi-tag">' + esc(k.tag) + '</span>' +
+        '<span class="admon-kpi-icon" style="--kpi-bg:' + esc(k.bg) + ';--kpi-color:' + esc(k.color) + ';" aria-hidden="true">' + icon(k.icon) + '</span>' +
+        '<span class="admon-kpi-tag">' + esc(k.tag) + '</span>' +
         '</div>' +
         '<div class="admon-kpi-value" data-target="' + esc(k.value) + '" data-suffix="' + esc(k.suffix) + '">0' + esc(k.suffix) + '</div>' +
         '<div class="admon-kpi-label">' + esc(k.label) + '</div>' +
         '<div class="admon-kpi-note">' + esc(k.note) + '</div>' +
-      '</article>';
+        '</article>';
     }).join('');
 
     animateKpis();
@@ -773,9 +770,9 @@
         '<h3>' + esc(t.title) + '</h3>' +
         '<p>' + esc(t.desc) + '</p>' +
         '<button type="button" class="admon-type-btn" data-service-type="' + esc(t.id) + '">' +
-          'Ver detalle ' + icon('arrow_forward') +
+        'Ver detalle ' + icon('arrow_forward') +
         '</button>' +
-      '</article>';
+        '</article>';
     }).join('');
   }
 
@@ -786,17 +783,17 @@
     box.innerHTML = CFG.guides.map(function (g) {
       return '<article class="ti-guide-card">' +
         '<div class="ti-guide-media">' +
-          '<img src="' + esc(g.image) + '" alt="' + esc(g.title) + '" width="640" height="360" loading="lazy" />' +
+        '<img src="' + esc(g.image) + '" alt="' + esc(g.title) + '" width="640" height="360" loading="lazy" />' +
         '</div>' +
         '<div class="ti-guide-body">' +
-          '<span class="ti-tag" style="background:' + esc(g.badgeColor) + ';">' + esc(g.category) + '</span>' +
-          '<h3>' + esc(g.title) + '</h3>' +
-          '<p>' + esc(g.desc) + '</p>' +
-          '<button type="button" class="ti-guide-open" data-guide="' + esc(g.id) + '">' +
-            'Ver guía ' + icon('arrow_forward') +
-          '</button>' +
+        '<span class="ti-tag" style="background:' + esc(g.badgeColor) + ';">' + esc(g.category) + '</span>' +
+        '<h3>' + esc(g.title) + '</h3>' +
+        '<p>' + esc(g.desc) + '</p>' +
+        '<button type="button" class="ti-guide-open" data-guide="' + esc(g.id) + '">' +
+        'Ver guía ' + icon('arrow_forward') +
+        '</button>' +
         '</div>' +
-      '</article>';
+        '</article>';
     }).join('');
   }
 
@@ -808,7 +805,7 @@
       return '<article class="ti-service">' +
         '<span class="ti-service-icon" style="--sa:' + esc(s.accent) + ';" aria-hidden="true">' + icon(s.icon) + '</span>' +
         '<div><h3>' + esc(s.title) + '</h3><p>' + esc(s.desc) + '</p></div>' +
-      '</article>';
+        '</article>';
     }).join('');
   }
 
@@ -820,18 +817,18 @@
       var photoHtml = m.photo
         ? '<img src="' + esc(m.photo) + '" alt="Foto de ' + esc(m.name) + '" width="400" height="500" loading="lazy" />'
         : '<span class="ti-member-initials" role="img" aria-label="Foto placeholder">0' + (idx + 1) + '</span>' +
-          '<span class="ti-member-demo ti-member-demo--pending">Placeholder</span>';
+        '<span class="ti-member-demo ti-member-demo--pending">Placeholder</span>';
 
       return '<article class="ti-member">' +
         '<div class="ti-member-photo">' + photoHtml + '</div>' +
         '<div class="ti-member-body">' +
-          '<h3 class="ti-member-name">' + esc(m.name) + '</h3>' +
-          '<p class="ti-member-role">' + esc(m.role) + '</p>' +
-          '<span class="ti-member-tag" style="--tag-color:' + esc(m.tagColor) + ';">' + esc(m.tag) + '</span>' +
-          '<p class="ti-member-summary">' + esc(m.summary) + '</p>' +
-          '<p class="ti-member-specialty">' + icon('workspace_premium') + '<span>' + esc(m.specialty) + '</span></p>' +
+        '<h3 class="ti-member-name">' + esc(m.name) + '</h3>' +
+        '<p class="ti-member-role">' + esc(m.role) + '</p>' +
+        '<span class="ti-member-tag" style="--tag-color:' + esc(m.tagColor) + ';">' + esc(m.tag) + '</span>' +
+        '<p class="ti-member-summary">' + esc(m.summary) + '</p>' +
+        '<p class="ti-member-specialty">' + icon('workspace_premium') + '<span>' + esc(m.specialty) + '</span></p>' +
         '</div>' +
-      '</article>';
+        '</article>';
     }).join('');
 
     var notice = document.getElementById('team-notice');
@@ -848,12 +845,12 @@
     box.innerHTML = CFG.process.map(function (step, i) {
       return '<li class="ti-step">' +
         '<div class="ti-step-top">' +
-          '<span class="ti-step-num">' + (i + 1) + '</span>' +
-          '<span class="ti-step-icon" aria-hidden="true">' + icon(step.icon) + '</span>' +
+        '<span class="ti-step-num">' + (i + 1) + '</span>' +
+        '<span class="ti-step-icon" aria-hidden="true">' + icon(step.icon) + '</span>' +
         '</div>' +
         '<h3>' + esc(step.title) + '</h3>' +
         '<p>' + esc(step.desc) + '</p>' +
-      '</li>';
+        '</li>';
     }).join('');
   }
 
@@ -871,23 +868,23 @@
         p.highlights.map(function (pt) {
           return '<li>' + icon('check_circle') + '<span>' + esc(pt) + '</span></li>';
         }).join('') +
-      '</ul>';
+        '</ul>';
 
       return '<article class="ti-policy-item ti-policy-card">' +
         '<div class="ti-policy-header">' +
-          '<div class="ti-policy-icon-wrap">' + icon(p.icon) + '</div>' +
-          '<span class="ti-policy-badge">' + esc(p.badge) + '</span>' +
+        '<div class="ti-policy-icon-wrap">' + icon(p.icon) + '</div>' +
+        '<span class="ti-policy-badge">' + esc(p.badge) + '</span>' +
         '</div>' +
         '<div class="ti-policy-meta">' +
-          '<span class="ti-policy-code">' + esc(p.code) + '</span>' +
-          '<span class="ti-policy-ver">' + esc(p.version) + '</span>' +
-          '<span class="ti-policy-date">' + icon('event') + esc(p.date) + '</span>' +
+        '<span class="ti-policy-code">' + esc(p.code) + '</span>' +
+        '<span class="ti-policy-ver">' + esc(p.version) + '</span>' +
+        '<span class="ti-policy-date">' + icon('event') + esc(p.date) + '</span>' +
         '</div>' +
         '<h3 class="ti-policy-title">' + esc(p.title) + '</h3>' +
         '<p class="ti-policy-desc">' + esc(p.desc) + '</p>' +
         points +
         '<div class="ti-policy-footer">' + action + '</div>' +
-      '</article>';
+        '</article>';
     }).join('');
   }
 
@@ -899,11 +896,11 @@
       var panelId = 'faq-panel-' + i;
       return '<div class="admon-faq-item">' +
         '<button type="button" class="admon-faq-trigger" aria-expanded="false" aria-controls="' + panelId + '">' +
-          '<span>' + esc(f.q) + '</span>' +
-          icon('expand_more') +
+        '<span>' + esc(f.q) + '</span>' +
+        icon('expand_more') +
         '</button>' +
         '<div class="admon-faq-panel" id="' + panelId + '" hidden>' + esc(f.a) + '</div>' +
-      '</div>';
+        '</div>';
     }).join('');
 
     box.addEventListener('click', function (e) {
@@ -926,11 +923,11 @@
       return '<article class="admon-contact-card' + (c.emergency ? ' admon-contact-card--emergency' : '') + '">' +
         '<span class="admon-contact-icon" aria-hidden="true">' + icon(c.icon) + '</span>' +
         '<div>' +
-          '<h3>' + esc(c.title) + '</h3>' +
-          '<p class="admon-contact-value">' + esc(c.value) + '</p>' +
-          '<p class="admon-contact-note">' + esc(c.note) + '</p>' +
+        '<h3>' + esc(c.title) + '</h3>' +
+        '<p class="admon-contact-value">' + esc(c.value) + '</p>' +
+        '<p class="admon-contact-note">' + esc(c.note) + '</p>' +
         '</div>' +
-      '</article>';
+        '</article>';
     }).join('');
   }
 

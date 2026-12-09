@@ -23,7 +23,7 @@
   /* URL real que la intranet ya publica como «Mesa de Ayuda TI (tickets)».
      Se reutiliza el enlace existente (no es una URL nueva inventada). */
   var HELPDESK_URL =
-    'https://planner.cloud.microsoft/ui/web/plan/tkiTsdT8Lkqn9SIajNS7SmUAHRKU/view/board?tid=50635641-caed-4bd9-9636-ef06f52b9199';
+    'https://mesadeayuda.geniodev.cloud/';
 
   root.TI_CONFIG = {
 
@@ -77,16 +77,6 @@
         external: true,
         label: 'Mesa de Ayuda TI'
       },
-      /* Tablero corporativo de tickets: mientras se confirma la URL propia
-         del tablero de Planner, se reutiliza el canal de tickets ya
-         publicado en la intranet. */
-      planner: {
-        status: 'ok',
-        href: HELPDESK_URL,
-        external: true,
-        label: 'Abrir Planner',
-        note: 'Sustituir por la URL directa del tablero corporativo de Planner.'
-      },
       centroDeFormatos: {
         status: 'ok',
         href: 'index.html#formatos',
@@ -127,7 +117,7 @@
         title: 'Tickets para mesa de servicio',
         desc: 'Crea tu ticket aquí.',
         action: 'link',
-        linkKey: 'planner'
+        linkKey: 'mesaDeAyuda'
       },
       {
         id: 'buenas-practicas',
@@ -203,10 +193,10 @@
           'Adjunta capturas de pantalla o el mensaje de error exacto.',
           'Guarda la solicitud: recibirás confirmación y un responsable asignado.'
         ],
-        link: { status: 'ok', hrefKey: 'planner', label: 'Abrir Planner' },
+        link: { status: 'ok', hrefKey: 'mesaDeAyuda', label: 'Abrir la Mesa de Ayuda TI' },
         video: {
           status: 'ok',
-          href: 'https://tranes1.sharepoint.com/:v:/s/Intranet/IQBIFFJ3cpBCRL8CXEwPg322Adp8Mu5PGjfuvnH0bRFQoRI?e=r1FGSA&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1QbGF5bGlzdCIsInJlZmVycmFsTW9kZSI6Im1pcyIsInJlZmVycmFsVmlldyI6InBvc3Ryb2xsLWNvcHlsaW5rIiwicmVmZXJyYWxQbGF5YmFja1Nlc3Npb25JZCI6IjQwMDlhMzhiLWI0ZGEtNDg5MS05N2VhLTA2YjIwZTNlZmEzZiJ9fQ%3D%3D',
+          href: 'https://tranes1-my.sharepoint.com/:v:/g/personal/aprendizti2_tranes_com_co/IQAY7SNCsVavTaTCtxS-iqwuAarETZ7XGWtm3GBLYxZnaco?email=aprendizti%40tranes.com.co&e=C27c3s',
           label: 'Ver video instructivo'
         },
         doc: {

@@ -21,17 +21,19 @@
 (function () {
   var f = document.getElementById('tranesFrame');
   if (!f) return;
+  var frameOrigin = new URL(f.src).origin;
 
   function setHeight(h) {
-    if (!h || isNaN(h)) return;
-    var finalHeight = Math.max(3400, Math.ceil(h));
+    if (typeof h !== 'number' || !Number.isFinite(h) || h <= 0) return;
+    var finalHeight = Math.min(50000, Math.max(3400, Math.ceil(h)));
     f.style.height = finalHeight + 'px';
     f.style.minHeight = finalHeight + 'px';
   }
 
   // Escuchar mensaje del iframe de GitHub Pages
   window.addEventListener('message', function (e) {
-    if (!e.data || e.data.tranes !== 1 || !e.data.height) return;
+    if (e.origin !== frameOrigin || e.source !== f.contentWindow) return;
+    if (!e.data || e.data.tranes !== 1) return;
     setHeight(e.data.height);
   });
 })();

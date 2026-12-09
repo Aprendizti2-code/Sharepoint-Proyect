@@ -28,6 +28,30 @@ document.addEventListener('DOMContentLoaded', () => {
   dropdowns.forEach(dropdown => {
     const toggle = dropdown.querySelector('.dropdown-toggle');
     if (!toggle) return;
+    let closeTimer = null;
+
+    // Hover en escritorio con retardo de gracia para no cerrarse al bajar el mouse
+    dropdown.addEventListener('mouseenter', () => {
+      if (window.innerWidth <= 980) return;
+      clearTimeout(closeTimer);
+      dropdowns.forEach(d => {
+        if (d !== dropdown) {
+          d.classList.remove('open');
+          const btn = d.querySelector('.dropdown-toggle');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      dropdown.classList.add('open');
+      toggle.setAttribute('aria-expanded', 'true');
+    });
+
+    dropdown.addEventListener('mouseleave', () => {
+      if (window.innerWidth <= 980) return;
+      closeTimer = setTimeout(() => {
+        dropdown.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }, 180);
+    });
 
     toggle.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -103,21 +127,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ------------------------------------------
-  // 5. SMOOTH SCROLL PARA ENLACES INTERNOS
+  // 5. NAVEGACIÓN INTERNA
   // ------------------------------------------
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', (e) => {
-      const href = anchor.getAttribute('href');
-      if (href && href !== '#' && href.length > 1) {
-        const target = document.querySelector(href);
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
-    });
-  });
-
   // ------------------------------------------
   // 6. QUICK ITEMS — Navegación interna
   // ------------------------------------------
@@ -339,8 +350,8 @@ document.addEventListener('DOMContentLoaded', () => {
       desc: 'Muy pronto podrás crear y consultar tus tickets en un solo lugar, con más claridad y seguimiento para cada solicitud.',
       image: 'assets/news-ticket.webp',
       content: '<p>Estamos preparando una nueva Mesa de Servicios para facilitar la atención de tus requerimientos en toda la organización.</p><p>Desde allí podrás registrar tickets, describir lo que necesitas y hacer seguimiento en tiempo real al estado de cada caso. Pronto compartiremos la fecha de lanzamiento oficial y las capacitaciones para comenzar a usarla.</p>',
-      ctaText: 'Conocer servicios de TI',
-      ctaHref: 'ti-sistemas.html'
+      ctaText: 'Abrir la Mesa de Ayuda TI',
+      ctaHref: 'https://mesadeayuda.geniodev.cloud/'
     },
     {
       tag: 'Seguridad digital',

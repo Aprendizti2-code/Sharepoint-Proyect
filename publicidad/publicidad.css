@@ -202,6 +202,10 @@ transparentfff;
 .dropdown:focus-within .dropdown-menu {
   display: flex;
 }
+.dropdown-menu.menu-grid-areas {
+  /* El desbordamiento recorta el puente de hover de la hoja compartida. */
+  top: 100%;
+}
 .dropdown-menu a {
   color: var(--ti-ink);
   font-size: 0.85rem;

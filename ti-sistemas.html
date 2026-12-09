@@ -32,8 +32,9 @@
 
   <!-- PRELOAD: imagen LCP del banner -->
   <link rel="preload" as="image" href="banner-ti.png" />
+  <link rel="stylesheet" href="tr-fx.css" />
 </head>
-<body class="ti-page">
+<body data-tr-fx class="ti-page">
   <a href="#contenido" class="skip-nav">Saltar al contenido principal</a>
 
   <!-- =========================================================
@@ -84,7 +85,7 @@
     </div>
 
     <div class="navright">
-      <a class="nav-btn nav-btn-highlight" data-link="mesaDeAyuda" href="#politicas"
+      <a class="nav-btn nav-btn-highlight" data-link="mesaDeAyuda" href="https://mesadeayuda.geniodev.cloud/"
          title="Mesa de Ayuda TI — Crear y consultar tickets">
         <span class="material-symbols-outlined" aria-hidden="true">headset_mic</span> Mesa de Ayuda TI
       </a>
@@ -183,7 +184,7 @@
       <p class="ti-panel-foot">
         <span class="material-symbols-outlined" aria-hidden="true">help</span>
         ¿No encuentras lo que necesitas? Crea un ticket y lo revisamos contigo.
-        <a data-link="mesaDeAyuda" href="#politicas">Ir a la Mesa de Ayuda <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+        <a data-link="mesaDeAyuda" href="https://mesadeayuda.geniodev.cloud/">Ir a la Mesa de Ayuda <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
       </p>
     </section>
 
@@ -271,7 +272,7 @@
       <nav class="ti-footer-links" id="footer-links" aria-label="Secciones del micrositio"><!-- ti-sistemas.js --></nav>
 
       <div class="ti-footer-right">
-        <a class="ti-footer-help" data-link="mesaDeAyuda" href="#politicas">
+        <a class="ti-footer-help" data-link="mesaDeAyuda" href="https://mesadeayuda.geniodev.cloud/">
           <span class="material-symbols-outlined" aria-hidden="true">headset_mic</span> Mesa de Ayuda TI
         </a>
         <span class="ti-footer-current"><span class="material-symbols-outlined" aria-hidden="true">computer</span> TI / Sistemas</span>
@@ -284,5 +285,6 @@
 
   <script src="app.js"></script>
   <script src="ti-sistemas.js?v=4"></script>
+  <script src="tr-fx.js" defer></script>
 </body>
 </html>
