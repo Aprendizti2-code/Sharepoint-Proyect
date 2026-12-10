@@ -1028,6 +1028,9 @@
     dialog.classList.add('is-active');
     dialog.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    if (typeof window.tranesPositionModal === 'function') {
+      window.tranesPositionModal(dialog, dialog.querySelector('.ti-dialog'), triggerEl);
+    }
 
     var focusables = getFocusable(dialog);
     if (focusables.length) focusables[0].focus();

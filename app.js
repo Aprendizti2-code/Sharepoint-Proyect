@@ -417,6 +417,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (modal) {
       modal.classList.add('is-active');
       document.body.style.overflow = 'hidden';
+      if (typeof window.tranesPositionModal === 'function') {
+        var trigger = (window.event && window.event.currentTarget) || document.activeElement;
+        window.tranesPositionModal(modal, modal.querySelector('.news-dialog'), trigger);
+      }
     }
   };
 
@@ -449,6 +453,65 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 // ============================================
+// 12. POSICIONAMIENTO DE MODALES EN SHAREPOINT (iframe)
+// ============================================
+window.tranesPositionModal = function (overlayEl, dialogEl, triggerEl) {
+  if (!overlayEl || !dialogEl) return;
+
+  // Fuera de iframe: centrado nativo por CSS flex
+  if (window.parent === window) {
+    overlayEl.style.alignItems = '';
+    overlayEl.style.paddingTop = '';
+    overlayEl.style.paddingBottom = '';
+    overlayEl.style.overflowY = '';
+    dialogEl.style.maxHeight = '';
+    return;
+  }
+
+  var visibleTop = null;
+  var visibleHeight = null;
+
+  // 1. Mismo origen en SharePoint: calcular el área exacta visible de la ventana padre
+  try {
+    if (window.frameElement) {
+      var rect = window.frameElement.getBoundingClientRect();
+      var parentH = window.parent.innerHeight || 720;
+      visibleTop = Math.max(0, -rect.top);
+      var visibleBottom = Math.min(window.innerHeight, parentH - rect.top);
+      visibleHeight = Math.max(320, visibleBottom - visibleTop);
+    }
+  } catch (e) {}
+
+  // 2. Respaldo si el iframe es cross-origin: centrar cerca del elemento clickeado
+  if (visibleTop === null) {
+    var fallbackH = window.innerHeight || 720;
+    if (triggerEl && typeof triggerEl.getBoundingClientRect === 'function') {
+      var tr = triggerEl.getBoundingClientRect();
+      visibleTop = Math.max(0, tr.top - 160);
+      visibleHeight = Math.min(680, fallbackH - visibleTop);
+    } else {
+      visibleTop = 24;
+      visibleHeight = Math.min(680, fallbackH - 48);
+    }
+  }
+
+  overlayEl.style.alignItems = 'flex-start';
+  overlayEl.style.overflowY = 'auto';
+  dialogEl.style.maxHeight = Math.max(320, visibleHeight - 40) + 'px';
+
+  // Medir alto real del diálogo ya visible y centrarlo en la franja visible
+  window.requestAnimationFrame(function () {
+    var dlgH = dialogEl.offsetHeight || 420;
+    var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight || 0);
+    var topOffset = Math.round(visibleTop + Math.max(16, (visibleHeight - dlgH) / 2));
+    var maxOffset = Math.max(16, docH - dlgH - 16);
+    topOffset = Math.max(16, Math.min(topOffset, maxOffset));
+    overlayEl.style.paddingTop = topOffset + 'px';
+    overlayEl.style.paddingBottom = '24px';
+  });
+};
+
+// ============================================
 // 10. AVISO DE ALTURA AL PADRE (iframe en SharePoint)
 // ============================================
 (function () {
@@ -459,6 +522,12 @@ document.addEventListener('DOMContentLoaded', () => {
       var h = Math.ceil(document.documentElement.scrollHeight);
       if (Math.abs(h - lastH) < 6) return;
       lastH = h;
+      try {
+        if (window.frameElement) {
+          window.frameElement.style.height = h + 'px';
+          window.frameElement.style.minHeight = h + 'px';
+        }
+      } catch (e) {}
       window.parent.postMessage({ tranes: 1, height: h }, '*');
     } catch (e) {}
   }

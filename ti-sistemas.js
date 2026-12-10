@@ -814,6 +814,9 @@
     }
 
     dialog.classList.add('is-active');
+    if (typeof window.tranesPositionModal === 'function') {
+      window.tranesPositionModal(dialog, dialog.querySelector('.ti-dialog'), triggerEl);
+    }
   }
 
   function closeGuide() {
