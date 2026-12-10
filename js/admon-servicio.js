@@ -1028,12 +1028,9 @@
     dialog.classList.add('is-active');
     dialog.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    if (typeof window.tranesPositionModal === 'function') {
-      window.tranesPositionModal(dialog, dialog.querySelector('.ti-dialog'), triggerEl);
-    }
 
     var focusables = getFocusable(dialog);
-    if (focusables.length) focusables[0].focus();
+    if (focusables.length) focusables[0].focus({ preventScroll: true });
   }
 
   function closeModal() {
@@ -1042,7 +1039,7 @@
     dialog.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-      lastFocusedEl.focus();
+      lastFocusedEl.focus({ preventScroll: true });
     }
     lastFocusedEl = null;
   }

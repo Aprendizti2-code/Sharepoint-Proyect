@@ -114,7 +114,7 @@
     // Focus trap: enfocar el botón de cierre
     setTimeout(function () {
       var closeBtn = document.getElementById('fin-guia-modal-close');
-      if (closeBtn) closeBtn.focus();
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
     }, 100);
   }
 
@@ -123,7 +123,7 @@
     overlayEl.classList.remove('open');
     document.body.style.overflow = '';
     if (lastFocused) {
-      lastFocused.focus();
+      lastFocused.focus({ preventScroll: true });
       lastFocused = null;
     }
   }

@@ -12,6 +12,7 @@
 | `ti-sistemas.js` | Datos (bloque `TI_CONFIG` arriba, marcado) + lógica de render. | **Tus ediciones diarias van aquí**, en el bloque de configuración. |
 | `ti-sistemas.css` | Apariencia. Reutiliza los tokens de `styles.css`. | Estilos. No dupliques reglas: revisa si existe antes de crear. |
 | `app.js`, `styles.css` | Base compartida de la intranet (menús, tokens). | Evita cambios: afectan a todas las páginas. |
+| `modal-viewport.js`, `modal-viewport.css` | Centran las ventanas en la parte visible del iframe y limitan su altura. | Se comparten con la portada y los demás micrositios. |
 | `*.jpg` (raíz) | Imágenes en plano (sin subcarpetas, decisión de despliegue). | Nombres exactos: las rutas no llevan carpeta. |
 | `sharepoint-snippet.html` | Código padre de referencia (iframe, hoy sin script). | Solo referencia. El que manda es el pegado en SharePoint. |
 | `index.html` | Intranet principal. Entrada al micrositio (menú + tarjeta dual). | Solo sus dos puntos de entrada a TI. |
@@ -41,7 +42,7 @@ git push origin main  # 5. un solo canal (no mezclar con subidas web)
 
 ## 4. Despliegue en SharePoint (archivos planos, sin carpetas)
 
-1. Biblioteca `micrositio-ti`: sobrescribe `ti-sistemas.html` y `ti-sistemas.js` (y cualquier imagen nueva). Borra archivos que ya no existan en el repo.
+1. En la biblioteca `micrositio-ti`, publica `modal-viewport.js` y `modal-viewport.css` junto a `ti-sistemas.html`. Actualiza también `app.js`, `ti-sistemas.js` y el HTML. El centrado funciona sin agregar scripts a SharePoint, incluso si el micrositio está hospedado en otro dominio.
 2. El iframe del web part apunta a `.../micrositio-ti/ti-sistemas.html` (sin `<script>` padre: la página se auto-ajusta sola al ser mismo origen).
 3. Verifica en página **publicada** (no en edición) con `Ctrl + Shift + R`.
 4. Si algo "sigue igual" tras un fix: sospecha caché (los `.js/.css` llevan `?v=3`; súbelo al cambiarlos).
@@ -52,7 +53,7 @@ git push origin main  # 5. un solo canal (no mezclar con subidas web)
 |---|---|---|
 | Secciones vacías ("No hay guías…") | No cargó el bloque de datos / error de sintaxis | Consola (F12) + nombres exactos de archivo |
 | Página cortada abajo | Altura del iframe desactualizada | Esperar re-aviso, revisar `scrolling="no"` |
-| Modal abajo / salto de scroll | Caché vieja o snippet padre viejo | `?v=` actual, snippet actual |
+| Ventana desplazada o cortada | Archivos de centrado ausentes o en caché | Comprueba que cargan ambos archivos `modal-viewport`. Abre una guía, desplaza SharePoint y verifica que la ventana sigue centrada y permite llegar al último botón. |
 | Imagen rota (icono roto) | Nombre o ubicación distinta | La ruta en el código debe ser idéntica al archivo |
 
 ## 6. Glosario (✍️ TU TURNO: completa con tus palabras)

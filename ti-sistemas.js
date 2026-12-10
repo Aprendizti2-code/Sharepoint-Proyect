@@ -720,7 +720,7 @@
     return link;
   }
 
-  function openGuide(id, trigger) {
+  function openGuide(id) {
     if (!dialog || !CFG.guides) return;
     var g = CFG.guides.filter(function (item) { return item.id === id; })[0];
     if (!g) return;
@@ -814,9 +814,6 @@
     }
 
     dialog.classList.add('is-active');
-    if (typeof window.tranesPositionModal === 'function') {
-      window.tranesPositionModal(dialog, dialog.querySelector('.ti-dialog'), triggerEl);
-    }
   }
 
   function closeGuide() {
@@ -834,7 +831,7 @@
 
   document.addEventListener('click', function (e) {
     var trigger = e.target.closest('[data-guide]');
-    if (trigger) { openGuide(trigger.getAttribute('data-guide'), trigger); return; }
+    if (trigger) { openGuide(trigger.getAttribute('data-guide')); return; }
     if (e.target.closest('[data-close-dialog]')) { closeGuide(); }
   });
 
