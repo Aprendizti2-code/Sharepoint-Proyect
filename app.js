@@ -5,19 +5,6 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // Portada incrustada sin scripts en SharePoint. Solo se activa por URL.
-  if (window.parent !== window && new URLSearchParams(location.search).get('areas') === 'pestanas') {
-    const links = document.querySelectorAll('a[href$=".html"], #news-modal-cta');
-    links.forEach(link => {
-      if (link.origin !== location.origin || link.hasAttribute('download')) return;
-      if (link.id !== 'news-modal-cta' && link.pathname === location.pathname) return;
-      link.target = '_blank';
-      link.relList.add('noopener');
-      link.title = (link.title || link.textContent.trim()) + ' (abre en otra pestaña)';
-      link.setAttribute('aria-description', 'Abre en otra pestaña');
-    });
-  }
-
   // ------------------------------------------
   // 1. MENÚ HAMBURGUESA (MÓVIL)
   // ------------------------------------------
