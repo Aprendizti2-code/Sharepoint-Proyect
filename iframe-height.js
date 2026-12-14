@@ -5,7 +5,12 @@
   if (window.parent === window) return;
   document.documentElement.classList.add('tr-embedded');
   const end = document.querySelector('footer[role="contentinfo"]') || document.body;
+  // La ruta del iframe padre sigue apuntando a Inicio al navegar por el menú.
+  const page = location.pathname.replace(/^\/(?:Sharepoint-Proyect\/)?/i, '').replace(/\/$/, '/index.html') || 'index.html';
   let previous = 0;
+  if (!window.frameElement) {
+    window.parent.postMessage({ tranes: 1, page, version: 3 }, '*');
+  }
 
   function resize() {
     const height = Math.ceil(end.getBoundingClientRect().bottom + window.scrollY);
@@ -18,7 +23,7 @@
       frame.style.minHeight = '0';
       frame.style.height = height + 'px';
     } else {
-      window.parent.postMessage({ tranes: 1, height, version: 3 }, '*');
+      window.parent.postMessage({ tranes: 1, page, height, version: 3 }, '*');
     }
   }
 
@@ -35,6 +40,10 @@
     observer.observe(end);
   }
   window.addEventListener('load', resize);
+  window.addEventListener('pageshow', () => {
+    previous = 0;
+    resize();
+  });
   window.addEventListener('resize', resize);
   if (document.fonts) document.fonts.ready.then(resize);
   resize();
