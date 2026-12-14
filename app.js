@@ -354,15 +354,15 @@ document.addEventListener('DOMContentLoaded', () => {
       ctaHref: 'https://mesadeayuda.geniodev.cloud/'
     },
     {
-      tag: 'Seguridad digital',
-      tagClass: 'tag-yellow',
-      date: '30 oct 2026',
-      title: 'Verifica antes de abrir un enlace',
-      desc: 'Comprueba el remitente y el destino del enlace. Si algo parece sospechoso, no compartas tus claves y consulta con TI.',
-      image: 'assets/news-security.webp',
-      content: '<p>Protege la información institucional teniendo en cuenta las siguientes recomendaciones de ciberseguridad:</p><ul><li><strong>Revisa el remitente:</strong> Verifica cuidadosamente la dirección de correo y la URL del enlace antes de hacer clic o iniciar sesión.</li><li><strong>Protege tus credenciales:</strong> Nunca compartas contraseñas, códigos de verificación ni datos confidenciales.</li><li><strong>Reporta anomalías:</strong> Si un mensaje, archivo adjunto o enlace te parece sospechoso, no lo abras y comunícate inmediatamente con el equipo de TI.</li></ul>',
-      ctaText: 'Más de seguridad digital',
-      ctaHref: 'ti-sistemas.html'
+      tag: 'Cultura y bienestar',
+      tagClass: 'tag-green',
+      date: '14 dic 2026',
+      title: 'Revive los mejores momentos de nuestra Fiesta Empresarial',
+      desc: 'Comparte la alegría, integración y el reconocimiento a todo nuestro equipo TRANES en la celebración anual.',
+      image: 'assets/news-fiesta.jpg',
+      content: '<p>Celebramos juntos un año de metas cumplidas, compromiso y trabajo en equipo en nuestra <strong>Fiesta Empresarial TRANES</strong>.</p><ul><li><strong>Integración y compañerismo:</strong> Espacios pensados para compartir fuera de la rutina diaria y fortalecer nuestros lazos como equipo.</li><li><strong>Reconocimiento:</strong> Gracias a cada colaborador por su entrega y dedicación en cada ruta, proceso y área de la compañía.</li><li><strong>Galería y recuerdos:</strong> Pronto podrás consultar las fotografías y momentos destacados de la jornada en nuestros canales internos.</li></ul>',
+      ctaText: 'Ir a Gestión Humana',
+      ctaHref: 'gestion-humana.html'
     }
   ];
 
