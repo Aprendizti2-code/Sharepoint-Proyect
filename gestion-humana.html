@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -598,7 +598,7 @@
        ========================================================================== */
     .ti-quick-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
     }
 
@@ -1809,10 +1809,16 @@
     }
 
     @media (min-width: 1101px) {
-      body.gh-page .ti-quick-grid,
-      body.gh-page .ti-guide-grid,
       body.gh-page .ti-services-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      body.gh-page .ti-guide-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 641px) and (max-width: 1100px) {
+      body.gh-page .ti-guide-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -1936,7 +1942,9 @@
   </style>
   <link rel="stylesheet" href="micrositios-theme.css?v=4" />
   <link rel="stylesheet" href="modal-viewport.css?v=1" />
+  <link rel="stylesheet" href="css/gh-formatos.css?v=1" />
   <script src="modal-viewport.js?v=1" defer></script>
+  <script src="js/gh-formatos.js?v=1" defer></script>
 </head>
 <body class="gh-page">
   <a href="#contenido" class="skip-nav">Saltar al contenido principal</a>
@@ -1993,8 +2001,9 @@
         <div class="dropdown-menu" role="menu">
           <!-- Enlaces a repositorios de formatos -->
           <a href="index.html#formatos">Centro de Formatos y Plantillas</a>
-          <a href="politicas/Formato-Solicitud-de-Vacaciones-TRANES.pdf" target="_blank" rel="noopener noreferrer">Formato de Vacaciones (PDF)</a>
-          <a href="index.html#solicitar-formato">Solicitar un formato nuevo</a>
+          <a href="#formatos-gh" data-gh-formatos aria-haspopup="dialog">Formatos de Gestión Humana</a>
+          <a href="#formatos-gh" data-gh-formatos="vacaciones" aria-haspopup="dialog">Solicitud de vacaciones 2026</a>
+          <a href="mailto:analistagh@tranes.com.co?subject=Solicitud%20de%20formato">Solicitar un formato a Gestión Humana</a>
         </div>
       </div>
 
@@ -2008,8 +2017,8 @@
         </button>
         <div class="dropdown-menu" role="menu">
           <!-- EDITAR: Enlaces a SGI -->
-          <a href="index.html#sgi">Sistema de Gestión Integrado (SGI)</a>
-          <a href="index.html#politicas-sgi">Políticas de Calidad y Seguridad</a>
+          <a href="index.html#formatos-sgi">Sistema de Gestión Integrado (SGI)</a>
+          <a href="ti-sistemas.html#politicas">Políticas de Calidad y Seguridad</a>
         </div>
       </div>
     </nav>
@@ -2044,6 +2053,16 @@
       </header>
 
       <div class="ti-quick-grid">
+        <button class="ti-quick-card gh-access" type="button" data-gh-formatos aria-haspopup="dialog" aria-controls="formatos-gh">
+          <span class="ti-quick-icon">
+            <svg class="gh-icon" aria-hidden="true"><use href="#gh-folder"/></svg>
+          </span>
+          <span class="ti-quick-text">
+            <strong>Formatos y descargas</strong>
+            <span>Permisos, vacaciones y formatos de personal.</span>
+          </span>
+          <span class="ti-arrow"><svg class="gh-icon" aria-hidden="true"><use href="#gh-download"/></svg></span>
+        </button>
         <!-- 1. Solicitudes y Certificados Laborales -->
         <a class="ti-quick-card" href="https://docs.google.com/forms/d/e/1FAIpQLSdNzqqSW8DTCpGlEbX40DQzsx6NaVY5faCV8Gap2fpapu6rFg/viewform?usp=header" target="_blank" rel="noopener" title="Solicitudes y Certificados Laborales">
           <div class="ti-quick-icon" style="background: var(--color-green);">
@@ -2089,7 +2108,7 @@
     </section>
 
     <!-- =========================================================
-         3.4 GUÍAS Y TUTORIALES (2 tarjetas con imagen)
+         3.4 GUÍAS Y TUTORIALES
          ========================================================= -->
     <section class="ti-panel" id="guias" aria-labelledby="guias-title">
       <header class="ti-sec-head">
@@ -2127,9 +2146,9 @@
             </span>
             <span class="ti-guide-body">
               <span class="ti-tag" style="background: var(--color-violet);">TUTORIALES</span>
-              <h3>Cómo usar el Centro de Formatos</h3>
-              <p>Aprende a buscar, descargar y solicitar tus formatos de Talento Humano en pocos pasos.</p>
-              <span class="ti-guide-cta">Ver tutorial <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+              <h3>Cómo descargar tus formatos</h3>
+              <p>Busca por trámite o código, revisa el PDF o descarga la plantilla en Word.</p>
+              <span class="ti-guide-cta">Ver guía y formatos <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
             </span>
           </button>
         </article>
@@ -2145,6 +2164,21 @@
               <h3>Bienestar y beneficios</h3>
               <p>Conoce los programas, convenios, auxilios y actividades disponibles para ti y tu familia.</p>
               <span class="ti-guide-cta">Conocer beneficios <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+            </span>
+          </button>
+        </article>
+
+        <!-- Guía 4: Cursos y Diplomados Comfama (Multiempresariales) -->
+        <article class="ti-guide-card">
+          <button type="button" class="ti-guide-link" onclick="openGuideModal(4)">
+            <span class="ti-guide-media">
+              <img src="assets/news-platform.webp" alt="Formación virtual y cursos multiempresariales Comfama" loading="lazy" />
+            </span>
+            <span class="ti-guide-body">
+              <span class="ti-tag" style="background: #1E6FD9;">FORMACIÓN COMFAMA</span>
+              <h3>Cursos y diplomados (Multiempresariales)</h3>
+              <p>Formación virtual gratuita mensual con Comfama. Conoce la oferta de enero 2027 e inscríbete vía GH.</p>
+              <span class="ti-guide-cta">Ver cursos y enlace <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
             </span>
           </button>
         </article>
@@ -2457,7 +2491,7 @@
               <span class="ti-step-icon"><span class="material-symbols-outlined">manage_search</span></span>
             </div>
             <h3>Revisamos y clasificamos</h3>
-            <p>El equipo asigna tu caso al responsable correspondiente (Nómina, Bienestar, SST o Selección) según la prioridad.</p>
+            <p>El equipo asigna tu caso al responsable correspondiente (Nómina, Gestión Humana, SST o Selección) según la prioridad.</p>
           </li>
 
           <!-- Paso 3 -->
@@ -2532,8 +2566,8 @@
           <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
           <h3>Requerimiento de Personal (F-123)</h3>
           <p>Formato y lineamiento oficial para la solicitud de contratación, especificación de vacantes, reemplazos y herramientas del puesto en Gestión Humana.</p>
-          <a class="ti-policy-link" href="politicas/F-123-Requerimiento-de-Personal.pdf" target="_blank" rel="noopener noreferrer">
-            Ver documento <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+          <a class="ti-policy-link" href="#formatos-gh" data-gh-formatos="F-123" aria-haspopup="dialog">
+            Ver formato editable <span class="material-symbols-outlined" aria-hidden="true">download</span>
           </a>
         </article>
       </div>
@@ -2546,10 +2580,10 @@
           <li><a href="index.html"><span class="material-symbols-outlined">north_east</span> Intranet corporativa</a></li>
           <li><a href="index.html#formatos"><span class="material-symbols-outlined">north_east</span> Centro de Formatos</a></li>
           <li><a href="index.html#areas"><span class="material-symbols-outlined">north_east</span> Nuestras Áreas</a></li>
-          <li><a href="index.html#sgi"><span class="material-symbols-outlined">north_east</span> Sistema de Gestión (SGI)</a></li>
-          <li><a href="#"><span class="material-symbols-outlined">north_east</span> Portal de nómina</a></li>
-          <li><a href="#"><span class="material-symbols-outlined">north_east</span> Documentos de GH (SharePoint)</a></li>
-          <li><a href="#"><span class="material-symbols-outlined">north_east</span> Biblioteca de guías</a></li>
+          <li><a href="index.html#formatos-sgi"><span class="material-symbols-outlined">north_east</span> Sistema de Gestión (SGI)</a></li>
+          <li><a href="mailto:analistanomina@tranes.com.co"><span class="material-symbols-outlined">mail</span> Consultas de nómina</a></li>
+          <li><a href="#formatos-gh" data-gh-formatos aria-haspopup="dialog"><span class="material-symbols-outlined" aria-hidden="true">download</span> Formatos de Gestión Humana</a></li>
+          <li><a href="#guias"><span class="material-symbols-outlined" aria-hidden="true">north_east</span> Biblioteca de guías</a></li>
         </ul>
       </div>
     </section>
@@ -2594,6 +2628,50 @@
       </div>
     </div>
   </footer>
+
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="gh-folder" viewBox="0 0 24 24">
+      <path d="M20 20H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2Z"/>
+      <path d="M12 10v7m-3-3 3 3 3-3"/>
+    </symbol>
+    <symbol id="gh-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="gh-view" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  </svg>
+
+  <!-- Las descargas publicadas apuntan a la biblioteca privada de SharePoint. -->
+  <div id="formatos-gh" class="ti-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="gh-files-title"
+       data-library="https://tranes1.sharepoint.com/sites/Intranet/Documentos compartidos/GESTIÓN HUMANA/Formatos-TRANES/">
+    <section class="gh-files">
+      <header class="gh-files-head">
+        <span class="gh-folder-icon"><svg class="gh-icon" aria-hidden="true"><use href="#gh-folder"/></svg></span>
+        <div>
+          <p>Gestión Humana · TRANES</p>
+          <h2 id="gh-files-title">Formatos y descargas</h2>
+        </div>
+        <button type="button" class="gh-close" aria-label="Cerrar formatos">
+          <svg class="gh-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </header>
+      <div class="gh-tools">
+        <label class="gh-search">
+          <svg class="gh-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <input type="search" autocomplete="off" aria-label="Buscar formato por nombre o código" placeholder="Buscar por nombre o código, p. ej. F-120" />
+        </label>
+        <div class="gh-filters" role="group" aria-label="Filtrar formatos por trámite">
+          <button type="button" data-group="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-group="solicitudes" aria-pressed="false">Solicitudes</button>
+          <button type="button" data-group="vinculacion" aria-pressed="false">Vinculación</button>
+          <button type="button" data-group="personal" aria-pressed="false">Ingreso y retiro</button>
+        </div>
+      </div>
+      <div class="gh-results" tabindex="0" role="region" aria-label="Formatos disponibles"></div>
+      <footer class="gh-files-foot">
+        <span role="status" aria-live="polite"></span>
+        <a href="https://tranes1.sharepoint.com/sites/Intranet/Documentos%20compartidos/Forms/AllItems.aspx?id=%2Fsites%2FIntranet%2FDocumentos%20compartidos%2FGESTI%C3%93N%20HUMANA" target="_blank" rel="noopener noreferrer">Biblioteca de Gestión Humana</a>
+        <button type="button" hidden>Limpiar filtros</button>
+      </footer>
+    </section>
+  </div>
 
   <!-- =========================================================
        MODAL DINÁMICO DE GUÍAS (AUTOCONTENIDO EN JS)
@@ -2656,18 +2734,18 @@
       {
         tag: 'TUTORIALES',
         tagColor: 'var(--color-violet)',
-        title: 'Cómo usar el Centro de Formatos',
-        desc: 'Aprende a buscar, descargar y solicitar tus formatos de Talento Humano en pocos pasos:',
+        title: 'Cómo descargar tus formatos',
+        desc: 'Encuentra los formatos de Gestión Humana de TRANES.',
         img: 'gh-guide-formatos.webp?v=1',
         steps: [
-          'Entra a \"Centro de Formatos & Plantillas Oficiales\".',
-          'Busca tu formato en el buscador o por categoría.',
-          'Haz clic en el formato.',
-          'Descarga o solicita según lo que indique.',
-          'Si no lo encuentras, usa el botón \"Solicitar un formato\".'
+          'Abre Formatos y descargas y elige una categoría o busca por código, por ejemplo F-120.',
+          'Usa el icono del ojo para revisar un PDF antes de descargarlo.',
+          'Pulsa Descargar para guardar el original. Los archivos de Word se pueden editar.',
+          'La descarga no radica una solicitud. Entrega el formato diligenciado por el canal indicado por Gestión Humana.'
         ],
         actions: [
-          { text: 'Ir al Centro de Formatos', href: 'index.html#formatos', primary: true }
+          { text: 'Abrir formatos y descargas', href: '#formatos-gh', primary: true },
+          { text: 'Centro de Formatos general', href: 'index.html#formatos', primary: false }
         ]
       },
       {
@@ -2687,7 +2765,7 @@
           'Si sientes sobrecarga, estrés o necesitas orientación emocional, comunícate con Gestión Humana o tu EPS; pedir ayuda a tiempo es clave para tu salud.'
         ],
         actions: [
-          { text: 'Escribir a Bienestar', href: 'mailto:bienestar.sst@tranes.com.co?subject=Consulta%20Salud%20Mental%20y%20Bienestar', primary: true }
+          { text: 'Consultar a Gestión Humana', href: 'mailto:analistagh@tranes.com.co?subject=Consulta%20Salud%20Mental%20y%20Bienestar', primary: true }
         ]
       },
       {
@@ -2697,15 +2775,33 @@
         desc: 'En TRANES nos preocupamos por tu bienestar, salud y calidad de vida con iniciativas que te acompañan dentro y fuera del entorno laboral:',
         img: 'gh-guide-bienestar.webp?v=1',
         steps: [
-          'Bienestar y calidad de vida: Jornadas de salud y bienestar, campañas de prevención, actividades de sensibilización, autocuidado y espacios para fortalecer tu salud física y emocional.',
-          'Día libre por cumpleaños: ¡Tu día especial merece celebrarse! Te otorgamos un día libre para que lo disfrutes como prefieras (si coincide con fin de semana o festivo, se coordina el día hábil anterior o siguiente con tu jefe).',
-          'Convenio de salud Emermédica: Facilita a nuestros colaboradores el acceso a servicios de atención médica domiciliaria y asistencial bajo tarifas y coberturas preferenciales.',
-          'Fondo de empleados: Alternativa para promover el ahorro programado, el apoyo mutuo, créditos y beneficios económicos exclusivos para nuestros colaboradores afiliados.',
-          'Consulta el documento oficial completo con todas las políticas y condiciones de cada beneficio haciendo clic en el botón de abajo.'
+          'Día libre por cumpleaños: Descanso remunerado el día de tu cumpleaños. Si no cae día hábil, descansarás el día hábil anterior o siguiente sin excepciones.',
+          'Biblioteca Comfama: Beneficio implementado desde junio para fomentar la lectura; en proceso de renovación de material bibliográfico con Daniela Valencia Zapata (Analista GH TRANES).',
+          'Cursos y diplomados Comfama (Multiempresariales): Formación gratuita mensual compartida por Gestión Humana (la inscripción la gestiona únicamente la analista de GH TRANES).',
+          'Convenios Fondo de Empleados y Emermédica: Gestión Humana está confirmando las condiciones de estos convenios.',
+          'Plan de bienestar próximo año: En construcción para ampliar actividades y programas para los colaboradores.'
         ],
         actions: [
           { text: 'Ver documento oficial (PDF)', href: 'politicas/Bienestar-y-Beneficios-Colaboradores.pdf', primary: true, external: true },
-          { text: 'Contactar a Bienestar', href: 'mailto:bienestar.sst@tranes.com.co?subject=Consulta%20Bienestar%20y%20Beneficios', primary: false }
+          { text: 'Contactar a Gestión Humana', href: 'mailto:analistagh@tranes.com.co?subject=Consulta%20Bienestar%20y%20Beneficios', primary: false }
+        ]
+      },
+      {
+        tag: 'FORMACIÓN COMFAMA',
+        tagColor: '#1E6FD9',
+        title: 'Cursos y Diplomados Comfama (Multiempresariales)',
+        desc: 'Programas gratuitos 100 % virtuales de la Escuela Empresarial Comfama para fortalecer tus competencias:',
+        img: 'assets/news-platform.webp',
+        steps: [
+          'Oferta destacada Enero 2027: Cursos (20–40 h) de Excel básico, intermedio y avanzado, Excel + Power BI, Productividad con IA, Liderazgo estratégico, Metodologías ágiles, Excelencia en el servicio, Riesgos laborales y Pensamiento crítico; y Diplomados (80 h) en Power BI, PNL y Legislación laboral y nómina.',
+          'Fechas de inicio: Cohortes virtuales entre el 25 y el 30 de enero de 2027 (horarios de mañana, tarde o noche según grupo).',
+          'Solicita tu cupo a Daniela Valencia Zapata, analista de Gestión Humana de TRANES. Ella confirma la fecha de cierre y realiza la inscripción.',
+          'Condiciones: Cupos limitados (18 a 42 personas por grupo). Se certifica con mínimo el 80 % de asistencia (beneficio para empleados activos; no cubre pensionados, independientes o facultativos).'
+        ],
+        actions: [
+          { text: 'Ver horarios y grupos', href: 'comfama-enero-2027.html', primary: true, external: true },
+          { text: 'Escuela Empresarial Comfama', href: 'https://www.comfama.com/empresas/escuela-empresarial/', primary: false, external: true },
+          { text: 'Solicitar cupo a Gestión Humana', href: 'mailto:analistagh@tranes.com.co?subject=Cursos%20Comfama%20enero%202027', primary: false }
         ]
       }
     ];
@@ -2780,7 +2876,10 @@
           btn.target = '_blank';
           btn.rel = 'noopener';
         }
-        if (act.href.startsWith('#')) {
+        if (act.href === '#formatos-gh') {
+          btn.setAttribute('data-gh-formatos', '');
+          btn.setAttribute('aria-haspopup', 'dialog');
+        } else if (act.href.startsWith('#')) {
           btn.addEventListener('click', function () {
             closeGuideModal();
           });
@@ -2808,7 +2907,7 @@
 
     // Cerrar modal al presionar la tecla Escape
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && document.getElementById('guide-modal').classList.contains('open')) {
         closeGuideModal();
       }
     });

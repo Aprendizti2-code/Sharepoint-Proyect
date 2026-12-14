@@ -1,0 +1,258 @@
+/* Acceso rápido y biblioteca de Gestión Humana. */
+.gh-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gh-access, .gh-files :is(button, input) { font: inherit; color: inherit; }
+.gh-access .ti-quick-icon { background: var(--orange); }
+.gh-access .ti-quick-icon svg, .gh-folder-icon svg { width: 26px; height: 26px; }
+.gh-access strong { display: block; font-size: .92rem; line-height: 1.4; }
+.gh-access .ti-quick-text > span {
+  display: block;
+  font-size: .78rem;
+  line-height: 1.45;
+  color: var(--ti-muted);
+  margin-top: 3px;
+}
+
+#formatos-gh {
+  --gh-accent: #ac4500;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+[data-theme="dark"] #formatos-gh { --gh-accent: #ff9b51; }
+#formatos-gh .gh-files {
+  width: min(736px, 100%);
+  height: min(706px, 90vh);
+  height: min(706px, 90dvh);
+  max-height: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--ti-ink);
+  background: var(--white);
+  border: 1px solid var(--ti-line);
+  border-radius: var(--ti-radius);
+  box-shadow: 0 26px 70px #060b1750;
+  --gutter: 26px;
+}
+.gh-files button {
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+}
+.gh-files :is(button, a, .gh-results):focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: -3px;
+}
+.gh-files-head, .gh-files-foot, .gh-file, .gh-search, .gh-filters {
+  display: flex;
+  align-items: center;
+}
+.gh-files-head {
+  flex: none;
+  padding: 22px var(--gutter) 18px;
+  gap: 14px;
+}
+.gh-folder-icon, .gh-close, .gh-preview, .gh-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: 10px;
+}
+.gh-folder-icon {
+  width: 46px;
+  height: 46px;
+  background: var(--orange-light);
+  color: var(--orange);
+}
+.gh-files-head p {
+  font-size: .68rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--gh-accent);
+}
+.gh-files-head h2 {
+  font-size: 1.35rem;
+  line-height: 1.25;
+  letter-spacing: -.035em;
+  margin-top: 3px;
+}
+.gh-files .gh-close {
+  margin-left: auto;
+  background: var(--ti-soft);
+  color: var(--ti-muted);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+.gh-tools {
+  flex: none;
+  padding: 0 var(--gutter);
+  border-bottom: 1px solid var(--ti-line);
+}
+.gh-search {
+  height: 43px;
+  background: var(--ti-soft);
+  border: 1px solid var(--ti-line);
+  border-radius: 10px;
+  color: var(--ti-muted);
+  padding: 0 13px;
+  gap: 10px;
+}
+.gh-search:focus-within { border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-light); }
+.gh-search input {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--ti-ink);
+  font-size: .88rem;
+}
+.gh-search input::placeholder { color: var(--ti-muted); opacity: 1; }
+.gh-filters { margin-top: 9px; gap: 22px; }
+.gh-filters button {
+  padding: 10px 2px 12px;
+  color: var(--ti-muted);
+  border-bottom: 3px solid transparent;
+  font-size: .84rem;
+  font-weight: 650;
+}
+.gh-filters button[aria-pressed=true] { color: var(--gh-accent); border-color: var(--orange); }
+.gh-filters button:hover { color: var(--gh-accent); }
+.gh-results {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ti-muted) transparent;
+  padding: 0 var(--gutter) 14px;
+}
+.gh-results h3 {
+  font-size: .74rem;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  font-weight: 750;
+  color: var(--ti-muted);
+  margin: 18px 0 6px;
+}
+.gh-results ul { list-style: none; }
+.gh-file {
+  padding: 13px 0;
+  gap: 12px;
+  border-bottom: 1px solid var(--ti-line);
+}
+.gh-file > div { flex: 1; min-width: 0; }
+.gh-file strong, .gh-file small { display: block; line-height: 1.4; }
+.gh-file strong { font-weight: 650; font-size: .9rem; }
+.gh-file small { font-size: .76rem; color: var(--ti-muted); margin-top: 4px; }
+.gh-file-type {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  flex: none;
+  width: 36px;
+  height: 42px;
+  padding: 0 0 6px;
+  font-size: .62rem;
+  font-weight: 800;
+  border-radius: 6px;
+  clip-path: polygon(0 0, 65% 0, 100% 30%, 100% 100%, 0 100%);
+}
+.gh-file-type::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 35%;
+  height: 30%;
+  background: currentColor;
+  opacity: .24;
+  border-bottom-left-radius: 4px;
+}
+.gh-pdf { color: #b62c31; background: #ffebea; }
+.gh-word { color: #195fba; background: #e5efff; }
+[data-theme="dark"] .gh-pdf { color: #ff9f99; background: #45262c; }
+[data-theme="dark"] .gh-word { color: #92beff; background: #203857; }
+.gh-preview, .gh-download {
+  height: 38px;
+  min-width: 38px;
+  gap: 7px;
+  font-size: .8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .15s ease, color .15s ease;
+}
+.gh-preview { color: var(--ti-muted); }
+.gh-download {
+  padding: 0 13px;
+  background: var(--orange-light);
+  color: var(--gh-accent);
+}
+.gh-download .gh-icon { width: 17px; height: 17px; }
+.gh-download:hover { background: #b54800; color: white; }
+.gh-preview:hover, .gh-files .gh-close:hover { color: var(--gh-accent); background: var(--orange-light); }
+.gh-files-foot {
+  justify-content: space-between;
+  gap: 8px;
+  flex: none;
+  padding: 0 var(--gutter);
+  min-height: 48px;
+  background: var(--ti-soft);
+  border-top: 1px solid var(--ti-line);
+  color: var(--ti-muted);
+  font-size: .8rem;
+}
+.gh-files-foot button { padding: 8px 2px; font-weight: 650; color: var(--gh-accent); }
+.gh-files-foot a { color: var(--gh-accent); font-size: .76rem; }
+.gh-files-foot { flex-wrap: wrap; }
+.gh-files-foot button:hover { text-decoration: underline; }
+.gh-empty { padding: 42px 12px; color: var(--ti-muted); text-align: center; font-size: .92rem; }
+
+@media (max-width: 610px) {
+  #formatos-gh { padding: 10px; }
+  #formatos-gh .gh-files { --gutter: 15px; }
+  .gh-files-head { padding-block: 16px; gap: 9px; }
+  .gh-files-head h2 { font-size: 1.08rem; }
+  .gh-files-head p { font-size: .61rem; }
+  .gh-folder-icon { width: 35px; height: 35px; }
+  .gh-folder-icon svg { width: 22px; height: 22px; }
+  .gh-search { padding: 0 9px; gap: 7px; }
+  .gh-search input { font-size: 1rem; }
+  .gh-search input::placeholder { font-size: .78rem; }
+  .gh-filters { justify-content: space-between; gap: 6px; }
+  .gh-filters button { font-size: .75rem; padding-inline: 0; }
+  .gh-file { gap: 7px; }
+  .gh-file strong { font-size: .82rem; }
+  .gh-file small { font-size: .7rem; }
+  .gh-download { padding: 0; }
+  .gh-download span { display: none; }
+  .gh-files-foot { min-height: 42px; }
+}
+@media (max-width: 390px) {
+  .gh-folder-icon { display: none; }
+  .gh-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 8px 0; }
+  .gh-filters button { border: 0; border-radius: 6px; padding: 7px; }
+  .gh-filters button[aria-pressed=true] { background: var(--orange-light); }
+  .gh-file-type { width: 31px; height: 38px; font-size: .56rem; }
+}
+@media (max-height: 450px) {
+  #formatos-gh .gh-files { overflow-y: auto; overscroll-behavior: contain; }
+  .gh-results { flex: none; overflow: visible; }
+}
+@container tr-modal (max-height: 450px) {
+  #formatos-gh .gh-files { overflow-y: auto; }
+  .gh-results { flex: none; overflow: visible; }
+}
