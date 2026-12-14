@@ -2786,14 +2786,15 @@ body[data-theme="dark"] .global-search-results {
   padding: 9px 12px;
   border: 0;
   background: transparent;
-  color: var(--text-dark);
+  color: #14181f !important;
   font-family: inherit;
   font-size: 0.82rem;
+  font-weight: 600;
   text-align: left;
   border-radius: 8px;
   cursor: pointer;
 }
-body[data-theme="dark"] .global-search-item { color: #f1f5f9; }
+body[data-theme="dark"] .global-search-item { color: #f1f5f9 !important; }
 .global-search-item:hover,
 .global-search-item:focus-visible {
   background: var(--orange-light);

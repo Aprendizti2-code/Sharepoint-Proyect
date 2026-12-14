@@ -486,7 +486,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const items = [];
     document.querySelectorAll('.area-card').forEach(el => {
       const head = el.querySelector('.area-head');
-      const title = head ? head.textContent.trim() : '';
+      let title = '';
+      if (head) {
+        const clone = head.cloneNode(true);
+        clone.querySelectorAll('.material-symbols-outlined').forEach(ic => ic.remove());
+        title = clone.textContent.trim();
+      }
       if (title) items.push({ title, cat: 'Área', el });
     });
     document.querySelectorAll('.fmt-btn-card').forEach(el => {
