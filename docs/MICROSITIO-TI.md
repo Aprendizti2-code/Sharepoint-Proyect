@@ -14,7 +14,7 @@
 | `app.js`, `styles.css` | Base compartida de la intranet (menús, tokens). | Evita cambios: afectan a todas las páginas. |
 | `modal-viewport.js`, `modal-viewport.css` | Centran las ventanas en la parte visible del iframe y limitan su altura. | Se comparten con la portada y los demás micrositios. |
 | `*.jpg` (raíz) | Imágenes en plano (sin subcarpetas, decisión de despliegue). | Nombres exactos: las rutas no llevan carpeta. |
-| `sharepoint-snippet.html` | Código padre de referencia (iframe, hoy sin script). | Solo referencia. El que manda es el pegado en SharePoint. |
+| `sharepoint-snippet.html` | Código de TI para un editor HTML que ejecute JavaScript. | Solo referencia. El que manda es el pegado en SharePoint. |
 | `index.html` | Intranet principal. Entrada al micrositio (menú + tarjeta dual). | Solo sus dos puntos de entrada a TI. |
 
 ## 2. Recetas de edición (todo en el bloque `TI_CONFIG` de `ti-sistemas.js`)
@@ -40,19 +40,19 @@ git commit -m "..."   # 4. mensaje claro, en español, qué + por qué
 git push origin main  # 5. un solo canal (no mezclar con subidas web)
 ```
 
-## 4. Despliegue en SharePoint (archivos planos, sin carpetas)
+## 4. GitHub Pages y SharePoint moderno
 
-1. En la biblioteca `micrositio-ti`, publica `modal-viewport.js` y `modal-viewport.css` junto a `ti-sistemas.html`. Actualiza también `app.js`, `ti-sistemas.js` y el HTML. El centrado funciona sin agregar scripts a SharePoint, incluso si el micrositio está hospedado en otro dominio.
-2. El iframe del web part apunta a `.../micrositio-ti/ti-sistemas.html` (sin `<script>` padre: la página se auto-ajusta sola al ser mismo origen).
-3. Verifica en página **publicada** (no en edición) con `Ctrl + Shift + R`.
-4. Si algo "sigue igual" tras un fix: sospecha caché (los `.js/.css` llevan `?v=3`; súbelo al cambiarlos).
+1. Publica los archivos actualizados en GitHub Pages, incluidos `footer.css` e `iframe-height.js`.
+2. En Edit HTML Code, reemplaza todo el bloque de TI por `sharepoint-snippet.html`. El editor debe ejecutar JavaScript en la página publicada y permitir que el contenedor crezca. El elemento Incrustar nativo no admite ese script.
+3. El marco empieza con 80vh y adopta la altura comunicada por el micrositio. Si falta la comunicación, conserva desplazamiento interno para evitar cortes. No uses mínimos fijos ni el bloque antiguo.
+4. Prueba la página publicada, verifica que el pie quede completo y abre y cierra una sección.
 
 ## 5. Diagnóstico rápido
 
 | Síntoma | Causa probable | Dónde mirar |
 |---|---|---|
 | Secciones vacías ("No hay guías…") | No cargó el bloque de datos / error de sintaxis | Consola (F12) + nombres exactos de archivo |
-| Página cortada abajo | Altura del iframe desactualizada | Esperar re-aviso, revisar `scrolling="no"` |
+| Página cortada abajo | Altura del iframe desactualizada | Quita `scrolling="no"` y los mínimos fijos. Reemplaza el código anterior por el iframe de `sharepoint-snippet.html`. |
 | Ventana desplazada o cortada | Archivos de centrado ausentes o en caché | Comprueba que cargan ambos archivos `modal-viewport`. Abre una guía, desplaza SharePoint y verifica que la ventana sigue centrada y permite llegar al último botón. |
 | Imagen rota (icono roto) | Nombre o ubicación distinta | La ruta en el código debe ser idéntica al archivo |
 

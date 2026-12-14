@@ -1,0 +1,26 @@
+/* Reservar el espacio real incluso antes de desplazarse hasta el pie. */
+.tr-embedded :is(.formatos-full-wrapper, .governance-bar-section, .site-footer) {
+  content-visibility: visible;
+}
+
+body > main:is(.ti-main, .pub-main) {
+  padding-bottom: 0;
+}
+
+body > footer[role="contentinfo"] {
+  padding-block: 22px;
+  margin-bottom: 0;
+}
+
+body > :is(.ti-footer, .fin-footer) {
+  margin-top: 32px;
+}
+
+@media (max-width: 768px) {
+  body > :is(.ti-footer, .fin-footer) {
+    margin-top: 24px;
+  }
+  body > footer[role="contentinfo"] {
+    padding-block: 18px;
+  }
+}

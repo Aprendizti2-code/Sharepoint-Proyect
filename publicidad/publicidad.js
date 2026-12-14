@@ -600,29 +600,4 @@
     renderProcess();
     renderPolicies();
   });
-
-  /* ── Notificador de altura al iframe padre (SharePoint Modern Script Editor) ── */
-  (function () {
-    var lastH = 0;
-    function notify() {
-      try {
-        if (window.parent === window) return;
-        var h = Math.ceil(Math.max(
-          document.documentElement.scrollHeight,
-          document.body ? document.body.scrollHeight : 0
-        ));
-        if (Math.abs(h - lastH) < 6) return;
-        lastH = h;
-        try {
-          var f = window.parent.document.getElementById('tranesFrame');
-          if (f) { f.style.height = h + 'px'; f.style.minHeight = h + 'px'; }
-        } catch (errSame) {}
-        window.parent.postMessage({ tranes: 1, height: h }, '*');
-      } catch (e) {}
-    }
-    window.addEventListener('load', notify);
-    window.addEventListener('resize', notify);
-    setInterval(notify, 1500);
-  })();
-
 })();

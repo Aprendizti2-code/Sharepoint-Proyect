@@ -998,6 +998,7 @@ body.fin-page {
 }
 
 .fin-formato-item {
+  min-width: 0;
   background: var(--fin-surface-card);
   border: 1px solid var(--fin-border);
   border-radius: 10px;
@@ -1007,6 +1008,14 @@ body.fin-page {
   justify-content: space-between;
   gap: 16px;
   transition: all var(--transition-fast);
+}
+
+@media (max-width: 540px) {
+  .fin-formato-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .fin-formato-info { width: 100%; }
 }
 
 .fin-formato-item:hover {
@@ -1020,6 +1029,7 @@ body.fin-page {
 }
 
 .fin-formato-meta {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1039,9 +1049,7 @@ body.fin-page {
   font-weight: 700;
   color: #ffffff;
   margin: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .fin-formato-btn {

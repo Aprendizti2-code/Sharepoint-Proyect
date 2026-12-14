@@ -1136,69 +1136,15 @@
   }
 
   /* ------------------------------------------------------------------
-     11. AVISO DE ALTURA AL CONTENEDOR (SharePoint: Script Editor / Embed)
-     El padre fija la altura del marco; sin estos avisos el contenido se
-     corta abajo. Se reenvía ante cualquier cambio (imágenes, fuentes,
-     redimensionado) durante los primeros ~60 segundos.
-     En la página padre debe existir quien escuche { tranes: 1, height }
-     y ajuste la altura del iframe (ver snippet al final del reporte).
+     Posición inicial al abrir TI en SharePoint
      ------------------------------------------------------------------ */
-  (function setupEmbedHeight() {
-    if (window.parent === window) return; // página completa: nada que avisar
-
-    // Desactivar restauración de scroll del navegador para evitar que cargue a mitad de página
+  if (window.parent !== window) {
     if ('scrollRestoration' in history) {
       try { history.scrollRestoration = 'manual'; } catch (e) {}
     }
     window.scrollTo(0, 0);
-
-    var lastH = 0, timer = null, count = 0;
-    function currentHeight() {
-      return Math.ceil(Math.max(
-        document.documentElement.scrollHeight,
-        document.body ? document.body.scrollHeight : 0
-      ));
-    }
-    function notify() {
-      try {
-        var h = currentHeight();
-        if (Math.abs(h - lastH) < 4) return;
-        lastH = h;
-        /* Mismo origen (alojado en Site Assets): ajuste directo del iframe,
-           sin depender de ningún script en la página padre. */
-        try {
-          var f = window.parent.document.getElementById('tranesFrame');
-          if (f) { f.style.height = h + 'px'; f.style.minHeight = h + 'px'; }
-        } catch (errSame) {}
-        window.parent.postMessage({ tranes: 1, height: h }, '*');
-      } catch (e) {}
-    }
-    function schedule() {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(notify, 100);
-    }
-    window.addEventListener('load', function () {
-      window.scrollTo(0, 0);
-      notify();
-    });
-    window.addEventListener('resize', schedule);
-    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(schedule); }
-    if ('ResizeObserver' in window) {
-      new ResizeObserver(schedule).observe(document.documentElement);
-    }
-    if ('MutationObserver' in window) {
-      new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true, attributes: true });
-    }
-    [50, 200, 500, 1000, 2000].forEach(function (ms) {
-      window.setTimeout(notify, ms);
-    });
-    var keepAlive = window.setInterval(function () {
-      count += 1;
-      notify();
-      if (count > 40) window.clearInterval(keepAlive);
-    }, 1500);
-    notify();
-  })();
+    window.addEventListener('load', () => window.scrollTo(0, 0));
+  }
 
   /* ------------------------------------------------------------------
      ARRANQUE

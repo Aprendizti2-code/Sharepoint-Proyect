@@ -449,32 +449,6 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 // ============================================
-// 10. AVISO DE ALTURA AL PADRE (iframe en SharePoint)
-// ============================================
-(function () {
-  var lastH = 0;
-  function notifyParent() {
-    try {
-      if (window.parent === window) return;
-      var h = Math.ceil(document.documentElement.scrollHeight);
-      if (Math.abs(h - lastH) < 6) return;
-      lastH = h;
-      try {
-        if (window.frameElement) {
-          window.frameElement.style.height = h + 'px';
-          window.frameElement.style.minHeight = h + 'px';
-        }
-      } catch (e) {}
-      window.parent.postMessage({ tranes: 1, height: h }, '*');
-    } catch (e) {}
-  }
-  window.addEventListener('load', notifyParent);
-  window.addEventListener('resize', notifyParent);
-  setInterval(notifyParent, 2000);
-})();
-
-
-// ============================================
 // 13. BUSCADOR GLOBAL EN EL ECOSISTEMA DIGITAL
 // ============================================
 document.addEventListener('DOMContentLoaded', () => {

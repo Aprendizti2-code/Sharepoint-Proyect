@@ -287,7 +287,6 @@
 
     // Scroll arriba suave al cambiar de vista
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    notifySharePointHeight();
   }
 
   // 5. MODAL DE RADICACIÓN CENTRALIZADA
@@ -360,18 +359,8 @@
       const item = btn.closest('.fin-accordion-item');
       if (item) {
         item.classList.toggle('open');
-        notifySharePointHeight();
       }
     });
-  }
-
-  // 7. NOTIFICADOR DE ALTURA PARA SHAREPOINT IFRAME
-  function notifySharePointHeight() {
-    try {
-      if (window.parent === window) return;
-      const h = Math.ceil(document.documentElement.scrollHeight);
-      window.parent.postMessage({ tranes: 1, height: h }, '*');
-    } catch (e) {}
   }
 
   // INICIALIZACIÓN
@@ -383,7 +372,5 @@
     route();
 
     window.addEventListener('hashchange', route);
-    window.addEventListener('resize', notifySharePointHeight);
-    setInterval(notifySharePointHeight, 2500);
   });
 })();

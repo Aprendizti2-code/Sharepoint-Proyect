@@ -1,40 +1,31 @@
-<!-- ==========================================================================
-     TRANES — Micrositio «TI / Sistemas» incrustado en SharePoint
-     --------------------------------------------------------------------------
-     COPIA Y PEGA ESTE CÓDIGO EN EL SCRIPT EDITOR / EMBED DE SHAREPOINT
-     
-     ¿Por qué esta versión es perfecta?
-     1. Altura base de 3550px: si SharePoint bloquea o retrasa los scripts,
-        la página NO SE CORTA A LA MITAD; se muestra completa desde el segundo 0.
-     2. Sin scroll interno forzado: el banner hero y la barra quedan arriba
-        y el usuario se desplaza naturalmente por toda la página.
-     3. Auto-ajuste dinámico: si el script se ejecuta, ajusta la altura exacta.
-     ========================================================================== -->
-<iframe id="tranesFrame"
-  title="Micrositio TI / Sistemas TRANES"
-  src="https://aprendizti2-code.github.io/Sharepoint-Proyect/ti-sistemas.html"
-  style="width: 100%; height: 3550px; min-height: 3550px; border: 0; display: block; overflow: hidden;"
-  scrolling="no">
-</iframe>
-
+<iframe id="tranes-ti-sistemas" title="TI / Sistemas TRANES"
+  src="https://aprendizti2-code.github.io/Sharepoint-Proyect/ti-sistemas.html?v=sp3"
+  style="display:block;width:100%;height:80vh;min-height:0;max-height:none;margin:0;border:0;padding:0"></iframe>
 <script>
 (function () {
-  var f = document.getElementById('tranesFrame');
-  if (!f) return;
-  var frameOrigin = new URL(f.src).origin;
+  var frame = document.getElementById('tranes-ti-sistemas');
+  if (!frame) return;
+  if (frame.tranesCleanup) frame.tranesCleanup();
+  var origin = new URL(frame.src).origin;
 
-  function setHeight(h) {
-    if (typeof h !== 'number' || !Number.isFinite(h) || h <= 0) return;
-    var finalHeight = Math.min(50000, Math.max(3400, Math.ceil(h)));
-    f.style.height = finalHeight + 'px';
-    f.style.minHeight = finalHeight + 'px';
+  function measure() {
+    if (frame.contentWindow) frame.contentWindow.postMessage({tranes:'measure'}, origin);
   }
-
-  // Escuchar mensaje del iframe de GitHub Pages
-  window.addEventListener('message', function (e) {
-    if (e.origin !== frameOrigin || e.source !== f.contentWindow) return;
-    if (!e.data || e.data.tranes !== 1) return;
-    setHeight(e.data.height);
-  });
+  function receive(e) {
+    if (!frame.isConnected) return cleanup();
+    if (e.origin !== origin || e.source !== frame.contentWindow) return;
+    var data = e.data;
+    if (!data || data.tranes !== 1 || data.version !== 3) return;
+    if (!Number.isFinite(data.height) || data.height <= 0 || data.height > 100000) return;
+    frame.style.height = Math.ceil(data.height) + 'px';
+  }
+  function cleanup() {
+    window.removeEventListener('message', receive);
+    frame.removeEventListener('load', measure);
+  }
+  frame.tranesCleanup = cleanup;
+  window.addEventListener('message', receive);
+  frame.addEventListener('load', measure);
+  measure();
 })();
 </script>

@@ -1647,6 +1647,7 @@ body.font-xlarge { font-size: 20px; }
   }
 
   /* Formatos */
+  .format-header-with-search .header-title h2 { white-space: normal; }
   .format-header-with-search {
     flex-direction: column;
     align-items: stretch;
