@@ -37,15 +37,12 @@
 <body data-tr-fx>
   <a href="#inicio" class="skip-nav">Saltar al contenido principal</a>
 
-  <!-- BARRA SUPERIOR DE SHAREPOINT -->
+  <!-- BARRA SUPERIOR DE INTRANET -->
   <header class="topbar" role="banner">
-    <div class="topbar-left">
-      <button class="app-grid" aria-label="Aplicaciones"><span class="material-symbols-outlined">apps</span></button>
-      <span>SharePoint | TRANES S.A.S.</span>
-    </div>
     <div class="search">
       <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
-      <input placeholder="Buscar en el Ecosistema Digital..." aria-label="Buscar en el Ecosistema Digital" />
+      <input id="global-search-input" type="search" autocomplete="off" placeholder="Buscar en el Ecosistema Digital..." aria-label="Buscar en el Ecosistema Digital" />
+      <div class="global-search-results" id="global-search-results" role="listbox" hidden></div>
     </div>
     <div class="top-actions">
       <div class="top-action">

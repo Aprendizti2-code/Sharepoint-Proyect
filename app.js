@@ -472,3 +472,82 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', notifyParent);
   setInterval(notifyParent, 2000);
 })();
+
+
+// ============================================
+// 13. BUSCADOR GLOBAL EN EL ECOSISTEMA DIGITAL
+// ============================================
+document.addEventListener('DOMContentLoaded', () => {
+  const input = document.getElementById('global-search-input');
+  const box = document.getElementById('global-search-results');
+  if (!input || !box) return;
+
+  function collectItems() {
+    const items = [];
+    document.querySelectorAll('.area-card').forEach(el => {
+      const head = el.querySelector('.area-head');
+      const title = head ? head.textContent.trim() : '';
+      if (title) items.push({ title, cat: 'Área', el });
+    });
+    document.querySelectorAll('.fmt-btn-card').forEach(el => {
+      const strong = el.querySelector('strong');
+      const title = strong ? strong.textContent.trim() : '';
+      if (title) items.push({ title, cat: 'Formato', el });
+    });
+    document.querySelectorAll('.news-item').forEach(el => {
+      const h3 = el.querySelector('h3');
+      const title = h3 ? h3.textContent.trim() : '';
+      if (title) items.push({ title, cat: 'Noticia', el });
+    });
+    return items;
+  }
+
+  function norm(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+
+  function renderResults() {
+    const q = norm(input.value.trim());
+    if (!q) {
+      box.hidden = true;
+      box.innerHTML = '';
+      return;
+    }
+    const matches = collectItems().filter(it => norm(it.title + ' ' + it.cat).includes(q)).slice(0, 8);
+    if (!matches.length) {
+      box.innerHTML = '<div class="global-search-empty">Sin resultados para "' + input.value.replace(/</g, '&lt;') + '"</div>';
+      box.hidden = false;
+      return;
+    }
+    box.innerHTML = '';
+    matches.forEach(m => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'global-search-item';
+      btn.innerHTML = '<span>' + m.title + '</span><span class="global-search-cat">' + m.cat + '</span>';
+      btn.addEventListener('click', () => {
+        box.hidden = true;
+        m.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        m.el.focus({ preventScroll: true });
+      });
+      box.appendChild(btn);
+    });
+    box.hidden = false;
+  }
+
+  input.addEventListener('input', renderResults);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      const first = box.querySelector('.global-search-item');
+      if (first) {
+        e.preventDefault();
+        first.click();
+      }
+    } else if (e.key === 'Escape') {
+      box.hidden = true;
+    }
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.search')) box.hidden = true;
+  });
+});
