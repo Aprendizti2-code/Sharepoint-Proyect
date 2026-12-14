@@ -42,10 +42,10 @@ git push origin main  # 5. un solo canal (no mezclar con subidas web)
 
 ## 4. GitHub Pages y SharePoint moderno
 
-1. Publica los archivos actualizados en GitHub Pages, incluidos `footer.css`, `iframe-height.js` y `portal-sharepoint.js`.
-2. En Edit HTML Code, reemplaza todo el bloque de la intranet por `sharepoint-snippet.html`. El editor debe ejecutar JavaScript en la página publicada y permitir que el contenedor crezca. El elemento Incrustar nativo no admite ese script.
-3. El marco abre Inicio. Cada micrositio comunica su ruta y altura. El editor debe permitir el script externo de GitHub Pages, que se ejecuta en el contexto de SharePoint. Solo usa un origen de confianza. El ajuste reserva 55 px al final de cada página. Si falta la comunicación, conserva desplazamiento interno para evitar cortes. No uses mínimos fijos ni el bloque antiguo.
-4. Prueba la página publicada, verifica que el pie quede completo y abre y cierra una sección.
+1. Para restaurar el marco de Somos Tranes, copia el contenido de `sharepoint-snippet.html` en **Modern Script Editor → Edit HTML Code**. Actualizar este archivo en GitHub no cambia el bloque guardado en SharePoint.
+2. Activa **Remove top/bottom padding of web part container** para que muestre **Remove padding**.
+3. El marco reserva 155 px para las barras de SharePoint y deja el desplazamiento dentro de la intranet. La navegación entre áreas permanece en el mismo marco. Este bloque usa HTML y CSS y no carga `portal-sharepoint.js`.
+4. Guarda y sal del editor. En la vista de lectura, comprueba Inicio, TI y Gestión Humana y verifica que puedes llegar al pie sin una segunda barra exterior.
 
 ## 5. Diagnóstico rápido
 
