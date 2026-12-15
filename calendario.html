@@ -545,22 +545,9 @@
         <aside class="cal-side">
           <div class="cal-panel">
             <h2 id="cal-selected-title">Selecciona un día</h2>
-            <form id="cal-form" autocomplete="off">
-              <input type="text" id="cal-title" placeholder="¿Qué tienes que hacer?" maxlength="90" required aria-label="Título de la tarea" />
-              <div class="cal-row">
-                <input type="time" id="cal-time" aria-label="Hora" />
-                <div class="cal-colors" role="group" aria-label="Color">
-                  <button type="button" class="sw0" data-color="0" aria-pressed="true" aria-label="Color naranja"></button>
-                  <button type="button" class="sw1" data-color="1" aria-pressed="false" aria-label="Color azul"></button>
-                  <button type="button" class="sw2" data-color="2" aria-pressed="false" aria-label="Color verde"></button>
-                  <button type="button" class="sw3" data-color="3" aria-pressed="false" aria-label="Color morado"></button>
-                </div>
-              </div>
-              <input type="text" id="cal-note" placeholder="Nota (opcional)" maxlength="120" aria-label="Nota" />
-              <button type="submit" class="cal-add">
-                <span class="material-symbols-outlined" aria-hidden="true">add_task</span> Agregar
-              </button>
-            </form>
+            <p>Eventos corporativos publicados por TI. Horarios de Colombia.</p>
+            <p id="cal-status" role="status" aria-live="polite">Cargando eventos…</p>
+            <button type="button" id="cal-refresh" class="cal-add">Actualizar eventos</button>
             <ul class="cal-list" id="cal-list"></ul>
           </div>
 
@@ -575,28 +562,25 @@
 
   <script>
     (function () {
-      var KEY = 'tranes-calendario-v1';
+      var loading = false;
+      var loaded = false;
       var today = new Date();
       today.setHours(0, 0, 0, 0);
       var view = new Date(today.getFullYear(), today.getMonth(), 1);
       var selected = ymd(today);
-      var colorSel = 0;
-      var events = load();
+      var events = [];
 
       var elDays = document.getElementById('cal-days');
       var elTitle = document.getElementById('cal-month-title');
       var elSelectedTitle = document.getElementById('cal-selected-title');
       var elList = document.getElementById('cal-list');
       var elUpcoming = document.getElementById('cal-upcoming');
-      var elForm = document.getElementById('cal-form');
-      var elInputTitle = document.getElementById('cal-title');
-      var elInputTime = document.getElementById('cal-time');
-      var elInputNote = document.getElementById('cal-note');
+      var elStatus = document.getElementById('cal-status');
+      var elRefresh = document.getElementById('cal-refresh');
 
       function pad(n) { return n < 10 ? '0' + n : '' + n; }
       function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
       function parseYmd(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
-      function uid() { return 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
       function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
       function esc(s) {
         return String(s).replace(/[&<>"']/g, function (c) {
@@ -604,29 +588,49 @@
         });
       }
 
-      function load() {
-        var raw = null;
-        try { raw = localStorage.getItem(KEY); } catch (e) {}
-        if (raw === null) {
-          var seed = seedEvents();
-          save(seed);
-          return seed;
+      function validate(data) {
+        if (!data || data.version !== 1 || !Array.isArray(data.events)) {
+          throw new Error('Formato de agenda inválido');
         }
+        var ids = new Set();
+        return data.events.map(function (e) {
+          if (!e || typeof e.id !== 'string' || !e.id.trim() || ids.has(e.id)
+              || typeof e.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(e.date)
+              || ymd(parseYmd(e.date)) !== e.date
+              || typeof e.title !== 'string' || !e.title.trim() || e.title.length > 90
+              || (e.time !== undefined && (typeof e.time !== 'string' || (e.time !== '' && !/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time))))
+              || (e.note !== undefined && (typeof e.note !== 'string' || e.note.length > 120))
+              || (e.color !== undefined && (!Number.isInteger(e.color) || e.color < 0 || e.color > 3))) {
+            throw new Error('Evento inválido o identificador duplicado');
+          }
+          ids.add(e.id);
+          return { id: e.id, date: e.date, title: e.title.trim(), time: e.time || '', note: e.note || '', color: e.color || 0 };
+        });
+      }
+
+      async function loadEvents() {
+        if (loading) return;
+        loading = true;
+        elRefresh.disabled = true;
+        elStatus.textContent = 'Cargando eventos…';
+        var controller = new AbortController();
+        var timeout = setTimeout(function () { controller.abort(); }, 15000);
         try {
-          var arr = JSON.parse(raw);
-          return Array.isArray(arr) ? arr : [];
-        } catch (e) { return []; }
-      }
-      function save(list) {
-        try { localStorage.setItem(KEY, JSON.stringify(list || events)); } catch (e) {}
-      }
-      function seedEvents() {
-        function d(off) { var x = new Date(today); x.setDate(x.getDate() + off); return ymd(x); }
-        return [
-          { id: uid(), date: d(2), title: 'Reunión de coordinación', time: '09:00', note: 'Sala de juntas', color: 0, done: false },
-          { id: uid(), date: d(5), title: 'Entrega de informe mensual', time: '', note: '', color: 1, done: false },
-          { id: uid(), date: d(9), title: 'Revisar formatos del Centro', time: '15:30', note: '', color: 2, done: false }
-        ];
+          var response = await fetch('data/eventos.json', { cache: 'no-store', signal: controller.signal });
+          if (!response.ok) throw new Error('No se pudo consultar la agenda');
+          events = validate(await response.json());
+          loaded = true;
+          elStatus.textContent = events.length ? 'Agenda corporativa actualizada.' : 'TI aún no ha publicado eventos.';
+        } catch (error) {
+          elStatus.textContent = loaded
+            ? 'No se pudo actualizar. Se conserva la última agenda cargada; intenta de nuevo.'
+            : 'No se pudo cargar la agenda. Pulsa Actualizar eventos para reintentar.';
+        } finally {
+          clearTimeout(timeout);
+          loading = false;
+          elRefresh.disabled = false;
+          renderAll();
+        }
       }
 
       function byDate(dateKey) {
@@ -653,7 +657,7 @@
           var chips = '';
           for (var j = 0; j < items.length && j < 3; j++) {
             var e = items[j];
-            chips += '<span class="cal-chip c' + (e.color || 0) + (e.done ? ' is-done' : '') + '">'
+            chips += '<span class="cal-chip c' + (e.color || 0) + '">'
               + (e.time ? '<span class="t">' + esc(e.time) + '</span>' : '')
               + '<span class="lbl" title="' + esc(e.title) + '">' + esc(e.title) + '</span></span>';
           }
@@ -673,27 +677,25 @@
         elSelectedTitle.textContent = label;
         var items = byDate(selected);
         if (!items.length) {
-          elList.innerHTML = '<li class="cal-empty" style="border-left:1px dashed #d7dde7">Sin pendientes este día. Agrega uno en el formulario.</li>';
+          elList.innerHTML = '<li class="cal-empty" style="border-left:1px dashed #d7dde7">' + (loaded ? 'No hay eventos publicados para este día.' : 'La agenda todavía no está disponible.') + '</li>';
           return;
         }
         elList.innerHTML = items.map(function (e) {
-          return '<li class="c' + (e.color || 0) + (e.done ? ' done' : '') + '" data-id="' + e.id + '">'
-            + '<input type="checkbox" ' + (e.done ? 'checked' : '') + ' data-act="toggle" aria-label="Marcar como hecho" />'
+          return '<li class="c' + (e.color || 0) + '" data-id="' + esc(e.id) + '">'
             + '<span class="cal-task"><b>' + esc(e.title) + '</b>'
             + ((e.time || e.note) ? '<small>' + (e.time ? esc(e.time) : '') + (e.time && e.note ? ' · ' : '') + (e.note ? esc(e.note) : '') + '</small>' : '')
             + '</span>'
-            + '<button type="button" class="cal-del" data-act="del" aria-label="Eliminar"><span class="material-symbols-outlined" aria-hidden="true">delete</span></button>'
             + '</li>';
         }).join('');
       }
 
       function renderUpcoming() {
         var todayKey = ymd(today);
-        var next = events.filter(function (e) { return e.date >= todayKey && !e.done; }).sort(function (a, b) {
+        var next = events.filter(function (e) { return e.date >= todayKey; }).sort(function (a, b) {
           return a.date < b.date ? -1 : a.date > b.date ? 1 : ((a.time || 'zz') < (b.time || 'zz') ? -1 : 1);
         }).slice(0, 5);
         if (!next.length) {
-          elUpcoming.innerHTML = '<li class="none">No hay eventos próximos</li>';
+          elUpcoming.innerHTML = '<li class="none">' + (loaded ? 'No hay eventos próximos' : 'Agenda no disponible') + '</li>';
           return;
         }
         elUpcoming.innerHTML = next.map(function (e) {
@@ -732,51 +734,7 @@
         if (btn) selectDate(btn.getAttribute('data-date'));
       });
 
-      elForm.addEventListener('submit', function (ev) {
-        ev.preventDefault();
-        var title = elInputTitle.value.trim();
-        if (!title) return;
-        events.push({
-          id: uid(),
-          date: selected,
-          title: title,
-          time: elInputTime.value,
-          note: elInputNote.value.trim(),
-          color: colorSel,
-          done: false
-        });
-        save();
-        elInputTitle.value = '';
-        elInputNote.value = '';
-        elInputTime.value = '';
-        try { elInputTitle.focus({ preventScroll: true }); } catch (e) { elInputTitle.focus(); }
-        renderAll();
-      });
-
-      document.querySelector('.cal-colors').addEventListener('click', function (ev) {
-        var b = ev.target.closest('button[data-color]');
-        if (!b) return;
-        colorSel = +b.getAttribute('data-color');
-        this.querySelectorAll('button').forEach(function (x) {
-          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
-        });
-      });
-
-      elList.addEventListener('change', function (ev) {
-        if (ev.target.getAttribute('data-act') !== 'toggle') return;
-        var id = ev.target.closest('li').getAttribute('data-id');
-        events.forEach(function (e) { if (e.id === id) e.done = ev.target.checked; });
-        save();
-        renderAll();
-      });
-      elList.addEventListener('click', function (ev) {
-        var btn = ev.target.closest('[data-act="del"]');
-        if (!btn) return;
-        var id = btn.closest('li').getAttribute('data-id');
-        events = events.filter(function (e) { return e.id !== id; });
-        save();
-        renderAll();
-      });
+      elRefresh.addEventListener('click', loadEvents);
 
       elUpcoming.addEventListener('click', function (ev) {
         var li = ev.target.closest('li[data-date]');
@@ -784,6 +742,7 @@
       });
 
       renderAll();
+      loadEvents();
     })();
   </script>
 </body>

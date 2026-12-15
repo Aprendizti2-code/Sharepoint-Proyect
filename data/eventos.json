@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "id": "reunion-ti-2026-12-15",
+      "date": "2026-12-15",
+      "title": "Reunión de TI",
+      "time": "",
+      "note": "Evento de prueba del calendario corporativo",
+      "color": 1
+    }
+  ]
+}
