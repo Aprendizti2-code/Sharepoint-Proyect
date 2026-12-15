@@ -245,8 +245,8 @@
     .cal-side {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      padding: clamp(14px, 2vw, 20px);
+      gap: 28px;
+      padding: clamp(18px, 2vw, 26px);
       background: #fbfcfe;
       border-left: 1px solid #eef1f5;
     }
@@ -256,6 +256,28 @@
       font-weight: 800;
       color: var(--text-dark);
     }
+    .cal-description {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: var(--text-gray);
+    }
+    .cal-description span { display: block; }
+    .cal-sync {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+    #cal-status {
+      margin: 0;
+      font-size: 0.76rem;
+      line-height: 1.55;
+      color: var(--text-gray);
+    }
+    #cal-refresh { min-height: 44px; width: 100%; }
+    #cal-refresh:disabled { opacity: 0.65; cursor: wait; }
+    #cal-refresh:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+    .cal-upcoming { padding-top: 22px; border-top: 1px solid var(--border); }
     #cal-form {
       display: flex;
       flex-direction: column;
@@ -341,7 +363,7 @@
       display: flex;
       align-items: flex-start;
       gap: 8px;
-      padding: 9px 10px;
+      padding: 14px;
       background: #fff;
       border: 1px solid #e6eaf1;
       border-left: 3px solid var(--orange);
@@ -368,9 +390,11 @@
     }
     .cal-task small {
       display: block;
-      margin-top: 2px;
+      margin-top: 6px;
       font-size: 0.74rem;
       color: var(--text-gray);
+      line-height: 1.6;
+      overflow-wrap: anywhere;
     }
     .cal-list li.done .cal-task b {
       color: #98a1b0;
@@ -398,7 +422,7 @@
     }
 
     .cal-upcoming h3 {
-      margin-bottom: 8px;
+      margin-bottom: 14px;
       font-size: 0.78rem;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -415,9 +439,12 @@
     }
     .cal-upcoming li {
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      align-items: flex-start;
       gap: 8px;
-      padding: 8px 10px;
+      padding: 14px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
       font-size: 0.8rem;
       color: var(--text-dark);
       background: #fff;
@@ -545,9 +572,11 @@
         <aside class="cal-side">
           <div class="cal-panel">
             <h2 id="cal-selected-title">Selecciona un día</h2>
-            <p>Eventos corporativos publicados por TI. Horarios de Colombia.</p>
-            <p id="cal-status" role="status" aria-live="polite">Cargando eventos…</p>
-            <button type="button" id="cal-refresh" class="cal-add">Actualizar eventos</button>
+            <p class="cal-description">Eventos corporativos publicados por TI.<span>Horarios de Colombia.</span></p>
+            <div class="cal-sync">
+              <p id="cal-status" role="status" aria-live="polite">Cargando eventos…</p>
+              <button type="button" id="cal-refresh" class="cal-add"><span class="material-symbols-outlined" aria-hidden="true">refresh</span>Actualizar eventos</button>
+            </div>
             <ul class="cal-list" id="cal-list"></ul>
           </div>
 
