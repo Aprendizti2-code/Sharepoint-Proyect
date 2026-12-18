@@ -1,4 +1,4 @@
-// Los nombres de archivo coinciden con la carpeta Formatos-TRANES de la biblioteca.
+// file apunta a la copia local y sharePointPath al original en INFO TI.
 (function () {
   'use strict';
 
@@ -9,25 +9,45 @@
   };
   const documents = [
     { group: 'solicitudes', title: 'Solicitud de permisos', code: 'F-120', version: '00',
-      file: 'F-120-solicitud-de-permisos.pdf', bytes: 101391, keywords: 'permiso laboral personal cita médica licencia calamidad' },
+      file: 'F-120-solicitud-de-permisos.pdf',
+      sharePointPath: ['SOLICITUD DE PERMISOS', 'F-120 SOLICITUD DE PERMISOS TRANES (1).pdf'],
+      bytes: 101391, keywords: 'permiso laboral personal cita médica licencia calamidad' },
     { group: 'solicitudes', title: 'Solicitud de vacaciones 2026', code: '', version: '',
-      file: 'Solicitud-de-vacaciones-2026.pdf', bytes: 156344, keywords: 'descanso' },
+      file: 'Solicitud-de-vacaciones-2026.pdf',
+      sharePointPath: ['SOLICITUD DE VACACIONES', 'FORMATO SOLICITUD DE VACACIONES 2026 TRANES.pdf'],
+      bytes: 156344, keywords: 'descanso' },
     { group: 'personal', title: 'Requerimiento de personal', code: 'F-123', version: '01',
-      file: 'F-123-requerimiento-de-personal.docx', bytes: 2114303, keywords: 'ingreso vacante requisición contratación' },
+      file: 'F-123-requerimiento-de-personal.docx',
+      sharePointPath: ['REQUISICION DE INGRESO', 'F-123 REQUERIMENTO DE PERSONAL TRANES.docx'],
+      bytes: 2114303, keywords: 'ingreso vacante requisición contratación' },
     { group: 'personal', title: 'Requerimiento de retiro de personal', code: 'F-191', version: '00',
-      file: 'F-191-requerimiento-de-retiro.docx', bytes: 99610, keywords: 'retiro salida requisición' },
+      file: 'F-191-requerimiento-de-retiro.docx',
+      sharePointPath: ['REQUISICION DE RETIRO', 'F-191 REQUERIMIENTO RETIRO PERSONAL TRANES.docx'],
+      bytes: 99610, keywords: 'retiro salida requisición' },
     { group: 'personal', title: 'Paz y salvo por retiro de personal', code: 'F-127', version: '01',
-      file: 'F-127-paz-y-salvo.pdf', bytes: 113319, keywords: 'retiro salida devolución' },
+      file: 'F-127-paz-y-salvo.pdf',
+      sharePointPath: ['PAZ Y SALVO PERSONAL', 'F-127 PAZ Y SALVO RETIRO DE PERSONAL TRANES.pdf'],
+      bytes: 113319, keywords: 'retiro salida devolución' },
     { group: 'vinculacion', title: 'Hoja de vida', code: 'F-62', version: '01',
-      file: 'F-62-hoja-de-vida.pdf', bytes: 88059, keywords: 'curriculum cv' },
+      file: 'F-62-hoja-de-vida.pdf',
+      sharePointPath: ['DOCUMENTOS DE VINCULACION', 'HOJA DE VIDA TRANES.pdf'],
+      bytes: 88059, keywords: 'curriculum cv' },
     { group: 'vinculacion', title: 'Registro de entrevista', code: 'F-124', version: '01',
-      file: 'F-124-registro-de-entrevista.pdf', bytes: 91537, keywords: 'selección' },
+      file: 'F-124-registro-de-entrevista.pdf',
+      sharePointPath: ['DOCUMENTOS DE VINCULACION', 'F-124 REGISTRO DE ENTREVISTA.pdf'],
+      bytes: 91537, keywords: 'selección' },
     { group: 'vinculacion', title: 'Autorización y toma de huella', code: 'F-47', version: '05',
-      file: 'F-47-autorizacion-y-huella.pdf', bytes: 74835, keywords: 'habeas data datos personales consentimiento' },
+      file: 'F-47-autorizacion-y-huella.pdf',
+      sharePointPath: ['DOCUMENTOS DE VINCULACION', 'HABEAS DATA (1).pdf'],
+      bytes: 74835, keywords: 'habeas data datos personales consentimiento' },
     { group: 'vinculacion', title: 'Inducción y reinducción', code: 'P-16', version: '03',
-      file: 'P-16-induccion-y-reinduccion.pdf', bytes: 45985, keywords: 'capacitación' },
+      file: 'P-16-induccion-y-reinduccion.pdf',
+      sharePointPath: ['DOCUMENTOS DE VINCULACION', 'INDUCCION (2).pdf'],
+      bytes: 45985, keywords: 'capacitación' },
     { group: 'vinculacion', title: 'Entrega de dotación y elementos de trabajo', code: 'F-48', version: '04',
-      file: 'F-48-entrega-de-dotacion.pdf', bytes: 17144, keywords: 'epp elementos de protección uniforme' }
+      file: 'F-48-entrega-de-dotacion.pdf',
+      sharePointPath: ['DOCUMENTOS DE VINCULACION', 'ENTREGA DE DOTACION.pdf'],
+      bytes: 17144, keywords: 'epp elementos de protección uniforme' }
   ];
 
   const modal = document.getElementById('formatos-gh');
@@ -61,7 +81,7 @@
       if (!preview) link.download = doc.file;
     } else {
       // Abrir SharePoint fuera del iframe para permitir el inicio de sesión corporativo.
-      const source = new URL(doc.file, modal.dataset.library);
+      const source = new URL(doc.sharePointPath.map(encodeURIComponent).join('/'), modal.dataset.library);
       const download = new URL('/sites/Intranet/_layouts/15/download.aspx', source);
       download.searchParams.set('SourceUrl', decodeURIComponent(source.pathname));
       link.href = preview ? source.href : download.href;
