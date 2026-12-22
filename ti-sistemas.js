@@ -340,7 +340,7 @@
         name: 'Santiago Urrutia Urrutia',
         role: '',
         tag: 'Auxiliar TI',
-        tagColor: '#2e7d32',
+        tagColor: '#7b1fa2',
         summary:
           'Gestiona la integración de sistemas y el desarrollo de automatizaciones en TRANES, convirtiendo procesos operativos en flujos ágiles, seguros y eficientes, y brinda soporte a los usuarios en el uso diario de las herramientas.',
         specialty: 'Sistemas y automatizaciones',
