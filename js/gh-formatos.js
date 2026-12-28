@@ -81,8 +81,8 @@
       if (!preview) link.download = doc.file;
     } else {
       // Abrir SharePoint fuera del iframe para permitir el inicio de sesión corporativo.
-      const source = new URL(doc.sharePointPath.map(encodeURIComponent).join('/'), modal.dataset.library);
-      const download = new URL('/sites/Intranet/_layouts/15/download.aspx', source);
+      const source = new URL(doc.file, modal.dataset.library);
+      const download = new URL('/sites/somostranes/_layouts/15/download.aspx', source);
       download.searchParams.set('SourceUrl', decodeURIComponent(source.pathname));
       link.href = preview ? source.href : download.href;
     }
